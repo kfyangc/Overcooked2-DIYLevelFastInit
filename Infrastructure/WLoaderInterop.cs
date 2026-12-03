@@ -40,6 +40,9 @@ namespace DIYLevelFastInit
         private static bool _drained;
         // Files scheduled by LoadSharedBundles (used by sync fallback if invoked before drain).
         private static readonly List<FileInfo> _scheduledFiles = new List<FileInfo>();
+        // Shared bundle names that failed both async and sync loads (bundleName -> full path).
+        private static readonly Dictionary<string, string> _failedFiles =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         // Live parallel background requests by bundle name; entry boosts their priority.
         private static readonly Dictionary<string, AssetBundleCreateRequest> _takeoverLoads =
             new Dictionary<string, AssetBundleCreateRequest>(StringComparer.OrdinalIgnoreCase);
@@ -51,6 +54,7 @@ namespace DIYLevelFastInit
         private static bool _conversionRestore;
         private static bool _entryWaiting;
         private static bool _shutdown;
+        private static string _lastWaitEndReason;
 
         internal static bool IsConvertingSharedBundles
         {
@@ -464,9 +468,15 @@ namespace DIYLevelFastInit
                         if (bundle != null)
                         {
                             loaded++;
+                            _failedFiles.Remove(file.Name);
                             DuplicateCommonDialog.RecordLoaded(file.Name, file.FullName);
                         }
-                        else failed++;
+                        else
+                        {
+                            failed++;
+                            _failedFiles[file.Name] = file.FullName;
+                            FastInitPlugin.Log.LogError("shared bundle failed to load [" + file.Name + "]: \"" + file.FullName + "\"");
+                        }
                         // Failed files leave the wait list too: a corrupt dependency cannot be
                         // fixed by waiting, and the recipe validation reports it precisely.
                         MarkSettled(file.Name);
@@ -582,6 +592,7 @@ namespace DIYLevelFastInit
             }
             if (request == null)
             {
+                _failedFiles[file.Name] = file.FullName;
                 MarkSettled(file.Name);
                 return;
             }
@@ -647,8 +658,9 @@ namespace DIYLevelFastInit
         // Boosts in-flight requests to high priority and reports progress to the corner label.
         internal static IEnumerator AwaitAllReady(Action<int, int, float> progress, Func<bool> current)
         {
-            if (AllReady) yield break;
+            if (AllReady) { _lastWaitEndReason = null; yield break; }
             _entryWaiting = true;
+            _lastWaitEndReason = null;
             try
             {
                 BoostActiveLoads();
@@ -684,12 +696,14 @@ namespace DIYLevelFastInit
                     float effectiveTimeout = converting ? Math.Max(timeout, 300f) : timeout;
                     if (Time.realtimeSinceStartup - start >= effectiveTimeout)
                     {
+                        _lastWaitEndReason = "timeout";
                         FastInitPlugin.Log.LogWarning("shared dependency wait timed out after " + (int)effectiveTimeout
                             + "s (" + settled + "/" + total + " ready at " + Percent(fraction) + "); giving way");
                         yield break;
                     }
                     if (Time.realtimeSinceStartup - lastProgress >= StallSeconds)
                     {
+                        _lastWaitEndReason = "stall";
                         FastInitPlugin.Log.LogWarning("shared dependency bundles stopped progressing at " + settled + "/"
                             + total + " ready (" + Percent(fraction) + ") for " + (int)StallSeconds + "s; giving way");
                         yield break;
@@ -740,7 +754,15 @@ namespace DIYLevelFastInit
                 try { bundle = AssetBundle.LoadFromFile(path); }
                 catch (Exception e) { FastInitPlugin.Log.LogWarning("sync load for shared bundle failed [" + name + "]: " + e.Message); }
             }
-            if (bundle != null) DuplicateCommonDialog.RecordLoaded(name, path);
+            if (bundle != null)
+            {
+                _failedFiles.Remove(name);
+                DuplicateCommonDialog.RecordLoaded(name, path);
+            }
+            else if (!IsResident(name))
+            {
+                _failedFiles[name] = path;
+            }
             MarkSettled(name);
         }
 
@@ -813,10 +835,96 @@ namespace DIYLevelFastInit
             return count;
         }
 
+        internal static bool IsWLoaderInstalled
+        {
+            get { return _mode != Mode.Off || !string.IsNullOrEmpty(ResolveLoadedLoaderDir()); }
+        }
+
+        internal static string LastWaitEndReason
+        {
+            get { return _lastWaitEndReason; }
+        }
+
+        internal static bool IsBundleFailed(string name)
+        {
+            return !string.IsNullOrEmpty(name) && _failedFiles.ContainsKey(name);
+        }
+
+        internal static List<string> GetFailedBundleNames()
+        {
+            List<string> list = new List<string>(_failedFiles.Keys);
+            list.Sort(StringComparer.OrdinalIgnoreCase);
+            return list;
+        }
+
+        internal static List<string> GetUnloadedScheduledNames()
+        {
+            List<string> list = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < _scheduledFiles.Count; i++)
+            {
+                string name = _scheduledFiles[i].Name;
+                if (_failedFiles.ContainsKey(name) || IsResident(name) || !seen.Add(name)) continue;
+                list.Add(name);
+            }
+            if (_mode == Mode.Observe && _names.Count > 0 && ReadDepState() != 0)
+            {
+                for (int i = 0; i < _names.Count; i++)
+                {
+                    string name = _names[i];
+                    if (_failedFiles.ContainsKey(name) || IsResident(name) || !seen.Add(name)) continue;
+                    list.Add(name);
+                }
+            }
+            list.Sort(StringComparer.OrdinalIgnoreCase);
+            return list;
+        }
+
+        // Returns all discovered shared bundle files on disk (DIYLevel common* and WLoader commonW*)
+        // for failure-time CAB ownership diagnostics. Never runs on the happy path.
+        internal static List<string> GetKnownSharedBundlePaths(string diyPluginDir, out int diyCommonCount)
+        {
+            diyCommonCount = 0;
+            List<string> paths = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (!string.IsNullOrEmpty(diyPluginDir) && Directory.Exists(diyPluginDir))
+            {
+                foreach (FileInfo file in FastInitHost.SafeGetFiles(new DirectoryInfo(diyPluginDir), "common*"))
+                {
+                    string full = NormalizePath(file.FullName);
+                    if (!seen.Add(full)) continue;
+                    paths.Add(full);
+                    if (!string.Equals(file.Name, "common", StringComparison.OrdinalIgnoreCase) && !IsCommonWName(file.Name))
+                        diyCommonCount++;
+                }
+            }
+            string loaderDir = ResolveLoadedLoaderDir();
+            if (!string.IsNullOrEmpty(loaderDir) && Directory.Exists(loaderDir))
+            {
+                foreach (FileInfo file in FastInitHost.SafeGetFiles(new DirectoryInfo(loaderDir), "commonW*"))
+                {
+                    if (!IsCommonWName(file.Name)) continue;
+                    string full = NormalizePath(file.FullName);
+                    if (seen.Add(full)) paths.Add(full);
+                }
+            }
+            for (int i = 0; i < _scheduledFiles.Count; i++)
+            {
+                string full = NormalizePath(_scheduledFiles[i].FullName);
+                if (seen.Add(full) && File.Exists(full)) paths.Add(full);
+            }
+            return paths;
+        }
+
+        internal static bool IsBundleResident(string name)
+        {
+            return !string.IsNullOrEmpty(name) && IsResident(name);
+        }
+
         private static bool IsResident(string name)
         {
             foreach (AssetBundle ab in AssetBundle.GetAllLoadedAssetBundles())
-                if (string.Equals(ab.name, name, StringComparison.OrdinalIgnoreCase)) return true;
+                if (ab != null && string.Equals(ab.name, name, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
 

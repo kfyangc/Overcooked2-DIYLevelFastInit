@@ -76,11 +76,27 @@ namespace DIYLevelFastInit
 
         private static Source Open(string path)
         {
+            if (!File.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path));
             FileInfo file = new FileInfo(path);
             Source source;
             if (Sources.TryGetValue(path, out source) && source.Length == file.Length
                 && source.Modified == file.LastWriteTimeUtc.Ticks) return source;
-            source = ReadSource(file);
+            try
+            {
+                source = ReadSource(file);
+            }
+            catch (ResourceFailures.PreparationFailureException) { throw; }
+            catch (Exception e)
+            {
+                if (!File.Exists(path) || e is FileNotFoundException || e is DirectoryNotFoundException
+                    || e is System.IO.IsolatedStorage.IsolatedStorageException)
+                    throw new ResourceFailures.PreparationFailureException(
+                        ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path), e);
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.CorruptOrUnreadableBundle(string.Empty, path, e.Message), e);
+            }
             Sources[path] = source;
             return source;
         }

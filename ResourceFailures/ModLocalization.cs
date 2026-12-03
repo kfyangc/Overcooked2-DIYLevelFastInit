@@ -2,14 +2,14 @@
 
 namespace DIYLevelFastInit.ResourceFailures
 {
-    // One complete set of player-visible strings. Every language table must be complete; unsupported game languages
-    // deliberately resolve to the English table instead of mixing languages or showing empty labels.
+    // Complete set of player-visible strings for CN/EN failure dialogs.
     internal sealed class LocalizedText
     {
         internal string Title;
         internal string Header;
         internal string LevelSetPattern; // {0} set directory, {1} level-set path
         internal string LevelPattern;    // {0} level name, {1} level path
+        internal string MissingBundleLabel;
         internal string ResourceLabel;
         internal string TemplateLabel;
         internal string ErrorLine;
@@ -19,8 +19,7 @@ namespace DIYLevelFastInit.ResourceFailures
         internal string NullReferenceNoCaller;
         internal string UnknownLevel;
         internal string UnknownSet;
-        // FastInit preparation-failure notice ("资源加载失败" dialog). Wording matches the notice previously shipped
-        // in the ExperienceOptimization plugin so both popups read the same across mods.
+        internal string InitFallbackLevel;
         internal string PreparationTitle;
         internal string PreparationMessagePattern; // {0} scene, {1} classified detail line
         internal string PreparationMissingFile;
@@ -30,10 +29,9 @@ namespace DIYLevelFastInit.ResourceFailures
 
     // Player-visible text only. Diagnostic log lines stay stable and are not localized.
     //
-    // Language source: the game's own Localization.GetLanguage(). Do not use CultureInfo/Application.systemLanguage;
-    // those can disagree with what the game renders. The game falls back to Application.systemLanguage before Steam
-    // initializes, so resolve lazily (first failure popup happens after the frontend exists) and invalidate the cache
-    // when the language may have changed (tests override the API; menus re-attached).
+    // Language rule: Chinese when the game language is Chinese or ChineseTraditional,
+    // English for all other game languages. Resolved dynamically from Localization.GetLanguage()
+    // so early startup calls or in-game language changes never leave stale text cached.
     internal static class ModLocalization
     {
         private static readonly LocalizedText English = new LocalizedText
@@ -42,6 +40,7 @@ namespace DIYLevelFastInit.ResourceFailures
             Header = "A required DIYLevel resource could not be loaded or used. Check prerequisites and map conflicts.",
             LevelSetPattern = "Level set: {0} ({1})",
             LevelPattern = ", level: {0} ({1})",
+            MissingBundleLabel = "Missing/unloaded bundle: ",
             ResourceLabel = "Resource: ",
             TemplateLabel = "Template: ",
             ErrorLine = "Error: {0}",
@@ -51,8 +50,9 @@ namespace DIYLevelFastInit.ResourceFailures
             NullReferenceNoCaller = "prerequisite resource reference is null (asset path unavailable)",
             UnknownLevel = "unknown",
             UnknownSet = "unknown",
-            PreparationTitle = "Resource load failed",
-            PreparationMessagePattern = "Preparing custom level \"{0}\" failed; the load was stopped.\n{1}",
+            InitFallbackLevel = "DIYLevel Initialization",
+            PreparationTitle = "Resource Load Failed",
+            PreparationMessagePattern = "Preparing custom level \"{0}\" failed; loading was stopped.\n{1}",
             PreparationMissingFile = "Missing file: ",
             PreparationMissingFolder = "Missing folder: ",
             PreparationError = "Error: "
@@ -61,133 +61,175 @@ namespace DIYLevelFastInit.ResourceFailures
         private static readonly LocalizedText Chinese = new LocalizedText
         {
             Title = "DIYLevel 资源读取失败",
-            Header = "必需的 DIYLevel 资源加载或使用失败，请检查前置、地图冲突。",
-            LevelSetPattern = "所属关卡集: {0}（{1}）",
-            LevelPattern = "，关卡: {0} ({1})",
-            ResourceLabel = "资源：",
-            TemplateLabel = "模板：",
-            ErrorLine = "错误: {0}",
+            Header = "必需的 DIYLevel 资源加载或使用失败，请检查前置依赖包、DLC 资源或地图冲突。",
+            LevelSetPattern = "所属关卡集：{0}（{1}）",
+            LevelPattern = "，关卡：{0}（{1}）",
+            MissingBundleLabel = "缺失或未加载的资源包：",
+            ResourceLabel = "缺失资源：",
+            TemplateLabel = "配置模板：",
+            ErrorLine = "错误原因：{0}",
             UnknownResource = "未知资源",
-            UnknownBundle = "未知bundle",
-            NullReferencePattern = "前置资源引用为 null（调用方 {0}，无法解析资源路径）",
-            NullReferenceNoCaller = "前置资源引用为 null（无法解析资源路径）",
+            UnknownBundle = "未知资源包",
+            NullReferencePattern = "前置资源引用为空（调用方 {0}，无法解析具体资源路径）",
+            NullReferenceNoCaller = "前置资源引用为空（无法解析具体资源路径）",
             UnknownLevel = "未知",
             UnknownSet = "未知",
+            InitFallbackLevel = "DIYLevel 初始化",
             PreparationTitle = "资源加载失败",
             PreparationMessagePattern = "自定义关卡 \"{0}\" 资源准备失败，已停止加载。\n{1}",
             PreparationMissingFile = "缺少文件：",
             PreparationMissingFolder = "缺少目录：",
-            PreparationError = "错误："
+            PreparationError = "错误原因："
         };
 
-        private static readonly LocalizedText Japanese = new LocalizedText
+        // Optional override for isolated offline tests.
+        internal static SupportedLanguages? LanguageOverride { get; set; }
+
+        internal static bool IsChinese()
         {
-            Title = "DIYLevel リソース読み込み失敗",
-            Header = "必要な DIYLevel リソースの読み込みまたは使用に失敗しました。前提リソースとマップの競合を確認してください。",
-            LevelSetPattern = "レベルセット: {0}（{1}）",
-            LevelPattern = "、レベル: {0} ({1})",
-            ResourceLabel = "リソース: ",
-            TemplateLabel = "テンプレート: ",
-            ErrorLine = "エラー: {0}",
-            UnknownResource = "不明なリソース",
-            UnknownBundle = "不明なバンドル",
-            NullReferencePattern = "前提リソースの参照が null です（呼び出し元 {0}、アセットパスを解決できません）",
-            NullReferenceNoCaller = "前提リソースの参照が null です（アセットパスを解決できません）",
-            UnknownLevel = "不明",
-            UnknownSet = "不明",
-            PreparationTitle = "リソース読み込み失敗",
-            PreparationMessagePattern = "カスタムレベル \"{0}\" の準備に失敗し、読み込みを中止しました。\n{1}",
-            PreparationMissingFile = "ファイルが見つかりません: ",
-            PreparationMissingFolder = "フォルダが見つかりません: ",
-            PreparationError = "エラー: "
-        };
-
-        private static readonly LocalizedText Korean = new LocalizedText
-        {
-            Title = "DIYLevel 리소스 로드 실패",
-            Header = "필수 DIYLevel 리소스를 로드하거나 사용하지 못했습니다. 사전 요구 사항과 맵 충돌을 확인하세요.",
-            LevelSetPattern = "레벨 세트: {0} ({1})",
-            LevelPattern = ", 레벨: {0} ({1})",
-            ResourceLabel = "리소스: ",
-            TemplateLabel = "템플릿: ",
-            ErrorLine = "오류: {0}",
-            UnknownResource = "알 수 없는 리소스",
-            UnknownBundle = "알 수 없는 번들",
-            NullReferencePattern = "사전 요구 리소스 참조가 null입니다(호출자 {0}, 에셋 경로 확인 불가)",
-            NullReferenceNoCaller = "사전 요구 리소스 참조가 null입니다(에셋 경로 확인 불가)",
-            UnknownLevel = "알 수 없음",
-            UnknownSet = "알 수 없음",
-            PreparationTitle = "리소스 로드 실패",
-            PreparationMessagePattern = "커스텀 레벨 \"{0}\" 준비 실패, 로드가 중단되었습니다.\n{1}",
-            PreparationMissingFile = "누락된 파일: ",
-            PreparationMissingFolder = "누락된 폴더: ",
-            PreparationError = "오류: "
-        };
-
-        private static bool resolved;
-        private static LocalizedText current;
+            SupportedLanguages language = GetLanguageSafe();
+            return language == SupportedLanguages.Chinese || language == SupportedLanguages.ChineseTraditional;
+        }
 
         internal static LocalizedText Current
         {
-            get
-            {
-                if (!resolved)
-                {
-                    current = For(Localization.GetLanguage());
-                    resolved = true;
-                }
-                return current;
-            }
+            get { return For(GetLanguageSafe()); }
         }
 
-        // Tests and menu/language changes call this before reading Current again.
+        // Kept for compatibility with tests and callers; Current resolves dynamically.
         internal static void Invalidate()
         {
-            resolved = false;
-            current = null;
         }
 
-        // Mapping is intentionally explicit: Chinese and ChineseTraditional share the Chinese table; Japanese and
-        // Korean have their own; every other game language gets the complete English table.
+        // Chinese (Simplified/Traditional) uses Chinese; all other game languages use English.
         internal static LocalizedText For(SupportedLanguages language)
         {
-            switch (language)
-            {
-                case SupportedLanguages.Chinese:
-                case SupportedLanguages.ChineseTraditional:
-                    return Chinese;
-                case SupportedLanguages.Japanese:
-                    return Japanese;
-                case SupportedLanguages.Korean:
-                    return Korean;
-                default:
-                    return English;
-            }
+            if (language == SupportedLanguages.Chinese || language == SupportedLanguages.ChineseTraditional)
+                return Chinese;
+            return English;
         }
 
-        // FastInit's first reason line names the exception; classify it so the popup shows the quoted missing path
-        // instead of a raw exception line, and fall back to the first line for anything unexpected.
+        private static SupportedLanguages GetLanguageSafe()
+        {
+            if (LanguageOverride.HasValue) return LanguageOverride.Value;
+            try { return Localization.GetLanguage(); }
+            catch { return SupportedLanguages.English; }
+        }
+
+        // Fallback formatter when a preparation error arrives as raw log text instead of a
+        // structured PreparationFailure. Unwraps TargetInvocationException and translates
+        // common file/resource exceptions into clear CN/EN text.
         internal static string PreparationMessage(string scene, string reason)
         {
-            LocalizedText text = Current;
-            string safe = reason ?? string.Empty;
+            bool chinese = IsChinese();
+            LocalizedText text = chinese ? Chinese : English;
+            string safe = UnwrapReasonText(reason ?? string.Empty);
             string detail;
-            if (safe.IndexOf("FileNotFoundException", StringComparison.Ordinal) >= 0)
-                detail = text.PreparationMissingFile + ExtractQuotedPath(safe);
+
+            if (safe.IndexOf("FileNotFoundException", StringComparison.Ordinal) >= 0
+                || safe.IndexOf("IsolatedStorageException", StringComparison.Ordinal) >= 0)
+            {
+                string quoted = ExtractQuotedPath(safe);
+                if (!string.IsNullOrEmpty(quoted))
+                    detail = text.PreparationMissingFile + PreparationFailure.ShortenBundlePath(quoted)
+                        + (chinese ? "\n完整路径：" : "\nPath: ") + PreparationFailure.NormalizePath(quoted);
+                else if (safe.IndexOf("Missing info bundle", StringComparison.OrdinalIgnoreCase) >= 0)
+                    detail = chinese
+                        ? "缺少关卡集信息文件（info*），请检查该关卡集目录是否完整。"
+                        : "Missing level set info bundle (info*); check the level set folder.";
+                else
+                    detail = text.PreparationMissingFile + safe;
+            }
             else if (safe.IndexOf("DirectoryNotFoundException", StringComparison.Ordinal) >= 0)
-                detail = text.PreparationMissingFolder + ExtractQuotedPath(safe);
+            {
+                string quoted = ExtractQuotedPath(safe);
+                detail = text.PreparationMissingFolder + (!string.IsNullOrEmpty(quoted)
+                    ? PreparationFailure.NormalizePath(quoted)
+                    : safe);
+            }
+            else if (safe.IndexOf("unresolved level references", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = chinese
+                    ? "关卡引用的前置资源未能解析（可能缺少共享依赖包 common*/commonW*、前置关卡集或版本不匹配，详见 BepInEx 日志）。\n详情：" + StripExceptionPrefix(safe)
+                    : "Unresolved external level references (missing shared packs common*/commonW*, prerequisite set, or version mismatch; see BepInEx log).\nDetail: " + StripExceptionPrefix(safe);
+            }
+            else if (safe.IndexOf("Qichi", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = chinese
+                    ? "七池地图运行库（QichiRuntime / qichi_assets）缺失或加载失败，请检查运行库安装。\n详情：" + StripExceptionPrefix(safe)
+                    : "Qichi runtime (QichiRuntime / qichi_assets) is missing or failed to load.\nDetail: " + StripExceptionPrefix(safe);
+            }
+            else if (safe.IndexOf("NullReferenceException", StringComparison.Ordinal) >= 0)
+            {
+                detail = chinese
+                    ? "必需的关卡资源或前置依赖返回空值（NullReferenceException），请检查缺少的前置资源包、DLC 资源或地图冲突（详见 BepInEx 日志）。"
+                    : "A required level asset or prerequisite returned null (NullReferenceException). Check missing dependency packs, DLC assets, or map conflicts (see BepInEx log).";
+            }
+            else if (safe.IndexOf("Cannot load info dependency", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("Cannot start info dependency", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                string stripped = StripExceptionPrefix(safe);
+                detail = chinese
+                    ? "无法加载关卡依赖资源包（文件可能缺失或损坏）：" + stripped
+                    : "Failed to load level dependency bundle (file may be missing or corrupted): " + stripped;
+            }
+            else if (safe.IndexOf("Level no longer in catalog", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("DIY level not found in catalog", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("Missing scene directory entry", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = chinese
+                    ? "关卡不在当前目录中，请点击「刷新关卡列表」或等待启动扫描完成后重试。"
+                    : "Level is not in the current catalog. Refresh the level list or wait for startup loading to finish.";
+            }
+            else if (safe.IndexOf("being prepared", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("catalog refresh is in progress", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = chinese
+                    ? "关卡资源包正在初始化或刷新中，请等待右上角进度完成后重试。"
+                    : "Level bundles are still preparing or refreshing. Wait for the corner progress indicator to finish.";
+            }
             else
-                detail = text.PreparationError + safe;
+            {
+                detail = text.PreparationError + StripExceptionPrefix(safe);
+            }
+
             return string.Format(text.PreparationMessagePattern, scene ?? string.Empty, detail);
+        }
+
+        internal static string UnwrapReasonText(string reason)
+        {
+            if (string.IsNullOrEmpty(reason)) return string.Empty;
+            const string innerMarker = "---> ";
+            int idx = reason.IndexOf(innerMarker, StringComparison.Ordinal);
+            if (idx >= 0 && reason.IndexOf("TargetInvocationException", StringComparison.Ordinal) >= 0)
+                return reason.Substring(idx + innerMarker.Length).Trim();
+            return reason.Trim();
+        }
+
+        private static string StripExceptionPrefix(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return string.Empty;
+            int colon = text.IndexOf(": ", StringComparison.Ordinal);
+            if (colon > 0 && colon < 60 && text.IndexOf("Exception", 0, colon, StringComparison.Ordinal) >= 0)
+                return text.Substring(colon + 2).Trim();
+            return text;
         }
 
         private static string ExtractQuotedPath(string reason)
         {
             int first = reason.IndexOf('"');
-            if (first < 0) return reason;
-            int second = reason.IndexOf('"', first + 1);
-            if (second < 0) return reason;
-            return reason.Substring(first + 1, second - first - 1);
+            if (first >= 0)
+            {
+                int second = reason.IndexOf('"', first + 1);
+                if (second > first + 1) return reason.Substring(first + 1, second - first - 1);
+            }
+            first = reason.IndexOf('\'');
+            if (first >= 0)
+            {
+                int second = reason.IndexOf('\'', first + 1);
+                if (second > first + 1) return reason.Substring(first + 1, second - first - 1);
+            }
+            return string.Empty;
         }
     }
 }

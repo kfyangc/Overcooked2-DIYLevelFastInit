@@ -67,15 +67,25 @@ namespace DIYLevelFastInit
                 // targets (or the set being converted itself) must wait.
                 string preparing;
                 if (!TryFindScenePath(sceneName, out preparing) || FastInitPlugin.InfoSetPreparing(preparing))
-                    throw new InvalidOperationException("DIY info bundles are being prepared; wait for startup to finish");
+                {
+                    ResourceFailures.PreparationFailure failure = ResourceFailures.PreparationFailure.StillPreparing(sceneName, false);
+                    ResourceFailures.PreparationFailureNotice.Report(sceneName, failure);
+                    throw new ResourceFailures.PreparationFailureException(failure);
+                }
             }
-            if (FastInitPlugin.Syncing) throw new InvalidOperationException("DIY catalog refresh is in progress; retry after it completes");
+            if (FastInitPlugin.Syncing)
+            {
+                ResourceFailures.PreparationFailure failure = ResourceFailures.PreparationFailure.StillPreparing(sceneName, true);
+                ResourceFailures.PreparationFailureNotice.Report(sceneName, failure);
+                throw new ResourceFailures.PreparationFailureException(failure);
+            }
             ResourceFailures.PreparationFailureNotice.BeginAttempt(sceneName);
             try { PrepareLevel(sceneName); }
             catch (Exception e)
             {
                 _pendingScene = null;
                 EndSaveSelectionView(CaptureSaveSelectionView(), true);
+                ResourceFailures.PreparationFailureNotice.ReportException(sceneName, e);
                 FastInitPlugin.Log.LogError("DIY level preparation failed [" + sceneName + "]: " + e);
                 ReleaseUnused();
                 throw;
@@ -95,7 +105,12 @@ namespace DIYLevelFastInit
                 string published;
                 if (!TryFindScenePath(sceneName, out published)) return false;
             }
-            if (FastInitPlugin.Syncing) throw new InvalidOperationException("DIY catalog refresh is in progress; retry after it completes");
+            if (FastInitPlugin.Syncing)
+            {
+                ResourceFailures.PreparationFailure failure = ResourceFailures.PreparationFailure.StillPreparing(sceneName, true);
+                ResourceFailures.PreparationFailureNotice.Report(sceneName, failure);
+                throw new ResourceFailures.PreparationFailureException(failure);
+            }
             if (_serverPreparing)
             {
                 FastInitPlugin.Log.LogDebug("DIY level preparation already pending; ignoring duplicate load: " + sceneName);
@@ -103,7 +118,14 @@ namespace DIYLevelFastInit
             }
             if (FastInitPlugin.Instance == null) return LoadPrefix(sceneName);
             ResourceFailures.PreparationFailureNotice.BeginAttempt(sceneName);
-            string path = FindScenePath(sceneName);
+            string path;
+            try { path = FindScenePath(sceneName); }
+            catch (Exception e)
+            {
+                ResourceFailures.PreparationFailureNotice.ReportException(sceneName, e);
+                FastInitPlugin.Log.LogError("DIY level preparation failed [" + sceneName + "]: " + e);
+                throw;
+            }
             ServerPreparation request = new ServerPreparation(++_serverPreparationGeneration);
             ClientLoadGate.Cancel("server level entry");
             _pendingScene = sceneName;
@@ -215,9 +237,18 @@ namespace DIYLevelFastInit
             System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
             if (!current()) yield break;
             ReleaseUnused();
+            if (!Directory.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingLevelSetFolder(scene, path));
             List<FileInfo> files = FastInitHost.SafeGetFiles(new DirectoryInfo(path), "info*");
-            if (files.Count == 0) throw new FileNotFoundException("Missing info bundle", path);
-            HashSet<string> requiredBundles = InfoBundleGraph.Required(files[0].FullName, Path.Combine(path, scene));
+            if (files.Count == 0)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingInfoBundle(scene, path));
+            string scenePath = Path.Combine(path, scene);
+            if (!File.Exists(scenePath))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingSceneBundle(scene, path, scenePath));
+            HashSet<string> requiredBundles = InfoBundleGraph.Required(files[0].FullName, scenePath);
             if (client) _clientPreparingBundles = requiredBundles;
             else _preparingBundles = requiredBundles;
             // Ensure every shared dependency bundle (common0* and commonW*) has settled
@@ -260,7 +291,9 @@ namespace DIYLevelFastInit
                 yield return EnsureLevelInfoAsync(path, scene, info, 10, current);
                 if (!current()) yield break;
                 full = info.Value;
-                if (full == null) throw new IOException("Missing selected LevelInfo: " + scene);
+                if (full == null)
+                    throw new ResourceFailures.PreparationFailureException(
+                        ResourceFailures.PreparationFailure.MissingBundleAsset(scene, path, files[0].FullName, scene + " (LevelInfo)"));
                 FastInitPlugin.Log.LogInfo(context + "level info asset ready: " + scene + " (" + assetTimer.ElapsedMilliseconds + " ms elapsed)");
             }
             finally { info.Value = null; }
@@ -268,10 +301,12 @@ namespace DIYLevelFastInit
         // dependency bundles are still loading; resolve them before config factories.
         Box<LevelInfoSO> level = new Box<LevelInfoSO>();
         level.Value = full;
-        yield return EnsureResolvedReferences(path, scene, files[0].FullName, requiredBundles, current, level);
+        yield return EnsureResolvedReferences(path, scene, files[0].FullName, scenePath, requiredBundles, current, level);
         if (!current()) yield break;
         full = level.Value;
-        if (full == null) throw new IOException("Missing selected LevelInfo after reference resolution: " + scene);
+        if (full == null)
+            throw new ResourceFailures.PreparationFailureException(
+                ResourceFailures.PreparationFailure.MissingBundleAsset(scene, path, files[0].FullName, scene + " (LevelInfo)"));
             Sets[path].SceneDependencies[scene] = requiredBundles;
             FastInitPlugin.Log.LogInfo("async " + context + "level resources ready: " + scene + " (" + timer.ElapsedMilliseconds + " ms elapsed)");
             LevelLoadProgress = context + "0/4";
@@ -301,11 +336,12 @@ namespace DIYLevelFastInit
         // own NullReferenceException. Two reload attempts cover a settle that completes
         // mid-wait; a persisting null is a broken dependency and fails with a precise
         // message instead.
-        private static IEnumerator EnsureResolvedReferences(string path, string scene, string infoFile,
+        private static IEnumerator EnsureResolvedReferences(string path, string scene, string infoFile, string sceneFile,
             HashSet<string> requiredBundles, Func<bool> current, Box<LevelInfoSO> full)
         {
             string detail;
-            int unresolved = CountUnresolvedReferences(full.Value, out detail);
+            Dictionary<string, int> parts;
+            int unresolved = CountUnresolvedReferences(full.Value, out detail, out parts);
             if (unresolved == 0) yield break;
             FastInitPlugin.Log.LogWarning("level references unresolved: " + scene + " (" + detail
                 + "; shared bundles " + WLoaderInterop.StateDescription() + ")");
@@ -323,11 +359,14 @@ namespace DIYLevelFastInit
                 LoadedSet set;
                 full.Value = Sets.TryGetValue(path, out set) && set.LoadedLevels.ContainsKey(scene) ? set.LoadedLevels[scene] : null;
             }
-            unresolved = CountUnresolvedReferences(full.Value, out detail);
+            unresolved = CountUnresolvedReferences(full.Value, out detail, out parts);
             if (unresolved > 0)
-                throw new IOException("unresolved level references: " + scene + " (" + detail
-                    + "; shared bundles " + WLoaderInterop.StateDescription()
-                    + ", reinstall the dependency pack if this repeats)");
+            {
+                ResourceFailures.UnresolvedReferenceReport report = InfoBundleGraph.DiagnoseUnresolved(
+                    scene, infoFile, sceneFile, requiredBundles, parts, FastInitPlugin.GetDiyPluginDir());
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.UnresolvedReferences(scene, path, report));
+            }
         }
 
         private static void DropCachedSet(string path, HashSet<string> requiredBundles)

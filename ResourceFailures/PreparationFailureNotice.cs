@@ -1,36 +1,38 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
 using BepInEx.Logging;
 using UnityEngine;
 
 namespace DIYLevelFastInit.ResourceFailures
 {
-    // FastInit 1.7 reports on-demand preparation failures through its BepInEx ManualLogSource ("FastInitPlugin.Log")
-    // on both the direct LoadPrefix path ("DIY level preparation failed [scene]: exception", rethrown) and the
-    // server/warm FastInitHost.Guard path ("DIY level preparation [scene] failed: exception"). Those events never
-    // reach Application.logMessageReceivedThreaded: BepInEx's UnityLogListener writes raw text into the log stream,
-    // which does not raise the managed log callbacks. Detection therefore hooks BepInEx's own log bus through
-    // PreparationLogListener — the same bus every ManualLogSource (and UnityLogSource forwarding Unity logs)
-    // publishes to — so both paths are caught without patching FastInit internals.
-    //
-    // The parsed failure queues here and the native dialog is shown on the main thread from the plugin tick. Queued
-    // notices are kept until the dialog is actually shown (a startup warm-scan failure fires long before the
-    // frontend exists), deduplicated within a load attempt, and bounded while queued. A new explicit attempt can
-    // report the same scene again. While the FailureGate popup is active the notices wait.
+    // Receives structured FastInit preparation failures directly (via Report / ReportException)
+    // and also observes BepInEx's log bus through PreparationLogListener as a fallback for
+    // unexpected preparation errors. Queued notices wait until T17DialogBoxManager is ready,
+    // deduplicate per load attempt, and format in CN/EN at display time.
     internal static class PreparationFailureNotice
     {
+        private sealed class NoticeItem
+        {
+            internal string Scene;
+            internal string RawReason;
+            internal PreparationFailure Structured;
+        }
+
         // FastInitHost.Guard catch: "DIY level preparation [scene] failed: reason"
         private const string SceneFirstTrigger = "DIY level preparation [";
+        private const string ClientFirstTrigger = "DIY client preparation [";
         private const string SceneFirstMarker = "] failed:";
         // LoadPrefix catch: "DIY level preparation failed [scene]: reason"
         private const string FailedFirstTrigger = "DIY level preparation failed [";
         private const string FailedFirstMarker = "]:";
         private const int MaxPendingNotices = 5;
-        private const int MaxReasonLength = 220;
+        private const int MaxReasonLength = 400;
 
         private static readonly object Gate = new object();
         private static readonly HashSet<string> reported = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        private static readonly List<string[]> pending = new List<string[]>();
+        private static readonly List<NoticeItem> pending = new List<NoticeItem>();
         private static T17DialogBox activeDialog;
         private static int shown;
         private static bool popupWaitLogged;
@@ -48,12 +50,93 @@ namespace DIYLevelFastInit.ResourceFailures
 
         internal static void BeginAttempt(string scene)
         {
+            if (string.IsNullOrEmpty(scene)) return;
             lock (Gate)
             {
                 reported.Remove(scene);
                 for (int i = pending.Count - 1; i >= 0; i--)
-                    if (string.Equals(pending[i][0], scene, StringComparison.OrdinalIgnoreCase)) pending.RemoveAt(i);
+                    if (string.Equals(pending[i].Scene, scene, StringComparison.OrdinalIgnoreCase)) pending.RemoveAt(i);
             }
+        }
+
+        internal static bool TryExtractGuardScene(string what, out string scene)
+        {
+            scene = string.Empty;
+            if (string.IsNullOrEmpty(what)) return false;
+            if (TryExtractBracketed(what, SceneFirstTrigger, out scene)) return true;
+            if (TryExtractBracketed(what, ClientFirstTrigger, out scene)) return true;
+            return false;
+        }
+
+        private static bool TryExtractBracketed(string text, string prefix, out string value)
+        {
+            value = string.Empty;
+            if (!text.StartsWith(prefix, StringComparison.Ordinal)) return false;
+            int end = text.IndexOf(']', prefix.Length);
+            if (end <= prefix.Length) return false;
+            value = text.Substring(prefix.Length, end - prefix.Length);
+            return value.Length > 0;
+        }
+
+        internal static void Report(string scene, PreparationFailure failure)
+        {
+            if (failure == null) return;
+            string key = string.IsNullOrEmpty(scene) ? failure.SceneName : scene;
+            if (string.IsNullOrEmpty(key)) key = "__unknown__";
+            if (string.IsNullOrEmpty(failure.SceneName) && !string.IsNullOrEmpty(scene))
+                failure.SceneName = scene;
+            FailureInfo activeFailure = FailureGate.First;
+            if (activeFailure != null && !string.IsNullOrEmpty(scene)
+                && string.Equals(activeFailure.SceneName, scene, StringComparison.OrdinalIgnoreCase))
+                return;
+            lock (Gate)
+            {
+                if (pending.Count >= MaxPendingNotices) return;
+                if (!reported.Add(key)) return;
+                pending.Add(new NoticeItem { Scene = key, Structured = failure, RawReason = failure.LogSummary });
+            }
+            BlockerLog.Warning("Preparation", "OBSERVED",
+                "FastInit level preparation failed; scene=" + key + " kind=" + failure.Kind + " detail=" + failure.LogSummary);
+        }
+
+        internal static void ReportException(string scene, Exception exception)
+        {
+            if (exception == null) return;
+            Exception unwrapped = UnwrapException(exception);
+            PreparationFailureException structured = unwrapped as PreparationFailureException;
+            if (structured != null && structured.Failure != null)
+            {
+                Report(scene, structured.Failure);
+                return;
+            }
+            FileNotFoundException fnf = unwrapped as FileNotFoundException;
+            if (fnf != null && !string.IsNullOrEmpty(fnf.FileName))
+            {
+                Report(scene, PreparationFailure.MissingDependencyFile(scene, fnf.FileName));
+                return;
+            }
+            FailureInfo activeFailure = FailureGate.First;
+            if (activeFailure != null && !string.IsNullOrEmpty(scene)
+                && string.Equals(activeFailure.SceneName, scene, StringComparison.OrdinalIgnoreCase))
+                return;
+            string key = string.IsNullOrEmpty(scene) ? "__unknown__" : scene;
+            string reason = unwrapped.GetType().FullName + (string.IsNullOrEmpty(unwrapped.Message) ? string.Empty : ": " + unwrapped.Message);
+            reason = FirstLine(reason, 0);
+            lock (Gate)
+            {
+                if (pending.Count >= MaxPendingNotices) return;
+                if (!reported.Add(key)) return;
+                pending.Add(new NoticeItem { Scene = key, RawReason = reason });
+            }
+            BlockerLog.Warning("Preparation", "OBSERVED",
+                "FastInit level preparation failed; scene=" + key + " reason=" + reason);
+        }
+
+        private static Exception UnwrapException(Exception ex)
+        {
+            while (ex is TargetInvocationException && ex.InnerException != null)
+                ex = ex.InnerException;
+            return ex;
         }
 
         // Called from any thread by PreparationLogListener with the raw log text.
@@ -73,13 +156,13 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 if (pending.Count >= MaxPendingNotices) return;
                 if (!reported.Add(scene)) return;
-                pending.Add(new string[] { scene, reason });
+                pending.Add(new NoticeItem { Scene = scene, RawReason = reason });
             }
             BlockerLog.Warning("Preparation", "OBSERVED",
                 "FastInit level preparation failed; scene=" + scene + " reason=" + reason);
         }
 
-        // Both observed log shapes share the bracketed scene; the marker after the closing bracket decides the path.
+        // All observed log shapes share the bracketed scene; the marker after the closing bracket decides the path.
         // Scene and reason must round-trip from arbitrary log text, so parsing is strict: a matching trigger without
         // its marker (for example FastInit's "already pending" debug line) is rejected.
         internal static bool TryParse(string condition, out string scene, out string reason)
@@ -87,29 +170,25 @@ namespace DIYLevelFastInit.ResourceFailures
             scene = string.Empty;
             reason = string.Empty;
             if (string.IsNullOrEmpty(condition)) return false;
-            int start = condition.IndexOf(SceneFirstTrigger, StringComparison.Ordinal);
-            if (start >= 0)
+            if (TryParseTrigger(condition, SceneFirstTrigger, SceneFirstMarker, out scene, out reason)) return true;
+            if (TryParseTrigger(condition, ClientFirstTrigger, SceneFirstMarker, out scene, out reason)) return true;
+            if (TryParseTrigger(condition, FailedFirstTrigger, FailedFirstMarker, out scene, out reason)) return true;
+            return false;
+        }
+
+        private static bool TryParseTrigger(string condition, string trigger, string marker, out string scene, out string reason)
+        {
+            scene = string.Empty;
+            reason = string.Empty;
+            int start = condition.IndexOf(trigger, StringComparison.Ordinal);
+            if (start < 0) return false;
+            int sceneStart = start + trigger.Length;
+            int sceneEnd = condition.IndexOf(']', sceneStart);
+            if (sceneEnd > sceneStart && StartsWithAt(condition, marker, sceneEnd))
             {
-                int sceneStart = start + SceneFirstTrigger.Length;
-                int sceneEnd = condition.IndexOf(']', sceneStart);
-                if (sceneEnd > sceneStart && StartsWithAt(condition, SceneFirstMarker, sceneEnd))
-                {
-                    scene = condition.Substring(sceneStart, sceneEnd - sceneStart);
-                    reason = FirstLine(condition, sceneEnd + SceneFirstMarker.Length);
-                    return scene.Length > 0;
-                }
-            }
-            start = condition.IndexOf(FailedFirstTrigger, StringComparison.Ordinal);
-            if (start >= 0)
-            {
-                int sceneStart = start + FailedFirstTrigger.Length;
-                int sceneEnd = condition.IndexOf(']', sceneStart);
-                if (sceneEnd > sceneStart && StartsWithAt(condition, FailedFirstMarker, sceneEnd))
-                {
-                    scene = condition.Substring(sceneStart, sceneEnd - sceneStart);
-                    reason = FirstLine(condition, sceneEnd + FailedFirstMarker.Length);
-                    return scene.Length > 0;
-                }
+                scene = condition.Substring(sceneStart, sceneEnd - sceneStart);
+                reason = FirstLine(condition, sceneEnd + marker.Length);
+                return scene.Length > 0;
             }
             return false;
         }
@@ -131,7 +210,7 @@ namespace DIYLevelFastInit.ResourceFailures
                 // The FailureGate popup owns the dialog flow while it is active; queued notices resume once the gate
                 // is acknowledged and reset (BlockerRuntime.ShowPopup defers to DialogActive the same way).
                 if (FailureGate.Active) return;
-                string[] next = null;
+                NoticeItem next = null;
                 lock (Gate)
                 {
                     if (pending.Count > 0) next = pending[0];
@@ -142,11 +221,11 @@ namespace DIYLevelFastInit.ResourceFailures
             catch (Exception ex) { BlockerLog.Error("Preparation", "TICK_FAILED", ex.ToString()); }
         }
 
-        private static void Show(string[] item)
+        private static void Show(NoticeItem item)
         {
             if (T17DialogBoxManager.Instance == null)
             {
-                // Keep the notice queued: a warm-scan failure fires long before the frontend exists.
+                // Keep the notice queued: a startup failure fires long before the frontend exists.
                 LogPopupWait("native dialog manager not ready yet");
                 return;
             }
@@ -156,9 +235,15 @@ namespace DIYLevelFastInit.ResourceFailures
                 LogPopupWait("native dialog pool has no available dialog");
                 return;
             }
-            string scene = item[0];
-            string message = ModLocalization.PreparationMessage(scene, item[1]);
-            dialog.Initialize(ModLocalization.Current.PreparationTitle, message, "Text.Button.Okay", null, null,
+            string scene = item.Scene;
+            bool chinese = ModLocalization.IsChinese();
+            string title = item.Structured != null
+                ? item.Structured.FormatTitle(chinese)
+                : ModLocalization.Current.PreparationTitle;
+            string message = item.Structured != null
+                ? item.Structured.FormatMessage(chinese)
+                : ModLocalization.PreparationMessage(scene, item.RawReason);
+            dialog.Initialize(title, message, "Text.Button.Okay", null, null,
                 T17DialogBox.Symbols.Error, false, false, false);
             dialog.OnConfirm = delegate
             {

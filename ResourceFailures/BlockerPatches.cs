@@ -298,26 +298,43 @@ namespace DIYLevelFastInit.ResourceFailures
                             || (__state.TemplateMissing && IsMissingResourceConsumerException(__exception)));
                     bool missingReference = !missingResourceConsumed && !missingTemplate && __state != null
                         && __state.MissingResourceReference && IsMissingResourceConsumerException(__exception);
+                    bool missingAssetLoad = !missingResourceConsumed && !missingTemplate && !missingReference && __state != null
+                        && __state.AssetFailureException != null && object.ReferenceEquals(__exception, __state.AssetFailureException);
+                    bool missingBundleLoad = !missingResourceConsumed && !missingTemplate && !missingReference && !missingAssetLoad && __state != null
+                        && !string.IsNullOrEmpty(__state.FailedBundleName)
+                        && (object.ReferenceEquals(__exception, __state.BundleFailureException) || IsMissingResourceConsumerException(__exception));
                     if (!FailureGate.Active && missingResourceConsumed)
                     {
                         ActivateResourceFailure("RecipeHelper resource consumer failed", __state.LevelInfo,
-                            __state.PlayerCount, __state.ConsumerFailureResource, __exception);
+                            __state.PlayerCount, __state.ConsumerFailureResource, __exception, __state.FailedBundleName);
                     }
                     else if (!FailureGate.Active && missingTemplate)
                     {
                         ActivateResourceFailure("DIYLevel template resource missing", __state.LevelInfo,
-                            __state.PlayerCount, __state.Resource, __exception);
+                            __state.PlayerCount, __state.Resource, __exception, __state.FailedBundleName);
                     }
                     else if (!FailureGate.Active && missingReference)
                     {
                         ActivateResourceFailureDetailed("DIYLevel resource reference missing", __state.LevelInfo,
                             __state.PlayerCount, __state.ConsumerFailureResource, __exception,
-                            __state.MissingReferenceCaller, Describe(__state.Resource));
+                            __state.MissingReferenceCaller, Describe(__state.Resource), __state.FailedBundleName);
+                    }
+                    else if (!FailureGate.Active && missingAssetLoad)
+                    {
+                        ActivateResourceFailure("DIYLevel asset load failed", __state.LevelInfo,
+                            __state.PlayerCount, __state.AssetFailureResource, __exception, __state.FailedBundleName);
+                    }
+                    else if (!FailureGate.Active && missingBundleLoad)
+                    {
+                        ActivateResourceFailure("DIYLevel asset bundle missing", __state.LevelInfo,
+                            __state.PlayerCount, __state.AssetFailureResource ?? __state.Resource, __exception, __state.FailedBundleName);
                     }
                     BlockerLog.Error("Resource", "SETUP_FAILED", (__state == null ? string.Empty : __state.Describe())
-                        + " resourceReadFailure=" + (missingResourceConsumed || missingTemplate || missingReference)
+                        + " resourceReadFailure=" + (missingResourceConsumed || missingTemplate || missingReference || missingAssetLoad || missingBundleLoad)
                         + " missingResourceConsumed=" + missingResourceConsumed + " missingTemplate=" + missingTemplate
-                        + " missingReference=" + missingReference
+                        + " missingReference=" + missingReference + " missingAssetLoad=" + missingAssetLoad
+                        + " missingBundleLoad=" + missingBundleLoad
+                        + " failedBundle=" + (__state == null ? string.Empty : (__state.FailedBundleName ?? string.Empty))
                         + " missingReferenceCaller=" + (__state == null ? string.Empty : __state.MissingReferenceCaller)
                         + " exception=" + __exception);
                 }
@@ -388,11 +405,18 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             if (__exception != null)
             {
+                if (CurrentTrace != null && !string.IsNullOrEmpty(__0))
+                {
+                    CurrentTrace.FailedBundleName = __0;
+                    CurrentTrace.BundleFailureException = __exception;
+                }
                 string detail = "bundle=" + (__0 ?? "null") + " result=" + (__result == null ? "null" : __result.ToString());
                 BlockerLog.Error("Resource", "BUNDLE_FAILED", detail + " setupTrace=" + (CurrentTrace != null) + " exception=" + __exception);
             }
             else if (__result == null)
             {
+                if (CurrentTrace != null && !string.IsNullOrEmpty(__0))
+                    CurrentTrace.FailedBundleName = __0;
                 BlockerLog.Debug("Resource", "BUNDLE_NULL", "bundle=" + (__0 ?? "null") + " returned null without a load exception");
             }
             return __exception;
@@ -452,6 +476,11 @@ namespace DIYLevelFastInit.ResourceFailures
             }
             if (CurrentTrace != null && object.ReferenceEquals(__0, CurrentTrace.Resource) && __exception != null)
                 CurrentTrace.TemplateFailureException = __exception;
+            if (CurrentTrace != null && __0 != null && __exception != null)
+            {
+                CurrentTrace.AssetFailureResource = __0;
+                CurrentTrace.AssetFailureException = __exception;
+            }
             if (__0 == null && CurrentTrace != null)
             {
                 // A level can reference a missing PseudoPrefabSO outright. LoadAsset(null) then throws before it can
@@ -534,6 +563,10 @@ namespace DIYLevelFastInit.ResourceFailures
             internal Exception TemplateFailureException;
             internal bool MissingResourceReference;
             internal string MissingReferenceCaller;
+            internal string FailedBundleName;
+            internal Exception BundleFailureException;
+            internal object AssetFailureResource;
+            internal Exception AssetFailureException;
             internal int PlayerCount;
             internal readonly NullLoadAggregate Nulls = new NullLoadAggregate();
             internal void RecordIgnoredNull(object resource)
@@ -577,11 +610,11 @@ namespace DIYLevelFastInit.ResourceFailures
         }
 
         private static void ActivateResourceFailure(string phase, object levelInfo, int playerCount,
-            object resource, Exception error)
+            object resource, Exception error, string failedBundleName = null)
         {
             try
             {
-                FailureGate.Activate(phase, levelInfo, playerCount, resource, error, "未知 DIYLevel");
+                FailureGate.Activate(phase, levelInfo, playerCount, resource, error, ModLocalization.Current.UnknownLevel, failedBundleName);
             }
             catch (Exception activationError)
             {
@@ -591,12 +624,12 @@ namespace DIYLevelFastInit.ResourceFailures
         }
 
         private static void ActivateResourceFailureDetailed(string phase, object levelInfo, int playerCount,
-            object resource, Exception error, string referenceCaller, string templateResource)
+            object resource, Exception error, string referenceCaller, string templateResource, string failedBundleName = null)
         {
             try
             {
-                FailureGate.ActivateDetailed(phase, levelInfo, playerCount, resource, error, "未知 DIYLevel",
-                    true, referenceCaller, templateResource);
+                FailureGate.ActivateDetailed(phase, levelInfo, playerCount, resource, error, ModLocalization.Current.UnknownLevel,
+                    true, referenceCaller, templateResource, failedBundleName);
             }
             catch (Exception activationError)
             {

@@ -40,6 +40,9 @@ namespace DIYLevelFastInit
                     catch (Exception e) { failure = e; }
                     if (failure != null)
                     {
+                        string prepScene;
+                        if (ResourceFailures.PreparationFailureNotice.TryExtractGuardScene(what, out prepScene))
+                            ResourceFailures.PreparationFailureNotice.ReportException(prepScene, failure);
                         FastInitPlugin.Log.LogError(what + " failed: " + failure);
                         yield break;
                     }

@@ -72,6 +72,8 @@ namespace DIYLevelFastInit
             if (!File.Exists(commonPath))
             {
                 Log.LogWarning("missing file: " + commonPath);
+                ResourceFailures.PreparationFailureNotice.Report("__startup_common__",
+                    ResourceFailures.PreparationFailure.MissingCoreFile(commonPath, null, false, null));
                 return false;
             }
             if (DuplicateCommonDialog.IsResident("common"))
@@ -79,13 +81,34 @@ namespace DIYLevelFastInit
                 DuplicateCommonDialog.RecordDuplicate("common", commonPath);
             }
             AssetBundle commonBundle = AssetBundle.LoadFromFile(commonPath);
-            if (commonBundle != null)
+            if (commonBundle == null)
             {
-                DuplicateCommonDialog.RecordLoaded("common", commonPath);
+                Log.LogError("failed to load core common bundle: " + commonPath);
+                ResourceFailures.PreparationFailureNotice.Report("__startup_common__",
+                    ResourceFailures.PreparationFailure.MissingCoreFile(commonPath, null, true, "AssetBundle.LoadFromFile returned null"));
+                return false;
             }
-            FiCover.SetValue(null, commonBundle.LoadAsset<Sprite>("diylevelcover"));
-            FiSessionPrefab.SetValue(null, commonBundle.LoadAsset<GameObject>("DIYLevelGameSession"));
+            DuplicateCommonDialog.RecordLoaded("common", commonPath);
+            Sprite cover = commonBundle.LoadAsset<Sprite>("diylevelcover");
+            GameObject sessionPrefab = commonBundle.LoadAsset<GameObject>("DIYLevelGameSession");
+            if (cover == null || sessionPrefab == null)
+            {
+                string missingAsset = cover == null ? "diylevelcover" : "DIYLevelGameSession";
+                Log.LogError("missing core asset \"" + missingAsset + "\" in common bundle: " + commonPath);
+                ResourceFailures.PreparationFailureNotice.Report("__startup_common__",
+                    ResourceFailures.PreparationFailure.MissingCoreFile(commonPath, missingAsset, false, null));
+                return false;
+            }
+            FiCover.SetValue(null, cover);
+            FiSessionPrefab.SetValue(null, sessionPrefab);
             LevelConfigFactory.InitializeTemplates(commonBundle);
+            if (!LevelConfigFactory.UsesRuntimeTemplates && FiConfigSo.GetValue(null) == null)
+            {
+                Log.LogError("missing core asset \"LevelConfigTemplateSO\" in common bundle: " + commonPath);
+                ResourceFailures.PreparationFailureNotice.Report("__startup_common__",
+                    ResourceFailures.PreparationFailure.MissingCoreFile(commonPath, "LevelConfigTemplateSO", false, null));
+                return false;
+            }
             FiCommonBundle.SetValue(null, commonBundle);
 
             DIYLevelAssetBundleManager.levelSetInfos = new List<KeyValuePair<string, LevelSetInfoSO>>();

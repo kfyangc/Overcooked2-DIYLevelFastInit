@@ -152,9 +152,9 @@ namespace DIYLevelFastInit.ResourceFailures
             float wanted = Mathf.Max(messageHeight, contentHeight + topInset);
 
             // The stock card lives inside a full-screen dialog root whose animated ContentHolder reports canvas-space
-            // coordinates, so the original HostUtilities bound (root edges) is always negative here. Bound the growth
-            // to a small fraction of the screen instead; the message only needs a few lines of extra height.
-            float extra = Mathf.Min(wanted - messageHeight, Mathf.Max(0f, root.rect.height * 0.15f));
+            // coordinates, so the original HostUtilities bound (root edges) is always negative here. Allow enough growth
+            // for multi-line missing-resource diagnostics while keeping comfortable screen margins.
+            float extra = Mathf.Min(wanted - messageHeight, Mathf.Max(0f, root.rect.height * 0.32f));
             float height = messageHeight + extra;
 
             float panelExtra = extra / panelFill;

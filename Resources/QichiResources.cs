@@ -19,6 +19,17 @@ namespace DIYLevelFastInit
             return string.Equals(Path.GetFileName(info), "info_qichi", StringComparison.OrdinalIgnoreCase);
         }
 
+        internal static bool IsAvailable
+        {
+            get
+            {
+                if (_resolved) return true;
+                foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+                    if (assembly.GetType("QichiRuntime.QichiRuntimePlugin", false) != null) return true;
+                return false;
+            }
+        }
+
         private static bool Resolve()
         {
             if (_resolved) return true;
@@ -37,7 +48,9 @@ namespace DIYLevelFastInit
                 _missingLogged = true;
                 return false;
             }
-            if (loader == null) throw new IOException("Unsupported Qichi runtime: missing resource loader");
+            if (loader == null)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "unsupported Qichi runtime: missing resource loader"));
             BindingFlags flags = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
             _start = runtime.GetMethod("TryLoadCustomBundlesOnce", flags, null, Type.EmptyTypes, null);
             _get = loader.GetMethod("GetLoadedQichi", flags, null, Type.EmptyTypes, null);
@@ -48,7 +61,8 @@ namespace DIYLevelFastInit
             if (_start == null || _start.ReturnType != typeof(void) || _get == null || _get.ReturnType != typeof(AssetBundle)
                 || _set == null || _set.ReturnType != typeof(void) || _request == null || _request.FieldType != typeof(AssetBundleCreateRequest)
                 || _loaded == null || _loaded.FieldType != typeof(bool) || _loading == null || _loading.FieldType != typeof(bool))
-                throw new IOException("Unsupported Qichi runtime resource loader; qichi_assets cannot be prepared safely");
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "unsupported Qichi runtime resource loader"));
             _resolved = true;
             return true;
         }
@@ -69,23 +83,30 @@ namespace DIYLevelFastInit
             if (request != null) return request;
             AssetBundle bundle = FindLoaded();
             if (bundle != null) { Adopt(bundle, null); return null; }
-            if ((bool)_loading.GetValue(null)) throw new IOException("Qichi runtime is loading without a resource request");
+            if ((bool)_loading.GetValue(null))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "Qichi runtime is loading without a resource request"));
             _loaded.SetValue(null, false);
             System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
             _start.Invoke(null, null);
             FastInitPlugin.Log.LogInfo("Qichi runtime request startup: " + timer.ElapsedMilliseconds + " ms before async wait");
             request = _request.GetValue(null) as AssetBundleCreateRequest;
-            if (request == null) throw new IOException("Qichi runtime could not start loading qichi_assets");
+            if (request == null)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "Qichi runtime could not start loading qichi_assets"));
             FastInitPlugin.Log.LogInfo("Qichi dependency loading: qichi_assets (runtime request)");
             return request;
         }
 
         private static void Adopt(AssetBundle bundle, AssetBundleCreateRequest request)
         {
-            if (bundle == null) throw new IOException("Qichi dependency failed: qichi_assets");
+            if (bundle == null)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "qichi_assets bundle returned null"));
             AssetBundleCreateRequest current = _request.GetValue(null) as AssetBundleCreateRequest;
             if (current != null && (!ReferenceEquals(current, request) || !current.isDone))
-                throw new IOException("Qichi runtime still has an active resource request");
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.QichiDependencyFailed(string.Empty, "Qichi runtime still has an active resource request"));
             bool changed = !ReferenceEquals(_get.Invoke(null, null), bundle) || !(bool)_loaded.GetValue(null);
             // Keep ownership in the runtime and stop its Update from reloading the same CAB.
             _set.Invoke(null, new object[] { bundle });

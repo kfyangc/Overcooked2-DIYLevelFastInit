@@ -16,6 +16,7 @@ namespace DIYLevelFastInit.ResourceFailures
         internal int PlayerCount;
         internal string Phase;
         internal string Resource;
+        internal string FailedBundleName;
         internal string ExceptionText;
         internal string ExceptionMessage;
         internal string ExceptionType;
@@ -25,12 +26,16 @@ namespace DIYLevelFastInit.ResourceFailures
 
         internal string PopupText()
         {
+            bool chinese = ModLocalization.IsChinese();
             LocalizedText text = ModLocalization.Current;
             string setDirectory = Safe(LevelSetDirectory, text.UnknownSet);
             string levelSetPath = CombinePath(Safe(LevelSetRoot, "levels"), setDirectory);
             string levelPath = CombinePath(levelSetPath, Safe(LevelFile, text.UnknownLevel));
             string levelLine = string.Format(text.LevelSetPattern, setDirectory, levelSetPath)
                 + string.Format(text.LevelPattern, Safe(LevelName, text.UnknownLevel), levelPath);
+            string bundleLine = string.IsNullOrEmpty(FailedBundleName)
+                ? string.Empty
+                : "\n" + text.MissingBundleLabel + FailedBundleName;
             string resourceLine;
             string templateLine = string.Empty;
             if (ReferenceMissing)
@@ -44,16 +49,49 @@ namespace DIYLevelFastInit.ResourceFailures
                     templateLine = "\n" + text.TemplateLabel + ResourceSummary(TemplateResource, text);
             }
             else resourceLine = text.ResourceLabel + ResourceSummary(Resource, text);
-            return text.Header + "\n" + levelLine + "\n" + resourceLine + templateLine + "\n" + FormatError(text);
+            return text.Header + "\n" + levelLine + bundleLine + "\n" + resourceLine + templateLine + "\n" + FormatError(text, chinese);
         }
 
-        private string FormatError(LocalizedText text)
+        private string FormatError(LocalizedText text, bool chinese)
         {
             string kind = Safe(ExceptionType, text.UnknownResource);
             int separator = kind.LastIndexOf('.');
             if (separator >= 0) kind = kind.Substring(separator + 1);
             string message = (ExceptionMessage ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
             if (message.Length > 220) message = message.Substring(0, 220);
+
+            if (!string.IsNullOrEmpty(FailedBundleName)
+                && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
+            {
+                return string.Format(text.ErrorLine, chinese
+                    ? "无法加载资源包 \"" + FailedBundleName + "\"（可能缺少对应 DLC、前置资源包或存在地图冲突）"
+                    : "Could not load bundle \"" + FailedBundleName + "\" (missing DLC, prerequisite pack, or map conflict)");
+            }
+            if (ReferenceMissing && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
+            {
+                return string.Format(text.ErrorLine, chinese
+                    ? "关卡引用的前置资源对象为空（可能缺少依赖包或版本不匹配）"
+                    : "Referenced prerequisite asset is null (missing dependency pack or version mismatch)");
+            }
+            if (string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
+            {
+                return string.Format(text.ErrorLine, chinese
+                    ? "目标资源缺失或加载返回空值（NullReferenceException）"
+                    : "Target asset is missing or returned null (NullReferenceException)");
+            }
+            if (string.Equals(kind, "FileNotFoundException", StringComparison.Ordinal)
+                || string.Equals(kind, "IsolatedStorageException", StringComparison.Ordinal))
+            {
+                return string.Format(text.ErrorLine, chinese
+                    ? "找不到所需文件（" + (message.Length == 0 ? kind : message) + "）"
+                    : "Required file not found (" + (message.Length == 0 ? kind : message) + ")");
+            }
+            if (string.Equals(kind, "DirectoryNotFoundException", StringComparison.Ordinal))
+            {
+                return string.Format(text.ErrorLine, chinese
+                    ? "找不到所需目录（" + (message.Length == 0 ? kind : message) + "）"
+                    : "Required folder not found (" + (message.Length == 0 ? kind : message) + ")");
+            }
             return string.Format(text.ErrorLine, kind + (message.Length == 0 ? string.Empty : ": " + message));
         }
 
@@ -199,13 +237,14 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static bool Active { get { lock (Gate) { return first != null; } } }
         internal static FailureInfo First { get { lock (Gate) { return first; } } }
 
-        internal static void Activate(string phase, object levelInfo, int playerCount, object resource, Exception error, string fallbackLevel)
+        internal static void Activate(string phase, object levelInfo, int playerCount, object resource, Exception error, string fallbackLevel, string failedBundleName = null)
         {
-            ActivateDetailed(phase, levelInfo, playerCount, resource, error, fallbackLevel, false, null, null);
+            ActivateDetailed(phase, levelInfo, playerCount, resource, error, fallbackLevel, false, null, null, failedBundleName);
         }
 
         internal static void ActivateDetailed(string phase, object levelInfo, int playerCount, object resource,
-            Exception error, string fallbackLevel, bool referenceMissing, string referenceCaller, string templateResource)
+            Exception error, string fallbackLevel, bool referenceMissing, string referenceCaller, string templateResource,
+            string failedBundleName = null)
         {
             FailureInfo info = new FailureInfo();
             info.SourceLevelInfo = levelInfo;
@@ -218,20 +257,22 @@ namespace DIYLevelFastInit.ResourceFailures
             info.PlayerCount = playerCount;
             info.Phase = phase;
             info.Resource = ResourceText(resource);
+            info.FailedBundleName = failedBundleName;
             info.ReferenceMissing = referenceMissing;
             info.ReferenceCaller = referenceCaller;
             info.TemplateResource = templateResource;
-            info.ExceptionText = error == null ? string.Empty : error.ToString();
-            info.ExceptionMessage = error == null ? string.Empty : error.Message;
-            info.ExceptionType = error == null ? "null result" : error.GetType().FullName;
+            Exception unwrapped = error is TargetInvocationException && error.InnerException != null ? error.InnerException : error;
+            info.ExceptionText = unwrapped == null ? string.Empty : unwrapped.ToString();
+            info.ExceptionMessage = unwrapped == null ? string.Empty : unwrapped.Message;
+            info.ExceptionType = unwrapped == null ? "null result" : unwrapped.GetType().FullName;
             if (string.IsNullOrEmpty(info.LevelName)) info.LevelName = fallbackLevel;
-            Activate(info, phase, error);
+            Activate(info, phase, unwrapped);
         }
 
         internal static void Activate(string phase, string message, Exception error)
         {
             FailureInfo info = new FailureInfo();
-            info.LevelName = "DIYLevel 初始化";
+            info.LevelName = ModLocalization.Current.InitFallbackLevel;
             info.LevelSetRoot = "levels";
             info.LevelFile = string.Empty;
             info.Phase = phase;
@@ -323,6 +364,7 @@ namespace DIYLevelFastInit.ResourceFailures
             if (resource == null) return string.Empty;
             string bundle = Text(resource, "bundleName");
             string path = Text(resource, "assetPath");
+            if (string.IsNullOrEmpty(path)) path = Text(resource, "prefabName");
             if (string.IsNullOrEmpty(bundle) && string.IsNullOrEmpty(path)) return resource.ToString();
             return "bundle=" + bundle + " asset=" + path;
         }

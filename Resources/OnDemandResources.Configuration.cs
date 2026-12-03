@@ -42,7 +42,8 @@ namespace DIYLevelFastInit
         {
             string path;
             if (TryFindScenePath(scene, out path)) return path;
-            throw new InvalidOperationException("DIY level not found in catalog: " + scene);
+            throw new ResourceFailures.PreparationFailureException(
+                ResourceFailures.PreparationFailure.CatalogOutOfSync(scene, "DIY level not found in catalog"));
         }
 
         private static void PrepareLevel(string scene)
@@ -52,24 +53,36 @@ namespace DIYLevelFastInit
             CancelPreview();
             ThumbnailCache.ClearMemory();
             ReleaseUnused();
+            if (!Directory.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingLevelSetFolder(scene, path));
             List<FileInfo> files = FastInitHost.SafeGetFiles(new DirectoryInfo(path), "info*");
-            if (files.Count > 0)
-            {
-                HashSet<string> requiredBundles = InfoBundleGraph.Required(files[0].FullName, Path.Combine(path, scene));
-                WLoaderInterop.EnsureAllReadySync();
-                LoadedSet cachedSet;
-                if (Sets.TryGetValue(path, out cachedSet) && cachedSet.SharedBundleRevision != WLoaderInterop.SettledRevision)
-                    DropCachedSet(path, requiredBundles);
-            }
+            if (files.Count == 0)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingInfoBundle(scene, path));
+            string scenePath = Path.Combine(path, scene);
+            if (!File.Exists(scenePath))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingSceneBundle(scene, path, scenePath));
+            HashSet<string> requiredBundles = InfoBundleGraph.Required(files[0].FullName, scenePath);
+            WLoaderInterop.EnsureAllReadySync();
+            LoadedSet cachedSet;
+            if (Sets.TryGetValue(path, out cachedSet) && cachedSet.SharedBundleRevision != WLoaderInterop.SettledRevision)
+                DropCachedSet(path, requiredBundles);
             LoadSet(path, scene);
             LevelInfoSO full = Resolve(path, scene);
             // Synchronous entry path (client replay/direct callers): no wait window
             // here, so unresolved references fail precisely before SetupConfig.
             string unresolvedDetail;
-            int unresolved = CountUnresolvedReferences(full, out unresolvedDetail);
+            Dictionary<string, int> unresolvedParts;
+            int unresolved = CountUnresolvedReferences(full, out unresolvedDetail, out unresolvedParts);
             if (unresolved > 0)
-                throw new IOException("unresolved level references: " + scene + " (" + unresolvedDetail
-                    + "; shared bundles " + WLoaderInterop.StateDescription() + ")");
+            {
+                ResourceFailures.UnresolvedReferenceReport report = InfoBundleGraph.DiagnoseUnresolved(
+                    scene, files[0].FullName, scenePath, requiredBundles, unresolvedParts, FastInitPlugin.GetDiyPluginDir());
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.UnresolvedReferences(scene, path, report));
+            }
             SceneDirectoryData.SceneDirectoryEntry entry = PrepareSessionEntry(scene);
             entry.LoadScreenOverride = full.screenshot;
             foreach (SceneDirectoryData.PerPlayerCountDirectoryEntry variant in entry.SceneVarients) PrepareVariant(full, variant);
@@ -84,14 +97,21 @@ namespace DIYLevelFastInit
         internal static int CountUnresolvedReferences(LevelInfoSO level)
         {
             string detail;
-            return CountUnresolvedReferences(level, out detail);
+            Dictionary<string, int> parts;
+            return CountUnresolvedReferences(level, out detail, out parts);
         }
 
         internal static int CountUnresolvedReferences(LevelInfoSO level, out string detail)
         {
+            Dictionary<string, int> parts;
+            return CountUnresolvedReferences(level, out detail, out parts);
+        }
+
+        internal static int CountUnresolvedReferences(LevelInfoSO level, out string detail, out Dictionary<string, int> parts)
+        {
             detail = null;
+            parts = new Dictionary<string, int>(StringComparer.Ordinal);
             if (level == null) return 0;
-            Dictionary<string, int> parts = new Dictionary<string, int>();
             Accumulate(parts, "recipes", CountNull(level.recipes, RecipeLimit(level)));
             Accumulate(parts, "includeRecipeMatchLists", CountNull(level.includeRecipeMatchLists, -1));
             Accumulate(parts, "optionalRecipeMatchListItems", CountNull(level.optionalRecipeMatchListItems, -1));
@@ -203,7 +223,8 @@ namespace DIYLevelFastInit
                 if (!string.Equals(entry.SceneVarients[0].SceneName, scene, StringComparison.OrdinalIgnoreCase)) continue;
                 return entry;
             }
-            throw new InvalidOperationException("Missing scene directory entry: " + scene);
+            throw new ResourceFailures.PreparationFailureException(
+                ResourceFailures.PreparationFailure.CatalogOutOfSync(scene, "Missing scene directory entry"));
         }
 
         private static void PrepareVariant(LevelInfoSO full, SceneDirectoryData.PerPlayerCountDirectoryEntry variant)

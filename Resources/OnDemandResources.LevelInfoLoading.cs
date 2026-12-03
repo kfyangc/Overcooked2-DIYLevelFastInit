@@ -26,7 +26,8 @@ namespace DIYLevelFastInit
                 if (string.Equals(set.Key, path, StringComparison.OrdinalIgnoreCase))
                     foreach (LevelInfoSO level in set.Value.levelInfos)
                         if (string.Equals(level.sceneName, scene, StringComparison.OrdinalIgnoreCase)) return level;
-            throw new IOException("Level no longer in catalog; refresh before loading: " + scene);
+            throw new ResourceFailures.PreparationFailureException(
+                ResourceFailures.PreparationFailure.CatalogOutOfSync(scene, "Level no longer in catalog"));
         }
 
         private static bool TryLevelAddress(LoadedSet set, LevelInfoSO metadata, out string address)
@@ -49,12 +50,13 @@ namespace DIYLevelFastInit
                 && string.Equals(level.sceneName, metadata.sceneName, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static LevelInfoSO FindFullLevel(LevelSetInfoSO info, string scene)
+        private static LevelInfoSO FindFullLevel(LevelSetInfoSO info, string scene, string setDir, string bundlePath)
         {
             if (info != null && info.levelInfos != null)
                 foreach (LevelInfoSO level in info.levelInfos)
                     if (level != null && string.Equals(level.sceneName, scene, StringComparison.OrdinalIgnoreCase)) return level;
-            throw new IOException("Level no longer in info bundle; refresh the catalog: " + scene);
+            throw new ResourceFailures.PreparationFailureException(
+                ResourceFailures.PreparationFailure.MissingBundleAsset(scene, setDir, bundlePath, scene + " (LevelInfo)"));
         }
 
         private static AssetBundleRequest StartLevelAssetRequest(AssetBundle bundle, string address, int priority)
@@ -87,8 +89,13 @@ namespace DIYLevelFastInit
         private static IEnumerator EnsureLevelInfoAsync(string path, string scene, Box<LevelInfoSO> result, int priority, Func<bool> current)
         {
             if (!LevelRequestCurrent(current)) yield break;
+            if (!Directory.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingLevelSetFolder(scene, path));
             List<FileInfo> files = FastInitHost.SafeGetFiles(new DirectoryInfo(path), "info*");
-            if (files.Count == 0) throw new FileNotFoundException("Missing info bundle", path);
+            if (files.Count == 0)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingInfoBundle(scene, path));
             LoadedSet set = GetLoadedSet(path, InfoBundles[files[0].FullName], files[0].FullName);
             LevelInfoSO full;
             if (set.LoadedLevels.TryGetValue(scene, out full) && full != null) { result.Value = full; yield break; }
@@ -140,7 +147,7 @@ namespace DIYLevelFastInit
                 finally { info.Value = null; }
                 FastInitPlugin.Log.LogInfo("level info fallback loaded: " + scene + " (LevelSetInfo)");
             }
-            full = FindFullLevel(set.Info, scene);
+            full = FindFullLevel(set.Info, scene, path, files[0].FullName);
             set.LoadedLevels[scene] = result.Value = full;
         }
 
@@ -149,7 +156,9 @@ namespace DIYLevelFastInit
             AssetBundleRequest pending;
             LevelSetInfoSO info = PendingInfos.TryGetValue(path, out pending)
                 ? pending.asset as LevelSetInfoSO : bundle.LoadAsset<LevelSetInfoSO>("LevelSetInfo");
-            if (info == null) throw new IOException("Missing LevelSetInfo: " + path);
+            if (info == null)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingBundleAsset(string.Empty, path, bundle != null ? Path.Combine(path, bundle.name) : path, "LevelSetInfo"));
             return info;
         }
 
@@ -180,7 +189,8 @@ namespace DIYLevelFastInit
                 set.InvalidAssets.Add(address);
             }
             if (set.Info == null) set.Info = ReadFullInfoSynchronously(path, set.Bundle);
-            full = FindFullLevel(set.Info, scene);
+            string bundlePath = set.Bundle != null ? Path.Combine(path, set.Bundle.name) : path;
+            full = FindFullLevel(set.Info, scene, path, bundlePath);
             set.LoadedLevels[scene] = full;
             return full;
         }

@@ -23,7 +23,9 @@ namespace DIYLevelFastInit
             {
                 yield return FastInitHost.WaitOp(request, "info " + Path.GetFileName(path));
                 result.Value = request.asset as LevelSetInfoSO;
-                if (result.Value == null) throw new IOException("Missing LevelSetInfo: " + path);
+                if (result.Value == null)
+                    throw new ResourceFailures.PreparationFailureException(
+                        ResourceFailures.PreparationFailure.MissingBundleAsset(string.Empty, path, bundle != null ? Path.Combine(path, bundle.name) : path, "LevelSetInfo"));
             }
             finally
             {
@@ -77,7 +79,9 @@ namespace DIYLevelFastInit
 
         private static AssetBundle GetInfoBundle(string path)
         {
-            if (FastInitPlugin.InfoFilePreparing(path)) throw new InvalidOperationException("DIY info bundle file is being prepared; retry after startup completes");
+            if (FastInitPlugin.InfoFilePreparing(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.StillPreparing(string.Empty, false));
             if (QichiResources.IsRequired(path)) QichiResources.Ensure();
             AssetBundle bundle;
             if (InfoBundles.TryGetValue(path, out bundle)) return bundle;
@@ -95,7 +99,14 @@ namespace DIYLevelFastInit
                     }
                 }
                 else bundle = LoadInfoBundleFile(path);
-                if (bundle == null) throw new IOException("Cannot load info dependency: " + path);
+                if (bundle == null)
+                {
+                    if (!File.Exists(path))
+                        throw new ResourceFailures.PreparationFailureException(
+                            ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path));
+                    throw new ResourceFailures.PreparationFailureException(
+                        ResourceFailures.PreparationFailure.CorruptOrUnreadableBundle(string.Empty, path, "AssetBundle.LoadFromFile returned null"));
+                }
                 InfoBundles.Add(path, bundle);
                 return bundle;
             }
@@ -108,9 +119,14 @@ namespace DIYLevelFastInit
 
         private static AssetBundleCreateRequest StartInfoBundleRequest(string path)
         {
+            if (!File.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path));
             FastInitPlugin.Log.LogInfo("info bundle source: " + Path.GetFileName(path) + " (source file)");
             AssetBundleCreateRequest request = AssetBundle.LoadFromFileAsync(path);
-            if (request == null) throw new IOException("Cannot start info dependency: " + path);
+            if (request == null)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.CorruptOrUnreadableBundle(string.Empty, path, "AssetBundle.LoadFromFileAsync returned null"));
             return request;
         }
 
@@ -133,11 +149,21 @@ namespace DIYLevelFastInit
             LoadedSet loaded;
             bool exists = Sets.TryGetValue(path, out loaded);
             if (exists && scene != null && loaded.SceneDependencies.ContainsKey(scene) && loaded.LoadedLevels.ContainsKey(scene)) return loaded;
+            if (!Directory.Exists(path))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingLevelSetFolder(scene, path));
             List<FileInfo> files = FastInitHost.SafeGetFiles(new DirectoryInfo(path), "info*");
-            if (files.Count == 0) throw new FileNotFoundException("Missing info bundle", path);
-            if (FastInitPlugin.InfoFilePreparing(files[0].FullName)) throw new InvalidOperationException("DIY info bundle file is being prepared; retry after startup completes");
-            HashSet<string> required = InfoBundleGraph.Required(files[0].FullName,
-                scene == null ? null : Path.Combine(path, scene));
+            if (files.Count == 0)
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingInfoBundle(scene, path));
+            if (FastInitPlugin.InfoFilePreparing(files[0].FullName))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.StillPreparing(scene, false));
+            string scenePath = scene == null ? null : Path.Combine(path, scene);
+            if (scenePath != null && !File.Exists(scenePath))
+                throw new ResourceFailures.PreparationFailureException(
+                    ResourceFailures.PreparationFailure.MissingSceneBundle(scene, path, scenePath));
+            HashSet<string> required = InfoBundleGraph.Required(files[0].FullName, scenePath);
             try
             {
                 foreach (string dependency in required)
