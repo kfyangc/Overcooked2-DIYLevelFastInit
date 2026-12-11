@@ -2,7 +2,7 @@
 
 Startup, memory, and stability optimization patch for [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) in *Overcooked! 2*.
 
-[中文说明](README_CN.md) · [Release Notes](RELEASE_NOTES.md) · [Developer Docs](docs/development.md)
+[中文说明](README_CN.md) · [Release Notes](docs/releases/) · [Developer Docs](docs/development.md)
 
 ## Requirements
 
@@ -62,7 +62,7 @@ Settings live under `[Loading]` in `BepInEx/config/oc2.diylevel.fastinit.cfg`. R
 
 ## Documentation & Disclaimer
 
-- [Release Notes](RELEASE_NOTES.md) — Version history (multi-language)
+- [Release Notes](docs/releases/) — Multi-language per-version release notes
 - [Third-Party Notices](THIRD_PARTY_NOTICES.md) — Attribution for integrated `ResourceReadFailureBlocker` and LZMA SDK decoder
 - Developer documentation (Chinese): [Development](docs/development.md) · [Architecture](docs/architecture.md) · [Diagnostics](docs/diagnostics.md)
 

@@ -2,7 +2,7 @@
 
 《Overcooked! 2》[OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) 的启动、内存与稳定性优化补丁。
 
-[English README](README.md) · [发布说明](RELEASE_NOTES.md) · [开发文档](docs/development.md)
+[English README](README.md) · [发布说明](docs/releases/) · [开发文档](docs/development.md)
 
 ## 前置要求
 
@@ -62,7 +62,7 @@
 
 ## 相关文档与声明
 
-- [发布说明](RELEASE_NOTES.md) — 多语言版本历史
+- [发布说明](docs/releases/) — 各版本 12 语种发布说明
 - [第三方声明](THIRD_PARTY_NOTICES.md) — 内置 `ResourceReadFailureBlocker` 与 LZMA SDK 解码器署名
 - 开发者文档：[开发与构建](docs/development.md) · [子系统架构](docs/architecture.md) · [日志与排查](docs/diagnostics.md)
 

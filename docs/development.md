@@ -48,6 +48,7 @@ dotnet build -c Release -p:GameDir="<Overcooked! 2 安装目录>"
 | `Infrastructure/` | 协程宿主与异步等待辅助（`FastInitHost`）、`WLoaderInterop` 共享包并行调度与接管、统一 12 语种本地化模块（`I18n.cs`）、`Box` |
 | `BundleCodecs/` | 公开域 LZMA SDK 解码子集、流式 `UnityFsRepacker` 与 `Lz4BlockEncoder`（128 KiB LZ4HC） |
 | `tests/` | 独立托管代码回归测试套件（构建插件时由 csproj `DefaultItemExcludes` 排除） |
+| `docs/` | 开发者文档与各版本 12 语种 `releases/` 发布说明归档 |
 
 > `FastInitPlugin` 与 `OnDemandResources` 均通过 `partial` 拆分为多个文件以保持既有反射与 Harmony 契约。所有共享字段及初始化器必须保留在核心文件（`FastInitPlugin.cs`、`Resources/OnDemandResources.cs`）并维持原有声明顺序，避免依赖编译文件顺序。
 
