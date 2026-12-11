@@ -233,12 +233,8 @@ namespace DIYLevelFastInit
 
                 List<DuplicateEntry> batch = new List<DuplicateEntry>(PendingEntries);
 
-                SupportedLanguages language = Localization.GetLanguage();
-                bool chinese = language == SupportedLanguages.Chinese || language == SupportedLanguages.ChineseTraditional;
-                string title = chinese
-                    ? "检测到重复的 common 资源包"
-                    : "Duplicate common asset bundles detected";
-                string message = BuildMessage(batch, chinese);
+                string title = I18n.Get(TextKey.DuplicateCommonTitle);
+                string message = BuildMessage(batch);
 
                 dialog.Initialize(title, message, "Text.Button.Okay", null, null,
                     T17DialogBox.Symbols.Warning, false, false, false);
@@ -268,7 +264,7 @@ namespace DIYLevelFastInit
             _errorLogged = false;
         }
 
-        private static string BuildMessage(List<DuplicateEntry> entries, bool chinese)
+        private static string BuildMessage(List<DuplicateEntry> entries)
         {
             // Group by (loadedDir, duplicateDir) so multiple duplicate bundles in the same
             // folder pair stay readable inside T17DialogBox's bounded vertical height.
@@ -293,11 +289,9 @@ namespace DIYLevelFastInit
                 names.Add(entry.BundleName);
             }
 
+            string sep = I18n.Get(TextKey.CommonListSeparator);
             StringBuilder sb = new StringBuilder();
-            if (chinese)
-                sb.AppendLine("检测到以下 common* 资源包存在重复加载，可能导致关卡缺少菜谱或素材：");
-            else
-                sb.AppendLine("Duplicate common* asset bundle loads were detected, which may cause missing recipes or assets:");
+            sb.AppendLine(I18n.Get(TextKey.DuplicateCommonHeader));
 
             int shownGroups = Math.Min(groupKeys.Count, 3);
             for (int i = 0; i < shownGroups; i++)
@@ -306,31 +300,19 @@ namespace DIYLevelFastInit
                 List<string> names = groupNames[key];
                 names.Sort(StringComparer.OrdinalIgnoreCase);
                 string[] dirs = groupDirs[key];
-                string joined = string.Join(chinese ? "、" : ", ", names.ToArray());
-                if (chinese)
-                {
-                    sb.Append("重复文件：").AppendLine(joined);
-                    sb.Append(string.IsNullOrEmpty(dirs[0]) ? "已加载来源：其他插件" : "已加载目录：" + dirs[0]).AppendLine();
-                    if (!string.IsNullOrEmpty(dirs[1]) && !string.Equals(dirs[0], dirs[1], StringComparison.OrdinalIgnoreCase))
-                        sb.Append("重复目录：").AppendLine(dirs[1]);
-                }
-                else
-                {
-                    sb.Append("Duplicates: ").AppendLine(joined);
-                    sb.Append(string.IsNullOrEmpty(dirs[0]) ? "Loaded by: another plugin" : "Loaded from: " + dirs[0]).AppendLine();
-                    if (!string.IsNullOrEmpty(dirs[1]) && !string.Equals(dirs[0], dirs[1], StringComparison.OrdinalIgnoreCase))
-                        sb.Append("Duplicate in: ").AppendLine(dirs[1]);
-                }
+                string joined = string.Join(sep, names.ToArray());
+                sb.AppendLine(I18n.Format(TextKey.DuplicateCommonFilesLine, joined));
+                sb.AppendLine(string.IsNullOrEmpty(dirs[0])
+                    ? I18n.Get(TextKey.DuplicateCommonLoadedByOther)
+                    : I18n.Format(TextKey.DuplicateCommonLoadedFromLine, dirs[0]));
+                if (!string.IsNullOrEmpty(dirs[1]) && !string.Equals(dirs[0], dirs[1], StringComparison.OrdinalIgnoreCase))
+                    sb.AppendLine(I18n.Format(TextKey.DuplicateCommonDuplicateInLine, dirs[1]));
             }
             if (groupKeys.Count > shownGroups)
             {
-                sb.AppendLine(chinese
-                    ? "……另有 " + (groupKeys.Count - shownGroups) + " 组重复目录，完整列表见 BepInEx 日志。"
-                    : "...and " + (groupKeys.Count - shownGroups) + " more duplicate folder pair(s); see BepInEx log.");
+                sb.AppendLine(I18n.Format(TextKey.DuplicateCommonMoreGroups, groupKeys.Count - shownGroups));
             }
-            sb.Append(chinese
-                ? "请清理旧版或多余的重复文件后重启游戏（完整路径见 BepInEx 日志）。"
-                : "Remove the old or redundant duplicate files and restart the game (see BepInEx log for full paths).");
+            sb.Append(I18n.Get(TextKey.DuplicateCommonFooter));
             return sb.ToString();
         }
 

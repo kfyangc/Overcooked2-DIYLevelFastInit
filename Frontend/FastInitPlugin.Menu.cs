@@ -96,11 +96,11 @@ namespace DIYLevelFastInit
                 int done = (infos != null) ? infos.Count : 0;
                 if (Loading && TotalSets > 0)
                 {
-                    OC2DIYLevel.UIUtils.SetText(text, "More Levels (loading " + done + "/" + TotalSets + ")", "更多关卡（加载中 " + done + "/" + TotalSets + "）");
+                    text.SetNonLocalizedText(I18n.Format(TextKey.MenuMoreLevelsLoading, done, TotalSets));
                 }
                 else
                 {
-                    OC2DIYLevel.UIUtils.SetText(text, "More Levels", "更多关卡");
+                    text.SetNonLocalizedText(I18n.Get(TextKey.MenuMoreLevels));
                 }
             }
             catch (Exception e)
@@ -124,15 +124,19 @@ namespace DIYLevelFastInit
                 {
                     return;
                 }
+                string reloadLabel = I18n.Get(TextKey.MenuReloadLevelSets);
                 T17Button btn;
                 Transform existing = content.Find("FastInit_Reload");
                 if (existing != null)
                 {
                     btn = existing.GetComponent<T17Button>();
+                    Transform title = existing.Find("Title");
+                    T17Text titleText = title != null ? title.GetComponent<T17Text>() : null;
+                    if (titleText != null) titleText.SetNonLocalizedText(reloadLabel);
                 }
                 else
                 {
-                    btn = OC2DIYLevel.UIUtils.AddButton(menu, "FastInit_Reload", "Reload level sets", "刷新关卡列表", TrySyncReload);
+                    btn = OC2DIYLevel.UIUtils.AddButton(menu, "FastInit_Reload", reloadLabel, reloadLabel, TrySyncReload);
                 }
                 if (btn == null)
                 {

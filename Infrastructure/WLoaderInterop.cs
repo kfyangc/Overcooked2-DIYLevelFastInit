@@ -73,9 +73,9 @@ namespace DIYLevelFastInit
                 InfoBundleOptimizationBatch batch = _conversionBatch;
                 if (batch == null || batch.Done) return null;
                 string current = batch.Current;
-                return (_conversionRestore ? "restoring " : "optimizing ")
-                    + batch.Completed + "/" + batch.Total
-                    + (string.IsNullOrEmpty(current) ? "" : ": " + current);
+                if (string.IsNullOrEmpty(current))
+                    return I18n.Format(_conversionRestore ? TextKey.HudCommonRestoring : TextKey.HudCommonOptimizing, batch.Completed, batch.Total);
+                return I18n.Format(_conversionRestore ? TextKey.HudCommonRestoringFile : TextKey.HudCommonOptimizingFile, batch.Completed, batch.Total, current);
             }
         }
 

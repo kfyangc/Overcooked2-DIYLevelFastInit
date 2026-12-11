@@ -143,7 +143,7 @@ namespace DIYLevelFastInit.ResourceFailures
                     }
                     return;
                 }
-                dialog.Initialize(ModLocalization.Current.Title, info.PopupText(), "Text.Button.Okay", null, null,
+                dialog.Initialize(I18n.Get(TextKey.FailureTitle), info.PopupText(), "Text.Button.Okay", null, null,
                     T17DialogBox.Symbols.Error, false, false, false);
                 BlockerLog.Info("Popup", "TEXT", info.PopupText().Replace("\r", string.Empty).Replace("\n", " | "));
                 int generation = failureGeneration;

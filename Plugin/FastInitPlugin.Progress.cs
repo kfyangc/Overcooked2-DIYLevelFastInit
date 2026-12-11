@@ -43,14 +43,15 @@ namespace DIYLevelFastInit
                     _progressStyle.fontStyle = FontStyle.Bold;
                     _progressStyle.alignment = TextAnchor.UpperRight;
                 }
+                EnsureProgressFont();
                 List<KeyValuePair<string, LevelSetInfoSO>> infos = DIYLevelAssetBundleManager.levelSetInfos;
                 int done = (infos != null) ? infos.Count : 0;
                 // Foreground level entry outranks background conversion progress.
-                string text = levelLoading != null ? "DIY level preparing " + levelLoading
-                    : infoPreparing != null ? "DIY info " + infoPreparing
-                    : catalogLoading ? (Syncing ? "DIY levels refreshing" : "DIY levels loading " + done + "/" + TotalSets)
-                    : commonPreparing != null ? "DIY common " + commonPreparing
-                    : "DIY previews caching " + OnDemandResources.ThumbnailDone + "/" + OnDemandResources.ThumbnailTotal;
+                string text = levelLoading != null ? levelLoading
+                    : infoPreparing != null ? infoPreparing
+                    : catalogLoading ? (Syncing ? I18n.Get(TextKey.HudLevelsRefreshing) : I18n.Format(TextKey.HudLevelsLoading, done, TotalSets))
+                    : commonPreparing != null ? commonPreparing
+                    : I18n.Format(TextKey.HudPreviewsCaching, OnDemandResources.ThumbnailDone, OnDemandResources.ThumbnailTotal);
                 Rect rect = new Rect(Screen.width - 336, 6, 330, 26);
                 // The label used to assume 330px was enough; longer states (entry dependency
                 // progress) were clipped. Size the rect to the text instead, so no wording
@@ -66,6 +67,65 @@ namespace DIYLevelFastInit
             catch (Exception)
             {
             }
+        }
+
+        // Prefer the game's active T17Text font; fall back to an OS dynamic font until UI loads.
+        private static void EnsureProgressFont()
+        {
+            SupportedLanguages language = I18n.CurrentLanguage;
+            bool languageChanged = !_progressFontLanguage.HasValue || _progressFontLanguage.Value != language;
+            if (!languageChanged && _progressStyle.font != null) return;
+
+            Font resolved = FindActiveGameUiFont();
+            if (resolved != null)
+            {
+                ReleaseOsProgressFont();
+                _progressStyle.font = resolved;
+                _progressFontLanguage = language;
+                return;
+            }
+
+            if (languageChanged || _progressOsFont == null)
+            {
+                ReleaseOsProgressFont();
+                try { _progressOsFont = Font.CreateDynamicFontFromOSFont(I18n.GetHudOsFontCandidates(language), 18); }
+                catch { _progressOsFont = null; }
+            }
+            if (_progressOsFont != null)
+            {
+                _progressStyle.font = _progressOsFont;
+                _progressFontLanguage = language;
+            }
+        }
+
+        private static Font FindActiveGameUiFont()
+        {
+            try
+            {
+                T17Text sample = UnityEngine.Object.FindObjectOfType<T17Text>();
+                if (sample != null && sample.font != null) return sample.font;
+            }
+            catch { }
+            return null;
+        }
+
+        private static void ReleaseOsProgressFont()
+        {
+            if (_progressOsFont != null)
+            {
+                if (_progressStyle != null && ReferenceEquals(_progressStyle.font, _progressOsFont))
+                    _progressStyle.font = null;
+                try { UnityEngine.Object.Destroy(_progressOsFont); }
+                catch { }
+                _progressOsFont = null;
+            }
+        }
+
+        internal static void DisposeProgressFont()
+        {
+            ReleaseOsProgressFont();
+            _progressStyle = null;
+            _progressFontLanguage = null;
         }
     }
 }

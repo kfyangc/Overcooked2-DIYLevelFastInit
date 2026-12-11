@@ -130,7 +130,7 @@ namespace DIYLevelFastInit
             ClientLoadGate.Cancel("server level entry");
             _pendingScene = sceneName;
             _serverPreparing = true;
-            LevelLoadProgress = "...";
+            LevelLoadProgress = FormatLevelProgress(false, "...");
             FastInitPlugin.Instance.StartCoroutine(FastInitHost.Guard(PrepareServerLevel(path, sceneName, request), "DIY level preparation [" + sceneName + "]"));
             return false;
         }
@@ -195,7 +195,7 @@ namespace DIYLevelFastInit
             ResourceFailures.PreparationFailureNotice.BeginAttempt(scene);
             _pendingScene = scene;
             CancelPreview();
-            LevelLoadProgress = "client ...";
+            LevelLoadProgress = FormatLevelProgress(true, "...");
         }
 
         internal static void EndClientPreparation(bool handedOff)
@@ -261,9 +261,7 @@ namespace DIYLevelFastInit
                 FastInitPlugin.Log.LogInfo(context + "waiting for shared dependency bundles before entry: " + scene
                     + " (" + WLoaderInterop.StateDescription() + ")");
                 yield return WLoaderInterop.AwaitAllReady((settled, total, fraction) =>
-                    LevelLoadProgress = context + (fraction > 0.01f
-                        ? "common asset files " + settled + "/" + total + " " + (int)(fraction * 100f) + "%"
-                        : "common asset files " + settled + "/" + total),
+                    LevelLoadProgress = FormatLevelProgress(client, FormatSharedAssetsProgress(settled, total, fraction)),
                     current);
                 if (!current()) yield break;
             }
@@ -309,7 +307,7 @@ namespace DIYLevelFastInit
                 ResourceFailures.PreparationFailure.MissingBundleAsset(scene, path, files[0].FullName, scene + " (LevelInfo)"));
             Sets[path].SceneDependencies[scene] = requiredBundles;
             FastInitPlugin.Log.LogInfo("async " + context + "level resources ready: " + scene + " (" + timer.ElapsedMilliseconds + " ms elapsed)");
-            LevelLoadProgress = context + "0/4";
+            LevelLoadProgress = FormatLevelProgress(client, "0/4");
             SceneDirectoryData.SceneDirectoryEntry entry = PrepareSessionEntry(scene);
             entry.LoadScreenOverride = full.screenshot;
             for (int i = 0; i < entry.SceneVarients.Length; i++)
@@ -317,7 +315,7 @@ namespace DIYLevelFastInit
                 if (!current()) yield break;
                 System.Diagnostics.Stopwatch configTimer = System.Diagnostics.Stopwatch.StartNew();
                 PrepareVariant(full, entry.SceneVarients[i]);
-                LevelLoadProgress = context + (i + 1) + "/" + entry.SceneVarients.Length;
+                LevelLoadProgress = FormatLevelProgress(client, (i + 1) + "/" + entry.SceneVarients.Length);
                 string timing = context + "level config prepared: " + scene + " (" + (i + 1) + "p, " + configTimer.ElapsedMilliseconds + " ms)";
                 if (configTimer.ElapsedMilliseconds >= 50) FastInitPlugin.Log.LogInfo(timing);
                 else FastInitPlugin.Log.LogDebug(timing);
@@ -346,9 +344,7 @@ namespace DIYLevelFastInit
             FastInitPlugin.Log.LogWarning("level references unresolved: " + scene + " (" + detail
                 + "; shared bundles " + WLoaderInterop.StateDescription() + ")");
             yield return WLoaderInterop.AwaitAllReady((settled, total, fraction) =>
-                LevelLoadProgress = fraction > 0.01f
-                    ? "common asset files " + settled + "/" + total + " " + (int)(fraction * 100f) + "%"
-                    : "common asset files " + settled + "/" + total,
+                LevelLoadProgress = FormatLevelProgress(ClientLoadGate.Running, FormatSharedAssetsProgress(settled, total, fraction)),
                 current);
             if (!current()) yield break;
             for (int attempt = 1; attempt <= 2 && CountUnresolvedReferences(full.Value) > 0; attempt++)
@@ -387,6 +383,18 @@ namespace DIYLevelFastInit
 
         // Drops the cached set and closes its bundles, then repeats the async container
         // and LevelInfo requests; a fresh bundle load re-resolves external references.
+        private static string FormatLevelProgress(bool client, string detail)
+        {
+            return I18n.Format(client ? TextKey.HudLevelPreparingClient : TextKey.HudLevelPreparing, detail);
+        }
+
+        private static string FormatSharedAssetsProgress(int settled, int total, float fraction)
+        {
+            if (fraction > 0.01f)
+                return I18n.Format(TextKey.HudSharedAssetsPercent, settled, total, (int)(fraction * 100f));
+            return I18n.Format(TextKey.HudSharedAssetsCount, settled, total);
+        }
+
         private static IEnumerator ReloadLevelInfo(string path, string scene, HashSet<string> requiredBundles, Func<bool> current)
         {
             DropCachedSet(path, requiredBundles);

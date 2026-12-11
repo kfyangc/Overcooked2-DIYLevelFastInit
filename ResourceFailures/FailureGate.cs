@@ -26,35 +26,34 @@ namespace DIYLevelFastInit.ResourceFailures
 
         internal string PopupText()
         {
-            bool chinese = ModLocalization.IsChinese();
-            LocalizedText text = ModLocalization.Current;
-            string setDirectory = Safe(LevelSetDirectory, text.UnknownSet);
+            string unknown = I18n.Get(TextKey.CommonUnknown);
+            string setDirectory = Safe(LevelSetDirectory, unknown);
             string levelSetPath = CombinePath(Safe(LevelSetRoot, "levels"), setDirectory);
-            string levelPath = CombinePath(levelSetPath, Safe(LevelFile, text.UnknownLevel));
-            string levelLine = string.Format(text.LevelSetPattern, setDirectory, levelSetPath)
-                + string.Format(text.LevelPattern, Safe(LevelName, text.UnknownLevel), levelPath);
+            string levelPath = CombinePath(levelSetPath, Safe(LevelFile, unknown));
+            string levelLine = I18n.Format(TextKey.FailureLevelSet, setDirectory, levelSetPath)
+                + I18n.Format(TextKey.FailureLevelSuffix, Safe(LevelName, unknown), levelPath);
             string bundleLine = string.IsNullOrEmpty(FailedBundleName)
                 ? string.Empty
-                : "\n" + text.MissingBundleLabel + FailedBundleName;
+                : "\n" + I18n.Format(TextKey.FailureMissingBundleLine, FailedBundleName);
             string resourceLine;
             string templateLine = string.Empty;
             if (ReferenceMissing)
             {
                 // The failing descriptor itself is null, so there is no asset path to print. Say exactly that, name the
                 // caller that asked for it, and attach the level-config template the setup was building from.
-                resourceLine = text.ResourceLabel + (string.IsNullOrEmpty(ReferenceCaller)
-                    ? text.NullReferenceNoCaller
-                    : string.Format(text.NullReferencePattern, ReferenceCaller));
+                resourceLine = I18n.Format(TextKey.FailureResourceLine, string.IsNullOrEmpty(ReferenceCaller)
+                    ? I18n.Get(TextKey.FailureNullRefNoCaller)
+                    : I18n.Format(TextKey.FailureNullRefWithCaller, ReferenceCaller));
                 if (!string.IsNullOrEmpty(TemplateResource))
-                    templateLine = "\n" + text.TemplateLabel + ResourceSummary(TemplateResource, text);
+                    templateLine = "\n" + I18n.Format(TextKey.FailureTemplateLine, ResourceSummary(TemplateResource));
             }
-            else resourceLine = text.ResourceLabel + ResourceSummary(Resource, text);
-            return text.Header + "\n" + levelLine + bundleLine + "\n" + resourceLine + templateLine + "\n" + FormatError(text, chinese);
+            else resourceLine = I18n.Format(TextKey.FailureResourceLine, ResourceSummary(Resource));
+            return I18n.Get(TextKey.FailureHeader) + "\n" + levelLine + bundleLine + "\n" + resourceLine + templateLine + "\n" + FormatError();
         }
 
-        private string FormatError(LocalizedText text, bool chinese)
+        private string FormatError()
         {
-            string kind = Safe(ExceptionType, text.UnknownResource);
+            string kind = Safe(ExceptionType, I18n.Get(TextKey.FailureUnknownResource));
             int separator = kind.LastIndexOf('.');
             if (separator >= 0) kind = kind.Substring(separator + 1);
             string message = (ExceptionMessage ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
@@ -63,44 +62,34 @@ namespace DIYLevelFastInit.ResourceFailures
             if (!string.IsNullOrEmpty(FailedBundleName)
                 && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
             {
-                return string.Format(text.ErrorLine, chinese
-                    ? "无法加载资源包 \"" + FailedBundleName + "\"（可能缺少对应 DLC、前置资源包或存在地图冲突）"
-                    : "Could not load bundle \"" + FailedBundleName + "\" (missing DLC, prerequisite pack, or map conflict)");
+                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrBundleLoad, FailedBundleName));
             }
             if (ReferenceMissing && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
             {
-                return string.Format(text.ErrorLine, chinese
-                    ? "关卡引用的前置资源对象为空（可能缺少依赖包或版本不匹配）"
-                    : "Referenced prerequisite asset is null (missing dependency pack or version mismatch)");
+                return I18n.Format(TextKey.FailureErrorLine, I18n.Get(TextKey.FailureErrNullPrereq));
             }
             if (string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
             {
-                return string.Format(text.ErrorLine, chinese
-                    ? "目标资源缺失或加载返回空值（NullReferenceException）"
-                    : "Target asset is missing or returned null (NullReferenceException)");
+                return I18n.Format(TextKey.FailureErrorLine, I18n.Get(TextKey.FailureErrNullTarget));
             }
             if (string.Equals(kind, "FileNotFoundException", StringComparison.Ordinal)
                 || string.Equals(kind, "IsolatedStorageException", StringComparison.Ordinal))
             {
-                return string.Format(text.ErrorLine, chinese
-                    ? "找不到所需文件（" + (message.Length == 0 ? kind : message) + "）"
-                    : "Required file not found (" + (message.Length == 0 ? kind : message) + ")");
+                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrFileNotFound, message.Length == 0 ? kind : message));
             }
             if (string.Equals(kind, "DirectoryNotFoundException", StringComparison.Ordinal))
             {
-                return string.Format(text.ErrorLine, chinese
-                    ? "找不到所需目录（" + (message.Length == 0 ? kind : message) + "）"
-                    : "Required folder not found (" + (message.Length == 0 ? kind : message) + ")");
+                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrFolderNotFound, message.Length == 0 ? kind : message));
             }
-            return string.Format(text.ErrorLine, kind + (message.Length == 0 ? string.Empty : ": " + message));
+            return I18n.Format(TextKey.FailureErrorLine, kind + (message.Length == 0 ? string.Empty : ": " + message));
         }
 
         private static string Safe(string value, string fallback)
         { return string.IsNullOrEmpty(value) ? fallback : value; }
 
-        private static string ResourceSummary(string value, LocalizedText text)
+        private static string ResourceSummary(string value)
         {
-            if (string.IsNullOrEmpty(value)) return text.UnknownResource;
+            if (string.IsNullOrEmpty(value)) return I18n.Get(TextKey.FailureUnknownResource);
             int bundleStart = value.IndexOf("bundle=", StringComparison.Ordinal);
             int assetStart = value.IndexOf(" asset=", StringComparison.Ordinal);
             if (bundleStart < 0 || assetStart < 0) return NormalizePath(value);
@@ -109,8 +98,8 @@ namespace DIYLevelFastInit.ResourceFailures
             const string longPrefix = "Assets/Resources/datafile/levelconfigs/overcooked_2/";
             if (asset.StartsWith(longPrefix, StringComparison.OrdinalIgnoreCase))
                 asset = asset.Substring(longPrefix.Length);
-            if (string.IsNullOrEmpty(bundle)) bundle = text.UnknownBundle;
-            if (string.IsNullOrEmpty(asset)) asset = text.UnknownResource;
+            if (string.IsNullOrEmpty(bundle)) bundle = I18n.Get(TextKey.FailureUnknownBundle);
+            if (string.IsNullOrEmpty(asset)) asset = I18n.Get(TextKey.FailureUnknownResource);
             return bundle + "/" + asset;
         }
 
@@ -272,7 +261,7 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static void Activate(string phase, string message, Exception error)
         {
             FailureInfo info = new FailureInfo();
-            info.LevelName = ModLocalization.Current.InitFallbackLevel;
+            info.LevelName = I18n.Get(TextKey.FailureInitFallbackLevel);
             info.LevelSetRoot = "levels";
             info.LevelFile = string.Empty;
             info.Phase = phase;

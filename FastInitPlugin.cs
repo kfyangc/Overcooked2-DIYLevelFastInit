@@ -86,6 +86,8 @@ namespace DIYLevelFastInit
         // Convert LZMA-compressed shared common* / commonW* bundles to 128 KiB LZ4HC
         // in place before loading them so Unity reads only referenced chunks on demand.
         internal static bool OptimizeSharedCommonBundlesOnStartup = true;
+        private static Font _progressOsFont;
+        private static SupportedLanguages? _progressFontLanguage;
 
         private void Awake()
         {
@@ -149,6 +151,7 @@ namespace DIYLevelFastInit
 
         private void OnDestroy()
         {
+            DisposeProgressFont();
             if (_legacyConflict != null) return;
             _destroying = true;
             if (_patchesReady)

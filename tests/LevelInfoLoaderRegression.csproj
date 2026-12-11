@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Include="LevelInfoLoader/LevelInfoLoaderRegression.cs" />
     <Compile Include="LevelInfoLoader/LocalizationStub.cs" />
+    <Compile Include="../Infrastructure/I18n.cs" />
     <Compile Include="../Resources/LevelAssetIndex.cs" />
     <Compile Include="../Resources/OnDemandResources.LevelInfoLoading.cs" />
     <Compile Include="../ResourceFailures/PreparationFailure.cs" />

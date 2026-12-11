@@ -95,8 +95,7 @@ namespace DIYLevelFastInit
                 InfoFilesPreparing = true;
                 PreparingSetDirectory = setDirectory;
                 InfoOptimizationStartedRealtime = UnityEngine.Time.realtimeSinceStartup;
-                InfoOptimizationProgress = (RestoreInfoFilesOnStartup ? "restoring " : "checking ")
-                    + InfoOptimizationDone + "/" + InfoOptimizationTotal;
+                InfoOptimizationProgress = FormatInfoProgress(RestoreInfoFilesOnStartup, InfoOptimizationDone, InfoOptimizationTotal, null);
                 Log.LogInfo("startup level bundle " + (RestoreInfoFilesOnStartup ? "restoration" : "optimization")
                     + " started [" + setName + "]: " + paths.Count + " files");
                 batch.Start();
@@ -171,9 +170,16 @@ namespace DIYLevelFastInit
                 return;
             }
             string current = batch.Current;
-            InfoOptimizationProgress = (RestoreInfoFilesOnStartup ? "restoring " : "checking ")
-                + (InfoOptimizationDone + batch.Completed) + "/" + InfoOptimizationTotal
-                + (string.IsNullOrEmpty(current) ? "" : ": " + Path.GetFileName(current));
+            InfoOptimizationProgress = FormatInfoProgress(RestoreInfoFilesOnStartup,
+                InfoOptimizationDone + batch.Completed, InfoOptimizationTotal,
+                string.IsNullOrEmpty(current) ? null : Path.GetFileName(current));
+        }
+
+        private static string FormatInfoProgress(bool restore, int completed, int total, string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+                return I18n.Format(restore ? TextKey.HudInfoRestoring : TextKey.HudInfoChecking, completed, total);
+            return I18n.Format(restore ? TextKey.HudInfoRestoringFile : TextKey.HudInfoCheckingFile, completed, total, fileName);
         }
 
         private void Update()

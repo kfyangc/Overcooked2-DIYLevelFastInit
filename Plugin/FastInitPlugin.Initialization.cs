@@ -117,8 +117,8 @@ namespace DIYLevelFastInit
             {
                 DLCFrontendData data = ScriptableObject.CreateInstance<DLCFrontendData>();
                 data.name = "DLC_DIYLevel";
-                data.m_NameLocalizationKey = "\"More Levels\"";
-                data.m_DescriptionLocalizationKey = OC2DIYLevel.UIUtils.GetLocalizedText("\"Enjoy extra levels from the community!\"", "\"游玩来自玩家社区的更多关卡！\"");
+                data.m_NameLocalizationKey = "\"" + I18n.Get(TextKey.MenuMoreLevels) + "\"";
+                data.m_DescriptionLocalizationKey = "\"" + I18n.Get(TextKey.DlcDescription) + "\"";
                 data.m_PreviewImage = DIYLevelAssetBundleManager.GetCover();
                 data.m_DLCID = 15;
                 data.m_type = (DLCType)0;

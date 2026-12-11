@@ -48,52 +48,33 @@ namespace DIYLevelFastInit.ResourceFailures
             return sb.ToString();
         }
 
-        internal string FormatFields(bool chinese)
+        internal string FormatFields()
         {
             List<string> parts = new List<string>();
             foreach (KeyValuePair<string, int> pair in FieldCounts)
             {
-                string label = LocalizeFieldName(pair.Key, chinese);
-                parts.Add(chinese ? label + "×" + pair.Value : label + " (" + pair.Value + ")");
+                string label = LocalizeFieldName(pair.Key);
+                parts.Add(I18n.Format(TextKey.CommonFieldCount, label, pair.Value));
             }
-            return string.Join(chinese ? "、" : ", ", parts.ToArray());
+            return string.Join(I18n.Get(TextKey.CommonListSeparator), parts.ToArray());
         }
 
-        private static string LocalizeFieldName(string key, bool chinese)
+        private static string LocalizeFieldName(string key)
         {
-            if (!chinese)
-            {
-                switch (key)
-                {
-                    case "recipes": return "recipes";
-                    case "includeRecipeMatchLists": return "recipe match lists";
-                    case "optionalRecipeMatchListItems": return "optional recipes";
-                    case "allIngredients": return "ingredients";
-                    case "allCookingSteps": return "cooking steps";
-                    case "recipeListSOs": return "phase recipe lists";
-                    case "phaseRecipes": return "phase recipes";
-                    case "playerConfigs": return "player-count configs";
-                    case "scriptedRecipes": return "scripted recipes";
-                    case "hordeWaves": return "horde waves";
-                    case "hordeEnemies": return "horde enemies";
-                    case "hordeRecipes": return "horde recipes";
-                    default: return key;
-                }
-            }
             switch (key)
             {
-                case "recipes": return "菜谱";
-                case "includeRecipeMatchLists": return "菜谱匹配表";
-                case "optionalRecipeMatchListItems": return "可选菜谱";
-                case "allIngredients": return "食材";
-                case "allCookingSteps": return "烹饪步骤";
-                case "recipeListSOs": return "阶段菜谱列表";
-                case "phaseRecipes": return "阶段菜谱";
-                case "playerConfigs": return "人数配置";
-                case "scriptedRecipes": return "固定顺序菜谱";
-                case "hordeWaves": return "持久战波次";
-                case "hordeEnemies": return "持久战敌人";
-                case "hordeRecipes": return "持久战菜谱";
+                case "recipes": return I18n.Get(TextKey.FieldRecipes);
+                case "includeRecipeMatchLists": return I18n.Get(TextKey.FieldIncludeRecipeMatchLists);
+                case "optionalRecipeMatchListItems": return I18n.Get(TextKey.FieldOptionalRecipes);
+                case "allIngredients": return I18n.Get(TextKey.FieldAllIngredients);
+                case "allCookingSteps": return I18n.Get(TextKey.FieldAllCookingSteps);
+                case "recipeListSOs": return I18n.Get(TextKey.FieldRecipeListSOs);
+                case "phaseRecipes": return I18n.Get(TextKey.FieldPhaseRecipes);
+                case "playerConfigs": return I18n.Get(TextKey.FieldPlayerConfigs);
+                case "scriptedRecipes": return I18n.Get(TextKey.FieldScriptedRecipes);
+                case "hordeWaves": return I18n.Get(TextKey.FieldHordeWaves);
+                case "hordeEnemies": return I18n.Get(TextKey.FieldHordeEnemies);
+                case "hordeRecipes": return I18n.Get(TextKey.FieldHordeRecipes);
                 default: return key;
             }
         }
@@ -336,321 +317,261 @@ namespace DIYLevelFastInit.ResourceFailures
             };
         }
 
-        internal string FormatTitle(bool chinese)
+        internal string FormatTitle()
         {
             if (Kind == PreparationFailureKind.MissingCoreFile)
-                return chinese ? "DIYLevel 核心文件缺失" : "Missing DIYLevel Core File";
-            return chinese ? "资源加载失败" : "Resource Load Failed";
+                return I18n.Get(TextKey.PrepTitleMissingCore);
+            return I18n.Get(TextKey.PrepTitleDefault);
         }
 
-        internal string FormatMessage(bool chinese)
+        internal string FormatMessage()
         {
-            string scene = string.IsNullOrEmpty(SceneName) ? (chinese ? "未知" : "unknown") : SceneName;
+            string scene = string.IsNullOrEmpty(SceneName) ? I18n.Get(TextKey.CommonUnknown) : SceneName;
             string setSuffix = string.IsNullOrEmpty(LevelSetName)
                 ? string.Empty
-                : (chinese ? "（关卡集：" + LevelSetName + "）" : " (set: " + LevelSetName + ")");
-            string cnSpace = string.IsNullOrEmpty(setSuffix) ? " " : string.Empty;
+                : I18n.Format(TextKey.CommonSetSuffix, LevelSetName);
 
             switch (Kind)
             {
                 case PreparationFailureKind.MissingCoreFile:
                 {
                     bool unreadable = string.IsNullOrEmpty(AssetName) && !string.IsNullOrEmpty(TechnicalDetail);
-                    if (chinese)
-                    {
-                        StringBuilder sb = new StringBuilder();
-                        sb.AppendLine(unreadable
-                            ? "DIYLevel 核心资源包损坏或无法读取，自定义关卡无法启用。"
-                            : "DIYLevel 核心资源缺失，自定义关卡无法启用。");
-                        sb.Append(unreadable ? "问题文件：" : "缺少内容：").AppendLine(DisplayTarget);
-                        if (!string.IsNullOrEmpty(TargetPath))
-                            sb.Append("完整路径：").AppendLine(TargetPath);
-                        sb.Append("请重新完整安装 OC2DIYLevel 插件后重启游戏。");
-                        return sb.ToString();
-                    }
-                    else
-                    {
-                        StringBuilder sb = new StringBuilder();
-                        sb.AppendLine(unreadable
-                            ? "Core DIYLevel bundle could not be loaded; custom levels cannot be enabled."
-                            : "Core DIYLevel resource is missing; custom levels cannot be enabled.");
-                        sb.Append(unreadable ? "Bundle: " : "Missing: ").AppendLine(DisplayTarget);
-                        if (!string.IsNullOrEmpty(TargetPath))
-                            sb.Append("Path: ").AppendLine(TargetPath);
-                        sb.Append("Reinstall OC2DIYLevel completely and restart the game.");
-                        return sb.ToString();
-                    }
+                    StringBuilder sb = new StringBuilder();
+                    sb.AppendLine(I18n.Get(unreadable ? TextKey.PrepCoreUnreadableHeader : TextKey.PrepCoreMissingHeader));
+                    sb.AppendLine(I18n.Format(unreadable ? TextKey.PrepCoreBundleLine : TextKey.PrepCoreMissingLine, DisplayTarget));
+                    if (!string.IsNullOrEmpty(TargetPath))
+                        sb.AppendLine(I18n.Format(TextKey.PrepPathLine, TargetPath));
+                    sb.Append(I18n.Get(TextKey.PrepCoreFooter));
+                    return sb.ToString();
                 }
 
                 case PreparationFailureKind.MissingLevelSetFolder:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "缺少关卡集目录：" + DisplayTarget + "\n"
-                          + "完整路径：" + TargetPath + "\n"
-                          + "请点击「刷新关卡列表」，或重新安装该关卡集。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Missing level set folder: " + DisplayTarget + "\n"
-                          + "Path: " + TargetPath + "\n"
-                          + "Refresh the level list or reinstall this level set.";
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepMissingSetFolderBody, DisplayTarget, TargetPath);
 
                 case PreparationFailureKind.MissingInfoBundle:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "缺少关卡集信息文件（info*）：" + DisplayTarget + "\n"
-                          + "所在目录：" + TargetPath + "\n"
-                          + "请检查地图包是否完整解压，或重新安装该关卡集。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Missing level set info file (info*): " + DisplayTarget + "\n"
-                          + "Folder: " + TargetPath + "\n"
-                          + "Check that the level pack was extracted completely, or reinstall it.";
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepMissingInfoBundleBody, DisplayTarget, TargetPath);
 
                 case PreparationFailureKind.MissingSceneBundle:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "缺少关卡场景文件：" + DisplayTarget + "\n"
-                          + "完整路径：" + TargetPath + "\n"
-                          + "请重新安装该关卡集，并确认场景文件未被删除或改名。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Missing level scene file: " + DisplayTarget + "\n"
-                          + "Path: " + TargetPath + "\n"
-                          + "Reinstall this level set and verify the scene file was not deleted or renamed.";
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepMissingSceneBundleBody, DisplayTarget, TargetPath);
 
                 case PreparationFailureKind.MissingDependencyFile:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "缺少依赖资源包文件：" + DisplayTarget + "\n"
-                          + "完整路径：" + TargetPath + "\n"
-                          + "请重新安装对应的关卡集或前置资源包。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Missing dependency bundle file: " + DisplayTarget + "\n"
-                          + "Path: " + TargetPath + "\n"
-                          + "Reinstall the required level set or prerequisite bundle.";
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepMissingDependencyBody, DisplayTarget, TargetPath);
 
                 case PreparationFailureKind.CorruptOrUnreadableBundle:
                 {
                     string reason = string.IsNullOrEmpty(TechnicalDetail)
                         ? string.Empty
-                        : (chinese ? "（" + TechnicalDetail + "）" : " (" + TechnicalDetail + ")");
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "无法读取资源包文件：" + DisplayTarget + "\n"
-                          + "原因：文件可能损坏、不完整或被占用" + reason + "。\n"
-                          + "请重新下载并安装该地图包（完整路径见 BepInEx 日志）。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Could not read bundle file: " + DisplayTarget + "\n"
-                          + "Reason: file may be corrupted, incomplete, or locked" + reason + ".\n"
-                          + "Re-download and reinstall this level pack (see BepInEx log for full path).";
+                        : I18n.Format(TextKey.CommonParenthetical, TechnicalDetail);
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepCorruptBundleBody, DisplayTarget, reason);
                 }
 
                 case PreparationFailureKind.MissingBundleAsset:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\"" + setSuffix + cnSpace + "资源准备失败，已停止加载。\n"
-                          + "资源包内缺少关卡配置：" + DisplayTarget + " -> " + AssetName + "\n"
-                          + "请点击「刷新关卡列表」；若仍失败，请重新安装该关卡集。"
-                        : "Preparing custom level \"" + scene + "\"" + setSuffix + " failed; loading was stopped.\n"
-                          + "Missing level data in bundle: " + DisplayTarget + " -> " + AssetName + "\n"
-                          + "Refresh the level list, or reinstall this level set if it persists.";
+                    return I18n.Format(TextKey.PrepHeader, scene, setSuffix) + "\n"
+                        + I18n.Format(TextKey.PrepMissingAssetBody, DisplayTarget, AssetName);
 
                 case PreparationFailureKind.CatalogOutOfSync:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\" 不在当前关卡目录中，已停止加载。\n"
-                          + "请点击「刷新关卡列表」或等待启动扫描完成后重试。"
-                        : "Custom level \"" + scene + "\" is not in the current level catalog; loading was stopped.\n"
-                          + "Refresh the level list or wait for startup scanning to finish, then try again.";
+                    return I18n.Format(TextKey.PrepCatalogOutOfSync, scene);
 
                 case PreparationFailureKind.StillPreparing:
                 {
                     bool refreshing = string.Equals(TechnicalDetail, "refreshing", StringComparison.OrdinalIgnoreCase);
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\" 暂时无法进入："
-                          + (refreshing ? "关卡列表正在刷新中" : "关卡资源包正在初始化优化中") + "。\n"
-                          + "请等待右上角进度完成后再重新选择关卡。"
-                        : "Custom level \"" + scene + "\" is not ready yet: "
-                          + (refreshing ? "catalog refresh is in progress" : "level bundles are still preparing") + ".\n"
-                          + "Wait for the corner progress indicator to finish and try again.";
+                    return I18n.Format(refreshing ? TextKey.PrepStillRefreshing : TextKey.PrepStillPreparing, scene);
                 }
 
                 case PreparationFailureKind.MissingQichiRuntime:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\" 资源准备失败，已停止加载。\n"
-                          + "缺少前置运行库：七池地图运行库（QichiRuntime / qichi_assets）\n"
-                          + "请按地图说明安装 QichiRuntime 插件后重启游戏。"
-                        : "Preparing custom level \"" + scene + "\" failed; loading was stopped.\n"
-                          + "Missing prerequisite runtime: QichiRuntime (qichi_assets)\n"
-                          + "Install the QichiRuntime plugin required by this map and restart the game.";
+                    return I18n.Format(TextKey.PrepHeader, scene, string.Empty) + "\n"
+                        + I18n.Get(TextKey.PrepMissingQichiRuntimeBody);
 
                 case PreparationFailureKind.QichiDependencyFailed:
-                    return chinese
-                        ? "自定义关卡 \"" + scene + "\" 资源准备失败，已停止加载。\n"
-                          + "七池运行库前置资源（qichi_assets）加载失败。\n"
-                          + (string.IsNullOrEmpty(TechnicalDetail) ? string.Empty : "详情：" + TechnicalDetail + "\n")
-                          + "请检查 QichiRuntime 版本与 qichi_assets 文件是否完整后重启游戏。"
-                        : "Preparing custom level \"" + scene + "\" failed; loading was stopped.\n"
-                          + "Failed to load Qichi prerequisite bundle (qichi_assets).\n"
-                          + (string.IsNullOrEmpty(TechnicalDetail) ? string.Empty : "Detail: " + TechnicalDetail + "\n")
-                          + "Verify your QichiRuntime version and qichi_assets file, then restart.";
+                {
+                    StringBuilder sb = new StringBuilder();
+                    sb.AppendLine(I18n.Format(TextKey.PrepHeader, scene, string.Empty));
+                    sb.AppendLine(I18n.Get(TextKey.PrepQichiFailedHeader));
+                    if (!string.IsNullOrEmpty(TechnicalDetail))
+                        sb.AppendLine(I18n.Format(TextKey.PrepDetailLine, TechnicalDetail));
+                    sb.Append(I18n.Get(TextKey.PrepQichiFailedFooter));
+                    return sb.ToString();
+                }
 
                 case PreparationFailureKind.UnresolvedReferences:
-                    return FormatUnresolvedMessage(scene, setSuffix, chinese);
+                    return FormatUnresolvedMessage(scene, setSuffix);
 
                 case PreparationFailureKind.SetupConfigFailed:
-                    return FormatSetupConfigFailedMessage(scene, setSuffix, chinese);
+                    return FormatSetupConfigFailedMessage(scene, setSuffix);
 
                 default:
-                    return ModLocalization.PreparationMessage(scene, TechnicalDetail ?? LogSummary);
+                    return FormatRawMessage(scene, TechnicalDetail ?? LogSummary);
             }
         }
 
-        private string FormatUnresolvedMessage(string scene, string setSuffix, bool chinese)
+        private string FormatUnresolvedMessage(string scene, string setSuffix)
         {
             UnresolvedReferenceReport report = Unresolved;
             StringBuilder sb = new StringBuilder();
-            if (chinese)
+            sb.AppendLine(I18n.Format(TextKey.PrepUnresolvedHeader, scene, setSuffix));
+            if (report != null && report.FieldCounts.Count > 0)
+                sb.AppendLine(I18n.Format(TextKey.PrepUnresolvedFieldsLine, report.FormatFields()));
+            if (report != null)
             {
-                string cnSpace = string.IsNullOrEmpty(setSuffix) ? " " : string.Empty;
-                sb.Append("自定义关卡 \"").Append(scene).Append('"').Append(setSuffix).Append(cnSpace).AppendLine("缺少前置资源，已停止加载。");
-                if (report != null && report.FieldCounts.Count > 0)
-                    sb.Append("缺失配置项：").AppendLine(report.FormatFields(true));
-                if (report != null)
+                bool namedCause = false;
+                if (report.MissingQichiRuntime)
                 {
-                    bool namedCause = false;
-                    if (report.MissingQichiRuntime)
-                    {
-                        sb.AppendLine("缺少前置运行库：七池地图运行库（QichiRuntime / qichi_assets）。");
-                        namedCause = true;
-                    }
-                    if (report.FailedBundles.Count > 0)
-                    {
-                        sb.Append("加载失败的共享包：").Append(JoinLimited(report.FailedBundles, 6, true))
-                          .AppendLine("（文件可能损坏，请重新安装）。");
-                        namedCause = true;
-                    }
-                    if (report.UnloadedBundles.Count > 0)
-                    {
-                        string waitHint = report.WaitEndReason == "timeout" ? "等待超时"
-                            : report.WaitEndReason == "stall" ? "加载停滞"
-                            : "未完成加载";
-                        sb.Append("未加载完成的依赖包：").Append(JoinLimited(report.UnloadedBundles, 6, true))
-                          .Append("（").Append(waitHint).AppendLine("）。");
-                        namedCause = true;
-                    }
-                    if (report.DiyCommonCount == 0)
-                    {
-                        sb.AppendLine("未检测到 OC2DIYLevel 共享包（common01 等），请检查 OC2DIYLevel 是否完整安装。");
-                        namedCause = true;
-                    }
-                    if (report.MissingCabs.Count > 0)
-                    {
-                        sb.Append("有 ").Append(report.MissingCabs.Count).Append(" 个外部资源依赖未在已安装包中找到（")
-                          .Append(FormatShortCabs(report.MissingCabs, 2, true)).AppendLine("）。");
-                        if (!report.WLoaderInstalled)
-                            sb.Append("未检测到 WLoader 共享包（commonW*）：若为 Web 编辑器导出关卡，请安装 OC2DIYLevelRuntimeWLoader；否则请安装所需前置地图包或专用运行库。");
-                        else
-                            sb.Append("当前已安装共享包：").Append(JoinLimited(report.InstalledSharedBundles, 8, true))
-                              .Append("。可能缺少新版 WLoader 共享包、其他前置关卡集或地图专用运行库（完整 CAB 列表见 BepInEx 日志）。");
-                        namedCause = true;
-                    }
-                    if (!namedCause)
-                    {
-                        if (report.LoadedReferencedBundles.Count > 0)
-                        {
-                            sb.Append("本关引用的共享包（").Append(JoinLimited(report.LoadedReferencedBundles, 6, true))
-                              .Append("）已加载，但缺少对应资源项。通常是共享依赖包或 OC2DIYLevel 版本过旧/不匹配，或存在旧版重复文件覆盖（详见 BepInEx 日志）。");
-                        }
-                        else
-                        {
-                            sb.Append("无法解析关卡引用的外部资源，请检查是否缺少前置依赖包或版本不匹配（详见 BepInEx 日志）。");
-                        }
-                    }
+                    sb.AppendLine(I18n.Get(TextKey.PrepUnresolvedMissingQichi));
+                    namedCause = true;
                 }
-                return sb.ToString().TrimEnd('\r', '\n');
+                if (report.FailedBundles.Count > 0)
+                {
+                    sb.AppendLine(I18n.Format(TextKey.PrepUnresolvedFailedBundles, JoinLimited(report.FailedBundles, 6)));
+                    namedCause = true;
+                }
+                if (report.UnloadedBundles.Count > 0)
+                {
+                    TextKey hintKey = report.WaitEndReason == "timeout" ? TextKey.PrepUnresolvedWaitTimeout
+                        : report.WaitEndReason == "stall" ? TextKey.PrepUnresolvedWaitStall
+                        : TextKey.PrepUnresolvedWaitNotResident;
+                    sb.AppendLine(I18n.Format(TextKey.PrepUnresolvedUnloadedBundles,
+                        JoinLimited(report.UnloadedBundles, 6), I18n.Get(hintKey)));
+                    namedCause = true;
+                }
+                if (report.DiyCommonCount == 0)
+                {
+                    sb.AppendLine(I18n.Get(TextKey.PrepUnresolvedNoDiyCommon));
+                    namedCause = true;
+                }
+                if (report.MissingCabs.Count > 0)
+                {
+                    sb.AppendLine(I18n.Format(TextKey.PrepUnresolvedMissingCabs,
+                        report.MissingCabs.Count, FormatShortCabs(report.MissingCabs, 2)));
+                    if (!report.WLoaderInstalled)
+                        sb.Append(I18n.Get(TextKey.PrepUnresolvedNoWLoader));
+                    else
+                        sb.Append(I18n.Format(TextKey.PrepUnresolvedInstalledShared, JoinLimited(report.InstalledSharedBundles, 8)));
+                    namedCause = true;
+                }
+                if (!namedCause)
+                {
+                    if (report.LoadedReferencedBundles.Count > 0)
+                        sb.Append(I18n.Format(TextKey.PrepUnresolvedLoadedMismatch, JoinLimited(report.LoadedReferencedBundles, 6)));
+                    else
+                        sb.Append(I18n.Get(TextKey.PrepUnresolvedGeneric));
+                }
+            }
+            return sb.ToString().TrimEnd('\r', '\n');
+        }
+
+        private string FormatSetupConfigFailedMessage(string scene, string setSuffix)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(I18n.Format(TextKey.PrepSetupConfigHeader, scene, setSuffix));
+            if (!string.IsNullOrEmpty(DisplayTarget))
+                sb.AppendLine(I18n.Format(TextKey.PrepSetupConfigBundleLine, DisplayTarget));
+            if (!string.IsNullOrEmpty(AssetName))
+                sb.AppendLine(I18n.Format(TextKey.PrepSetupConfigAssetLine, AssetName));
+            if (!string.IsNullOrEmpty(TechnicalDetail))
+                sb.AppendLine(I18n.Format(TextKey.PrepSetupConfigReasonLine, TechnicalDetail));
+            sb.Append(I18n.Get(TextKey.PrepSetupConfigFooter));
+            return sb.ToString();
+        }
+
+        // Fallback formatter when a preparation error arrives as raw log text instead of a
+        // structured PreparationFailure. Unwraps TargetInvocationException and translates
+        // common file/resource exceptions into localized player-facing text.
+        internal static string FormatRawMessage(string scene, string reason)
+        {
+            string safe = UnwrapReasonText(reason ?? string.Empty);
+            string detail;
+
+            if (safe.IndexOf("FileNotFoundException", StringComparison.Ordinal) >= 0
+                || safe.IndexOf("IsolatedStorageException", StringComparison.Ordinal) >= 0)
+            {
+                string quoted = ExtractQuotedPath(safe);
+                if (!string.IsNullOrEmpty(quoted))
+                    detail = I18n.Format(TextKey.PrepRawMissingFileWithPath, ShortenBundlePath(quoted), NormalizePath(quoted));
+                else if (safe.IndexOf("Missing info bundle", StringComparison.OrdinalIgnoreCase) >= 0)
+                    detail = I18n.Get(TextKey.PrepRawMissingInfo);
+                else
+                    detail = I18n.Format(TextKey.PrepRawMissingFile, safe);
+            }
+            else if (safe.IndexOf("DirectoryNotFoundException", StringComparison.Ordinal) >= 0)
+            {
+                string quoted = ExtractQuotedPath(safe);
+                detail = I18n.Format(TextKey.PrepRawMissingFolder, !string.IsNullOrEmpty(quoted) ? NormalizePath(quoted) : safe);
+            }
+            else if (safe.IndexOf("unresolved level references", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = I18n.Format(TextKey.PrepRawUnresolved, StripExceptionPrefix(safe));
+            }
+            else if (safe.IndexOf("Qichi", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = I18n.Format(TextKey.PrepRawQichi, StripExceptionPrefix(safe));
+            }
+            else if (safe.IndexOf("NullReferenceException", StringComparison.Ordinal) >= 0)
+            {
+                detail = I18n.Get(TextKey.PrepRawNullRef);
+            }
+            else if (safe.IndexOf("Cannot load info dependency", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("Cannot start info dependency", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = I18n.Format(TextKey.PrepRawDependencyLoad, StripExceptionPrefix(safe));
+            }
+            else if (safe.IndexOf("Level no longer in catalog", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("DIY level not found in catalog", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("Missing scene directory entry", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = I18n.Get(TextKey.PrepRawCatalogMissing);
+            }
+            else if (safe.IndexOf("being prepared", StringComparison.OrdinalIgnoreCase) >= 0
+                || safe.IndexOf("catalog refresh is in progress", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detail = I18n.Get(TextKey.PrepRawStillPreparing);
             }
             else
             {
-                sb.Append("Custom level \"").Append(scene).Append('"').Append(setSuffix).AppendLine(" is missing prerequisite resources; loading was stopped.");
-                if (report != null && report.FieldCounts.Count > 0)
-                    sb.Append("Unresolved fields: ").AppendLine(report.FormatFields(false));
-                if (report != null)
-                {
-                    bool namedCause = false;
-                    if (report.MissingQichiRuntime)
-                    {
-                        sb.AppendLine("Missing prerequisite runtime: QichiRuntime (qichi_assets).");
-                        namedCause = true;
-                    }
-                    if (report.FailedBundles.Count > 0)
-                    {
-                        sb.Append("Shared bundle(s) failed to load: ").Append(JoinLimited(report.FailedBundles, 6, false))
-                          .AppendLine(" (file may be corrupted; reinstall).");
-                        namedCause = true;
-                    }
-                    if (report.UnloadedBundles.Count > 0)
-                    {
-                        string waitHint = report.WaitEndReason == "timeout" ? "timed out"
-                            : report.WaitEndReason == "stall" ? "stalled"
-                            : "not resident";
-                        sb.Append("Dependency bundle(s) not loaded: ").Append(JoinLimited(report.UnloadedBundles, 6, false))
-                          .Append(" (").Append(waitHint).AppendLine(").");
-                        namedCause = true;
-                    }
-                    if (report.DiyCommonCount == 0)
-                    {
-                        sb.AppendLine("No OC2DIYLevel shared packs (common01, etc.) found; check your OC2DIYLevel installation.");
-                        namedCause = true;
-                    }
-                    if (report.MissingCabs.Count > 0)
-                    {
-                        sb.Append(report.MissingCabs.Count).Append(" external CAB reference(s) not found in installed packs (")
-                          .Append(FormatShortCabs(report.MissingCabs, 2, false)).AppendLine(").");
-                        if (!report.WLoaderInstalled)
-                            sb.Append("WLoader shared packs (commonW*) were not detected: install OC2DIYLevelRuntimeWLoader for web-exported levels, or install the missing prerequisite pack/runtime.");
-                        else
-                            sb.Append("Installed shared packs: ").Append(JoinLimited(report.InstalledSharedBundles, 8, false))
-                              .Append(". You may be missing newer WLoader packs, another level set, or a map-specific runtime (see BepInEx log for full CAB list).");
-                        namedCause = true;
-                    }
-                    if (!namedCause)
-                    {
-                        if (report.LoadedReferencedBundles.Count > 0)
-                        {
-                            sb.Append("Referenced shared bundle(s) (").Append(JoinLimited(report.LoadedReferencedBundles, 6, false))
-                              .Append(") are loaded, but required assets inside them are missing. Update/reinstall your dependency packs or OC2DIYLevel and check for stale duplicate files (see BepInEx log).");
-                        }
-                        else
-                        {
-                            sb.Append("Could not resolve external level references. Check for missing or outdated prerequisite packs (see BepInEx log).");
-                        }
-                    }
-                }
-                return sb.ToString().TrimEnd('\r', '\n');
+                detail = I18n.Format(TextKey.PrepRawError, StripExceptionPrefix(safe));
             }
+
+            return I18n.Format(TextKey.PrepHeader, scene ?? string.Empty, string.Empty) + "\n" + detail;
         }
 
-        private string FormatSetupConfigFailedMessage(string scene, string setSuffix, bool chinese)
+        internal static string UnwrapReasonText(string reason)
         {
-            StringBuilder sb = new StringBuilder();
-            if (chinese)
+            if (string.IsNullOrEmpty(reason)) return string.Empty;
+            const string innerMarker = "---> ";
+            int idx = reason.IndexOf(innerMarker, StringComparison.Ordinal);
+            if (idx >= 0 && reason.IndexOf("TargetInvocationException", StringComparison.Ordinal) >= 0)
+                return reason.Substring(idx + innerMarker.Length).Trim();
+            return reason.Trim();
+        }
+
+        private static string StripExceptionPrefix(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return string.Empty;
+            int colon = text.IndexOf(": ", StringComparison.Ordinal);
+            if (colon > 0 && colon < 60 && text.IndexOf("Exception", 0, colon, StringComparison.Ordinal) >= 0)
+                return text.Substring(colon + 2).Trim();
+            return text;
+        }
+
+        private static string ExtractQuotedPath(string reason)
+        {
+            int first = reason.IndexOf('"');
+            if (first >= 0)
             {
-                string cnSpace = string.IsNullOrEmpty(setSuffix) ? " " : string.Empty;
-                sb.Append("自定义关卡 \"").Append(scene).Append('"').Append(setSuffix).Append(cnSpace).AppendLine("生成配置失败，已停止加载。");
-                if (!string.IsNullOrEmpty(DisplayTarget))
-                    sb.Append("涉及资源包：").AppendLine(DisplayTarget);
-                if (!string.IsNullOrEmpty(AssetName))
-                    sb.Append("涉及资源：").AppendLine(AssetName);
-                if (!string.IsNullOrEmpty(TechnicalDetail))
-                    sb.Append("原因：").AppendLine(TechnicalDetail);
-                sb.Append("请检查前置依赖包、DLC 资源或地图冲突（详见 BepInEx 日志）。");
-                return sb.ToString();
+                int second = reason.IndexOf('"', first + 1);
+                if (second > first + 1) return reason.Substring(first + 1, second - first - 1);
             }
-            sb.Append("Building config for custom level \"").Append(scene).Append('"').Append(setSuffix).AppendLine(" failed; loading was stopped.");
-            if (!string.IsNullOrEmpty(DisplayTarget))
-                sb.Append("Bundle: ").AppendLine(DisplayTarget);
-            if (!string.IsNullOrEmpty(AssetName))
-                sb.Append("Asset: ").AppendLine(AssetName);
-            if (!string.IsNullOrEmpty(TechnicalDetail))
-                sb.Append("Reason: ").AppendLine(TechnicalDetail);
-            sb.Append("Check prerequisite packs, DLC assets, or map conflicts (see BepInEx log).");
-            return sb.ToString();
+            first = reason.IndexOf('\'');
+            if (first >= 0)
+            {
+                int second = reason.IndexOf('\'', first + 1);
+                if (second > first + 1) return reason.Substring(first + 1, second - first - 1);
+            }
+            return string.Empty;
         }
 
         internal static string ShortenBundlePath(string path)
@@ -685,19 +606,19 @@ namespace DIYLevelFastInit.ResourceFailures
             return FolderName(normalized.Substring(0, slash));
         }
 
-        private static string JoinLimited(List<string> items, int maxShown, bool chinese)
+        private static string JoinLimited(List<string> items, int maxShown)
         {
-            if (items == null || items.Count == 0) return chinese ? "无" : "none";
+            if (items == null || items.Count == 0) return I18n.Get(TextKey.CommonNone);
             int count = Math.Min(items.Count, maxShown);
             string[] head = new string[count];
             for (int i = 0; i < count; i++) head[i] = items[i];
-            string joined = string.Join(chinese ? "、" : ", ", head);
+            string joined = string.Join(I18n.Get(TextKey.CommonListSeparator), head);
             if (items.Count > count)
-                joined += chinese ? " 等 " + items.Count + " 个" : " (+" + (items.Count - count) + " more)";
+                joined += I18n.Format(TextKey.CommonMoreItemsSuffix, items.Count - count);
             return joined;
         }
 
-        private static string FormatShortCabs(List<string> cabs, int maxShown, bool chinese)
+        private static string FormatShortCabs(List<string> cabs, int maxShown)
         {
             int count = Math.Min(cabs.Count, maxShown);
             string[] head = new string[count];
@@ -706,9 +627,9 @@ namespace DIYLevelFastInit.ResourceFailures
                 string cab = cabs[i] ?? string.Empty;
                 head[i] = cab.Length > 14 ? cab.Substring(0, 12) + "..." : cab;
             }
-            string joined = string.Join(chinese ? "、" : ", ", head);
+            string joined = string.Join(I18n.Get(TextKey.CommonListSeparator), head);
             if (cabs.Count > count)
-                joined += chinese ? " 等" : ", ...";
+                joined += I18n.Get(TextKey.CommonMoreItemsEllipsis);
             return joined;
         }
 

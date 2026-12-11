@@ -236,13 +236,12 @@ namespace DIYLevelFastInit.ResourceFailures
                 return;
             }
             string scene = item.Scene;
-            bool chinese = ModLocalization.IsChinese();
             string title = item.Structured != null
-                ? item.Structured.FormatTitle(chinese)
-                : ModLocalization.Current.PreparationTitle;
+                ? item.Structured.FormatTitle()
+                : I18n.Get(TextKey.PrepTitleDefault);
             string message = item.Structured != null
-                ? item.Structured.FormatMessage(chinese)
-                : ModLocalization.PreparationMessage(scene, item.RawReason);
+                ? item.Structured.FormatMessage()
+                : PreparationFailure.FormatRawMessage(scene, item.RawReason);
             dialog.Initialize(title, message, "Text.Button.Okay", null, null,
                 T17DialogBox.Symbols.Error, false, false, false);
             dialog.OnConfirm = delegate

@@ -614,7 +614,7 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             try
             {
-                FailureGate.Activate(phase, levelInfo, playerCount, resource, error, ModLocalization.Current.UnknownLevel, failedBundleName);
+                FailureGate.Activate(phase, levelInfo, playerCount, resource, error, I18n.Get(TextKey.CommonUnknown), failedBundleName);
             }
             catch (Exception activationError)
             {
@@ -628,7 +628,7 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             try
             {
-                FailureGate.ActivateDetailed(phase, levelInfo, playerCount, resource, error, ModLocalization.Current.UnknownLevel,
+                FailureGate.ActivateDetailed(phase, levelInfo, playerCount, resource, error, I18n.Get(TextKey.CommonUnknown),
                     true, referenceCaller, templateResource, failedBundleName);
             }
             catch (Exception activationError)

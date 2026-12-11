@@ -1,7 +1,23 @@
-namespace DIYLevelFastInit.ResourceFailures
+public enum SupportedLanguages
 {
-    internal static class ModLocalization
+    English,
+    French,
+    Italian,
+    German,
+    Spanish,
+    Russian,
+    Chinese,
+    ChineseTraditional,
+    Japanese,
+    Korean,
+    Polish,
+    Brazilian
+}
+
+public static class Localization
+{
+    public static SupportedLanguages GetLanguage()
     {
-        internal static string PreparationMessage(string scene, string detail) { return scene + ": " + detail; }
+        return SupportedLanguages.English;
     }
 }
