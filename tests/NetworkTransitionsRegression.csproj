@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputPath>bin/network-transitions/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="NetworkTransitions/FailureGateStub.cs" />
+    <Compile Include="NetworkTransitions/GameBoundaryStubs.cs" />
+    <Compile Include="NetworkTransitions/NetworkTransitionsRegression.cs" />
+    <Compile Include="../Networking/ClientLoadGate.cs" />
+    <Compile Include="../Networking/ClientLoadQueue.cs" />
+  </ItemGroup>
+</Project>

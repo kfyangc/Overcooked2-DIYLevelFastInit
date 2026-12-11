@@ -1,0 +1,42 @@
+# FastInit regression tests
+
+Run all standalone regression projects from the repository root with the
+.NET 10 SDK or a newer compatible SDK:
+
+```powershell
+./tests/run-tests.ps1
+```
+
+To run an individual regression:
+
+```powershell
+dotnet run --project tests/DirectoryPollingRegression.csproj -c Release
+```
+
+Each `*Regression.csproj` is an executable with explicit compile inputs and
+no external test-framework packages. Independent intermediates and binaries
+live under `tests/obj/` and `tests/bin/`.
+
+## Coverage
+
+| Suite | Behavior covered |
+|---|---|
+| BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, idempotent checks, work-directory cleanup |
+| CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload |
+| DirectoryPolling | Filesystem snapshots, UTC stamps, rename/removal, locked files, background polling, shutdown and recovery |
+| LevelAssetIndex | Address matching, ambiguity, separators, Unicode and invariant case |
+| LevelInfoLoader | Selected asset request/fallback, request coalescing, cancellation, synchronous/asynchronous coordination |
+| NetworkTransitions | Request ownership, queueing, reconnects, handoff and save-view cancellation |
+| SaveSelection | Repeated requests, event-system tokens, confirmation, cleanup, ownership and cancellation |
+
+Each project compiles the relevant **current production source files directly**,
+rather than relying on a stale plugin binary or a copied implementation. Suites
+that need different game-facing boundary fakes are separate projects so their
+Unity/Harmony/API stand-ins do not collide. Native Unity behavior, Mono-specific
+behavior, actual Steam sessions and a deployed plug-in are not exercised here.
+The tests never start Overcooked! 2 and never write to its installation.
+
+Synthetic fixtures are generated in test build output. The tiny LZMA fixture is
+a Base64-encoded independently compressed, deterministic byte pattern; see its
+[fixture notes](BundleOptimization/Fixtures/README.md). Git tracks test code and
+small reusable fixtures; build output and test results are ignored.

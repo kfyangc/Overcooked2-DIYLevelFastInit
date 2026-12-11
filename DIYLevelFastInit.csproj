@@ -18,6 +18,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
     <!-- 游戏安装目录。可在命令行覆盖：dotnet build -p:GameDir="C:\...\Overcooked! 2" -->
     <GameDir Condition="'$(GameDir)' == ''">D:\Games\Steam Games\steamapps\common\Overcooked! 2</GameDir>
   </PropertyGroup>

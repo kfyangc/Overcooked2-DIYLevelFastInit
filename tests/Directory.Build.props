@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <RollForward>Major</RollForward>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>
