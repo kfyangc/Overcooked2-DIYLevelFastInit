@@ -134,3 +134,13 @@
 - 为规避游戏 Mono 共享引用类型泛型补丁导致的原生崩溃，`ResourceAssetObserver` 在非泛型 DIY 方法调用点将 `PseudoPrefabManager.LoadAsset<T>` 改写为未打补丁的普通泛型转发方法，原样保留实际类型参数与异常。
 - 按 `PseudoPrefabSO` 参数区分 `RecipeHelper` 重载（兼容 `0.11` 新增 `GameObject` 重载）。仅必需资源失败并逃逸 `SetupConfig` 或资源准备时激活阻断与错误弹窗；场景运行期辅助函数异常与容忍的可选空值仅保留诊断日志，不独立阻断关卡。
 - 通知按单次加载尝试去重（允许重选同一关卡再次提示），待显示队列上限 `5` 条，无整局总数上限；详细会话日志位于 `BepInEx/logs/oc2.diylevel.fastinit.resource-failures/`，最多保留 `20` 份。
+
+---
+
+## 7. 统一 12 语种国际化（`Infrastructure/I18n.cs`）
+
+- 全部玩家可见文本（`T17DialogBox` 弹窗、前端 `T17Text` 菜单与 DLC 描述、右上角 IMGUI 进度条）统一收敛在单一文件 `Infrastructure/I18n.cs`（带 UTF-8 BOM）内，以强类型枚举 `TextKey` 搭配 `I18n.Get` / `I18n.Format` 获取；配置注释与 BepInEx 诊断日志保持英文不变。
+- 12 种 `SupportedLanguages`（`en`、`zh-CN`、`zh-TW`、`ja`、`ko`、`fr`、`it`、`de`、`es`、`ru`、`pl`、`pt-BR`）各自维护独立词条数组（`Chinese` 简体与 `ChineseTraditional` 繁体独立翻译），并将分隔符、括号与计数后缀纳入 `TextKey`，业务代码不保留语种条件分支；缺失或格式化异常自动回退 `English`。
+- 语言解析动态查询 `Localization.GetLanguage()`（离线测试可通过 `I18n.LanguageOverride` 覆盖），异常或词条缺失回退 `English`。
+- 右上角 IMGUI 进度条（`FastInitPlugin.Progress.cs`）优先复用场景中已加载的 `T17Text` 字体；首帧未就绪时按当前语种经 `Font.CreateDynamicFontFromOSFont` 创建系统动态字体兜底。`OnDestroy` 经 `DisposeProgressFont()` 仅销毁自建的 OS 动态字体，绝不销毁借用的游戏字体。
+

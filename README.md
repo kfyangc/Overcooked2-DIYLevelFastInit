@@ -19,6 +19,7 @@ Startup, memory, and stability optimization patch for [OC2DIYLevel](https://gith
 - **Automatic hot reload**: Watches level directories every 5 seconds in the background and applies added, removed, or updated sets safely in the frontend while deferring changes during gameplay, transitions, or save selection.
 - **Multiplayer, save-dialog & gameplay fixes**: Hardens DIY save selection and host/client entry handshakes; fixes clients stopping dishwashing early when a sink holds more than 15 dirty plates (host-only update required) and prevents recursive destruction limits on large dirty-plate stacks.
 - **Built-in resource failure handling & conflict checks**: Integrates `ResourceReadFailureBlocker` (by Github@CH3NGY2) to stop broken level entries cleanly with a localized native error dialog instead of hanging on an empty save screen, and warns on duplicate `common*` packs or conflicting legacy/standalone DLLs.
+- **Full 12-language UI localization**: All dialogs, frontend menu labels, and corner progress indicators follow the game's language across all 12 supported languages (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `it`, `de`, `es`, `ru`, `pl`, `pt-BR`).
 
 ## Installation, Upgrade & Rollback
 

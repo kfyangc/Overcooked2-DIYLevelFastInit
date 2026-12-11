@@ -45,7 +45,7 @@ dotnet build -c Release -p:GameDir="<Overcooked! 2 安装目录>"
 | `ResourceFailures/` | 集成自 `ResourceReadFailureBlocker`（Github@CH3NGY2）的资源观测器、失败门禁、原生多语言弹窗与独立会话日志 |
 | `Previews/` | `DirectCoverReader` 纯托管 UnityFS 封面直读、`ThumbnailCache` 纯内存 LRU 与 `OC2StageThumbnailPreview` 适配 |
 | `Diagnostics/` | 启动分阶段计时（`StartupTimings`）与场景材质只读审计（`AuditSceneMaterials`） |
-| `Infrastructure/` | 协程宿主与异步等待辅助（`FastInitHost`）、`WLoaderInterop` 共享包并行调度与接管、`Box` |
+| `Infrastructure/` | 协程宿主与异步等待辅助（`FastInitHost`）、`WLoaderInterop` 共享包并行调度与接管、统一 12 语种本地化模块（`I18n.cs`）、`Box` |
 | `BundleCodecs/` | 公开域 LZMA SDK 解码子集、流式 `UnityFsRepacker` 与 `Lz4BlockEncoder`（128 KiB LZ4HC） |
 | `tests/` | 独立托管代码回归测试套件（构建插件时由 csproj `DefaultItemExcludes` 排除） |
 

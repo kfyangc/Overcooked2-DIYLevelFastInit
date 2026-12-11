@@ -24,6 +24,7 @@ live under `tests/obj/` and `tests/bin/`.
 | BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, idempotent checks, work-directory cleanup |
 | CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload |
 | DirectoryPolling | Filesystem snapshots, UTC stamps, rename/removal, locked files, background polling, shutdown and recovery |
+| I18n | All 12 game languages × every `TextKey` non-empty, placeholder consistency, UTF-8 BOM, dynamic language fallback, and `PreparationFailure` formatting |
 | LevelAssetIndex | Address matching, ambiguity, separators, Unicode and invariant case |
 | LevelInfoLoader | Selected asset request/fallback, request coalescing, cancellation, synchronous/asynchronous coordination |
 | NetworkTransitions | Request ownership, queueing, reconnects, handoff and save-view cancellation |

@@ -3,8 +3,9 @@
 ## ResourceReadFailureBlocker
 
 `ResourceFailures/BlockerLog.cs`, `BlockerPatches.cs`, `BlockerRuntime.cs`,
-`FailureDialogLayout.cs`, `FailureGate.cs`, `ModLocalization.cs` and
-`PreparationFailureNotice.cs` are adapted from the author-provided
+`FailureDialogLayout.cs`, `FailureGate.cs` and `PreparationFailureNotice.cs`
+(along with the original failure-dialog wording now consolidated into
+`Infrastructure/I18n.cs`) are adapted from the author-provided
 OC2DIYLevel-ResourceReadFailureBlocker source snapshot, identified by its
 `PluginInfo.cs` as version 0.4.0.0, author Github@CH3NGY2.
 Copyright © Github@CH3NGY2. No separate license file was included in that snapshot.
