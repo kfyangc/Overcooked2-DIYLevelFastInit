@@ -4,6 +4,10 @@
 
 ## 1. 启动初始化、共享依赖包与冲突检测
 
+### 配置读取
+
+插件在 `Awake` 中只绑定 `[Loading]` 下的 [4 个配置项](../README_CN.md#配置说明)。它们共用带有 `Browsable = false` 的 `ConfigurationManagerAttributes`，在 OC2ModSettings 和 BepInEx ConfigurationManager 中均隐藏。英文键名、注释和默认值保持不变，修改文件后重启生效。
+
 ### 同步底座与异步后台加载
 
 - Harmony prefix 拦截 `DIYLevelAssetBundleManager.Initialize` 并跳过原版同步全量加载：`RunCheapInit` 同步准备 `common`、静态字段与 DLC 数据，使 `IsInitialized`（`commonBundle != null`）在调用返回前即刻为真，满足原版与下游补丁的同步检查；初始化必须保持幂等。
@@ -14,7 +18,7 @@
 - `WLoaderInterop` 以同等优先级在后台并行加载 DIYLevel `common0*`（不含同步加载的 `common`）和接管的 WLoader `commonW<digits>`，每个包完成后立即单独结算。
 - 启用 `Loading.OptimizeSharedCommonBundlesOnStartup`（默认 `true`）时：
   - 已在 `catalog.index` 验证的快速包第 0 帧直接派发 `AssetBundle.LoadFromFileAsync`。
-  - 需要转换的 LZMA 共享包（或遗留 `.diylevel-fastinit` 恢复条目）按文件体积由小到大进入单个 `InfoBundleOptimizationBatch`，每校验替换完成一个即流式派发异步加载；发生文件替换时失效 `ThumbnailCache`。
+  - 需要转换的 LZMA 共享包（或存在 `.diylevel-fastinit` 工作目录的共享包）按文件体积由小到大进入单个 `InfoBundleOptimizationBatch`，每校验替换完成一个即流式派发异步加载；发生文件替换时失效 `ThumbnailCache`。
   - 共享包转换期间延后 Pass-1 关卡集转换及手动/自动热刷新，确保同一时间只有一个受内存预算约束的转换批次在运行。
   - `FastInitPlugin.OnDestroy` 经 `WLoaderInterop.Shutdown()` 安全取消进行中的转换批次。
 - 接管机制：在 `Awake` 安装对 WLoader 私有 `IsBundleLoaded(string)` 的 Harmony prefix（必要时提前 `Assembly.LoadFrom` `Loader.dll`），对 `commonW<digits>` 返回已加载以跳过其串行后台队列。若加载期 `_depLoadState` 为 `0` 或反射成员契约变化（对照 WLoader 3.10.2 / 4.0.0），立即撤除接管并退回观察模式，绝不造成双加载。
@@ -45,7 +49,7 @@
 
 ### 纯托管序列化元数据直读（`SerializedCatalogReader`）
 
-- 缓存未命中且 `Loading.EnableDirectCatalogReader=true` 时，直接在后台读取带类型树的 little-endian serialized v17、有界独立 LZ4/raw UnityFS 包。
+- 缓存未命中时，直接在后台读取带类型树的 little-endian serialized v17、有界独立 LZ4/raw UnityFS 包。
 - 仅跟踪本地 set/level/player 与 `MonoScript` 指针，校验实际 `LevelEditorStub` 脚本身份，保持字段与列表顺序，跳过配方、音频与截图引用。
 - 内存界限：单解码块上限 8 MiB，使用 `InfoBundleGraph.CatalogSource` 私有解析，绝不调用共享 `Open`/`Required` 缓存，也不触发原生包打开或逐集资源回收。
 - 遇到未知布局、缺少类型树、外部标量/脚本指针或未转换的 LZMA 包时，自动回退原版异步原生 `LevelSetInfo` 加载、标量提取、`Unload(false)` 与安全回收等待。
@@ -73,7 +77,7 @@
 - `Loading.ConversionMemoryBudgetMiB`（默认 `800`，范围 `16`–`2048` MiB）用于任务准入预留：按磁盘体积与工作缓冲区估算的较大值预留额度，覆盖排队到校验替换及块排空全过程；单文件大于预算但工作缓冲放得下时独占流式执行，并行放不下则降级串行，连串行都放不下则跳过并记录。
 - 原子替换：先通过单遍校验确认源/输出文件哈希、完整解压数据哈希、块边界与 CAB/节点版本一致，再用游戏 Mono 支持的 `File.Replace` 原子替换（不使用截断覆写回退）。提交、回滚与成功原件清理为不可取消临界区；验证通过后删除本次捕获的原件与 `.record`。
 - 锁与清理：目录内 `.diylevel-fastinit` 存放跨进程共享目录门与按源文件基名区分的独占替换锁（允许同集不同文件并发，兼容旧版目录独占锁）。非取消批次全部工作线程退出后，若 `.diylevel-fastinit` 仅剩空闲的空锁文件则独占清理并删除该空目录；存在恢复记录、临时文件、未知项或子目录时保留。
-- 恢复模式（`RestoreOriginalInfoBundlesOnStartup`）优先于转换，仅在当前文件与历史备份双哈希均匹配记录时恢复，绝不覆盖后续地图更新。`BundleFileCache` 仅作历史兼容保留，生产路径不再启用。
+- 启动时不再提供历史备份恢复模式。若替换后校验失败，`InfoBundleOptimizer.Commit` 仍用本次替换捕获的原件尝试回滚，并保留故障现场。`BundleFileCache` 仅作历史兼容保留，生产路径不再启用。
 
 ---
 
@@ -82,7 +86,7 @@
 ### 轻量目录与进图共享包门禁
 
 - 公共 `levelSetInfos` 保持轻量 SO 与稳定对象身份；`SceneDirectoryCache` 提供不含重型 `LevelConfig` 的完整目录（位置敏感）。
-- 进入关卡（单机/房主异步 `PrepareResources`、客机异步、同步回退 `PrepareLevel`）打开 `info_*` 或加载 `LevelInfoSO` 之前，先经 `WLoaderInterop` 门禁：`AllReady` 为真时零等待放行，否则 `AwaitAllReady` / `EnsureAllReadySync` 将进行中的共享包请求提升至 `priority = 100`，并丢弃在旧 `SettledRevision` 打开的预览缓存 `LoadedSet`。超时默认 `60` 秒（共享包转换期间放宽至 `300` 秒），连续 `20` 秒无进展也会提前结束等待。
+- 进入关卡（单机/房主异步 `PrepareResources`、客机异步、同步回退 `PrepareLevel`）打开 `info_*` 或加载 `LevelInfoSO` 之前，先经 `WLoaderInterop` 门禁：`AllReady` 为真时零等待放行，否则 `AwaitAllReady` / `EnsureAllReadySync` 将进行中的共享包请求提升至 `priority = 100`，并丢弃在旧 `SettledRevision` 打开的预览缓存 `LoadedSet`。异步等待上限为 `60` 秒（共享包转换期间放宽至 `300` 秒），连续 `20` 秒无进展也会提前结束等待。
 
 ### 单关资源定位、跨集依赖与七池适配
 

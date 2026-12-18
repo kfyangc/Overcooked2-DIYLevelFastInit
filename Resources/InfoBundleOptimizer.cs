@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -10,7 +9,7 @@ namespace DIYLevelFastInit
     /// <summary>Replaces UnityFS level bundles atomically, discarding originals only after verification.</summary>
     internal static class InfoBundleOptimizer
     {
-        internal enum Result { Replaced, AlreadyOptimized, Unsupported, Failed, Restored, NoBackup, FastLayout }
+        internal enum Result { Replaced, AlreadyOptimized, Unsupported, Failed, FastLayout }
 
         private sealed class Record
         {
@@ -145,61 +144,6 @@ namespace DIYLevelFastInit
             catch (OperationCanceledException) { throw; }
             catch (Exception error) { Log(log, "level bundle optimization failed; original/recovery files retained: " + source + "\n" + error); return Result.Failed; }
             finally { DeleteTemporary(converted, log); DeleteTemporary(recordTemporary, log); }
-        }
-
-        internal static Result Restore(string source, Func<bool> cancelled, Action<string> log)
-        {
-            string temporary = null;
-            try
-            {
-                source = SourcePath(source);
-                CheckCancelled(cancelled);
-                string directory = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(source), ".diylevel-fastinit");
-                if (!Directory.Exists(directory)) return Result.NoBackup;
-                using (IDisposable guard = Lock(directory, source))
-                {
-                    FileInfo stamp = new FileInfo(source);
-                    long length = stamp.Length, ticks = stamp.LastWriteTimeUtc.Ticks;
-                    byte[] currentHash = HashFile(source, cancelled);
-                    List<string> paths = new List<string>(Directory.GetFiles(directory, "original-*.record"));
-                    paths.Sort((left, right) => File.GetLastWriteTimeUtc(right).CompareTo(File.GetLastWriteTimeUtc(left)));
-                    bool found = false;
-                    foreach (string path in paths)
-                    {
-                        CheckCancelled(cancelled);
-                        if (!RecordName(path)) continue;
-                        Record record;
-                        try { record = ReadRecord(path); }
-                        catch (Exception error) { Log(log, "invalid original record retained: " + path + "\n" + error); continue; }
-                        if (!string.Equals(record.Name, System.IO.Path.GetFileName(source), StringComparison.OrdinalIgnoreCase)) continue;
-                        found = true;
-                        if (length == record.SourceLength && Same(currentHash, record.SourceHash)) return Result.Restored;
-                        if (length != record.OutputLength || !Same(currentHash, record.OutputHash)) continue;
-                        if (!Matches(record.Backup, record.SourceLength, record.SourceHash, cancelled))
-                        {
-                            Log(log, "original backup missing or changed; source retained: " + source + " (" + record.Backup + ")");
-                            continue;
-                        }
-                        temporary = Unique(directory, "restore-", ".tmp");
-                        CopyStable(record.Backup, temporary, cancelled);
-                        if (!Matches(temporary, record.SourceLength, record.SourceHash, cancelled)) throw new IOException("Original backup copy verification failed");
-                        File.SetLastWriteTimeUtc(temporary, new DateTime(record.SourceTicks, DateTimeKind.Utc));
-                        VerifyExclusive(source, length, ticks, currentHash, cancelled);
-                        CheckCancelled(cancelled);
-                        string retained = Unique(directory, "restored-output-", ".bundle");
-                        long restoredModified;
-                        if (!Commit(source, temporary, retained, length, currentHash, record.SourceLength, record.SourceHash, directory, log, out restoredModified)) return Result.Failed;
-                        temporary = null;
-                        Log(log, "original level bundle restored: " + source + " (optimized version retained: " + retained + ")");
-                        return Result.Restored;
-                    }
-                    if (found) Log(log, "original restore skipped: current map or backup differs from its recorded version: " + source);
-                    return found ? Result.Failed : Result.NoBackup;
-                }
-            }
-            catch (OperationCanceledException) { throw; }
-            catch (Exception error) { Log(log, "original level bundle restore failed; source/recovery files retained: " + source + "\n" + error); return Result.Failed; }
-            finally { DeleteTemporary(temporary, log); }
         }
 
         private static bool Commit(string source, string replacement, string backup, long beforeLength, byte[] beforeHash,

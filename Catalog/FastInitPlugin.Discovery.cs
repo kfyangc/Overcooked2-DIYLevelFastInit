@@ -72,90 +72,87 @@ namespace DIYLevelFastInit
             }
             Log.LogInfo("catalog cache miss [" + dir.Name + "]: " + result.CacheMiss);
 
-            if (UseDirectCatalogReader)
+            if (prefetchedSlot != null)
             {
-                if (prefetchedSlot != null)
+                System.Diagnostics.Stopwatch waitTimer = System.Diagnostics.Stopwatch.StartNew();
+                while (!prefetchedSlot.Done) yield return null;
+                if (prefetchedSlot.Cancelled) yield break;
+                result.MetadataReadMs = prefetchedSlot.ElapsedMs;
+                if (prefetchedSlot.Data != null)
                 {
-                    System.Diagnostics.Stopwatch waitTimer = System.Diagnostics.Stopwatch.StartNew();
-                    while (!prefetchedSlot.Done) yield return null;
+                    double pauseStarted = waitTimer.Elapsed.TotalMilliseconds;
+                    while (OnDemandResources.IsTransitioning || PseudoPrefabManager.isInCustomLevel) yield return null;
+                    result.PublicationPauseMs = waitTimer.Elapsed.TotalMilliseconds - pauseStarted;
                     if (prefetchedSlot.Cancelled) yield break;
-                    result.MetadataReadMs = prefetchedSlot.ElapsedMs;
-                    if (prefetchedSlot.Data != null)
-                    {
-                        double pauseStarted = waitTimer.Elapsed.TotalMilliseconds;
-                        while (OnDemandResources.IsTransitioning || PseudoPrefabManager.isInCustomLevel) yield return null;
-                        result.PublicationPauseMs = waitTimer.Elapsed.TotalMilliseconds - pauseStarted;
-                        if (prefetchedSlot.Cancelled) yield break;
-                        waitTimer.Reset();
-                        waitTimer.Start();
-                        try
-                        {
-                            FileInfo current = new FileInfo(result.InfoFile.FullName);
-                            result.So = LevelCatalogCache.CreateAndStore(dir, current, prefetchedSlot.Data, flushIndexImmediately);
-                            result.InfoFile = current;
-                            result.MetadataHit = true;
-                            Log.LogInfo("catalog metadata read [" + dir.Name + "]: " + result.So.levelInfos.Length
-                                + " levels, no native info assets");
-                        }
-                        catch (Exception e) { Log.LogWarning("catalog metadata publication failed [" + dir.Name + "]: " + e.Message); }
-                        result.ExtractMs = waitTimer.Elapsed.TotalMilliseconds;
-                        if (result.So != null) yield break;
-                    }
-                    else Log.LogInfo("catalog metadata fallback [" + dir.Name + "]: " + prefetchedSlot.Error);
-                }
-                else
-                {
-                    CatalogMetadataRequest request = null;
-                    System.Diagnostics.Stopwatch metadataTimer = System.Diagnostics.Stopwatch.StartNew();
+                    waitTimer.Reset();
+                    waitTimer.Start();
                     try
                     {
-                        try
-                        {
-                            request = new CatalogMetadataRequest(dir.FullName, result.InfoFile.Name);
-                            _catalogRead = request;
-                            request.Start();
-                        }
-                        catch (Exception e)
-                        {
-                            if (request != null) request.Dispose();
-                            if (ReferenceEquals(_catalogRead, request)) _catalogRead = null;
-                            request = null;
-                            Log.LogWarning("catalog metadata worker unavailable [" + dir.Name + "]: " + e.Message);
-                        }
-                        if (request != null)
-                        {
-                            while (!request.Done) yield return null;
-                            if (request.Cancelled) yield break;
-                            result.MetadataReadMs = metadataTimer.Elapsed.TotalMilliseconds;
-                            if (request.Data != null)
-                            {
-                                double pauseStarted = metadataTimer.Elapsed.TotalMilliseconds;
-                                while (OnDemandResources.IsTransitioning || PseudoPrefabManager.isInCustomLevel) yield return null;
-                                result.PublicationPauseMs = metadataTimer.Elapsed.TotalMilliseconds - pauseStarted;
-                                if (request.Cancelled) yield break;
-                                metadataTimer.Reset();
-                                metadataTimer.Start();
-                                try
-                                {
-                                    FileInfo current = new FileInfo(result.InfoFile.FullName);
-                                    result.So = LevelCatalogCache.CreateAndStore(dir, current, request.Data, flushIndexImmediately);
-                                    result.InfoFile = current;
-                                    result.MetadataHit = true;
-                                    Log.LogInfo("catalog metadata read [" + dir.Name + "]: " + result.So.levelInfos.Length
-                                        + " levels, no native info assets");
-                                }
-                                catch (Exception e) { Log.LogWarning("catalog metadata publication failed [" + dir.Name + "]: " + e.Message); }
-                                result.ExtractMs = metadataTimer.Elapsed.TotalMilliseconds;
-                                if (result.So != null) yield break;
-                            }
-                            else Log.LogInfo("catalog metadata fallback [" + dir.Name + "]: " + request.Error);
-                        }
+                        FileInfo current = new FileInfo(result.InfoFile.FullName);
+                        result.So = LevelCatalogCache.CreateAndStore(dir, current, prefetchedSlot.Data, flushIndexImmediately);
+                        result.InfoFile = current;
+                        result.MetadataHit = true;
+                        Log.LogInfo("catalog metadata read [" + dir.Name + "]: " + result.So.levelInfos.Length
+                            + " levels, no native info assets");
                     }
-                    finally
+                    catch (Exception e) { Log.LogWarning("catalog metadata publication failed [" + dir.Name + "]: " + e.Message); }
+                    result.ExtractMs = waitTimer.Elapsed.TotalMilliseconds;
+                    if (result.So != null) yield break;
+                }
+                else Log.LogInfo("catalog metadata fallback [" + dir.Name + "]: " + prefetchedSlot.Error);
+            }
+            else
+            {
+                CatalogMetadataRequest request = null;
+                System.Diagnostics.Stopwatch metadataTimer = System.Diagnostics.Stopwatch.StartNew();
+                try
+                {
+                    try
+                    {
+                        request = new CatalogMetadataRequest(dir.FullName, result.InfoFile.Name);
+                        _catalogRead = request;
+                        request.Start();
+                    }
+                    catch (Exception e)
                     {
                         if (request != null) request.Dispose();
                         if (ReferenceEquals(_catalogRead, request)) _catalogRead = null;
+                        request = null;
+                        Log.LogWarning("catalog metadata worker unavailable [" + dir.Name + "]: " + e.Message);
                     }
+                    if (request != null)
+                    {
+                        while (!request.Done) yield return null;
+                        if (request.Cancelled) yield break;
+                        result.MetadataReadMs = metadataTimer.Elapsed.TotalMilliseconds;
+                        if (request.Data != null)
+                        {
+                            double pauseStarted = metadataTimer.Elapsed.TotalMilliseconds;
+                            while (OnDemandResources.IsTransitioning || PseudoPrefabManager.isInCustomLevel) yield return null;
+                            result.PublicationPauseMs = metadataTimer.Elapsed.TotalMilliseconds - pauseStarted;
+                            if (request.Cancelled) yield break;
+                            metadataTimer.Reset();
+                            metadataTimer.Start();
+                            try
+                            {
+                                FileInfo current = new FileInfo(result.InfoFile.FullName);
+                                result.So = LevelCatalogCache.CreateAndStore(dir, current, request.Data, flushIndexImmediately);
+                                result.InfoFile = current;
+                                result.MetadataHit = true;
+                                Log.LogInfo("catalog metadata read [" + dir.Name + "]: " + result.So.levelInfos.Length
+                                    + " levels, no native info assets");
+                            }
+                            catch (Exception e) { Log.LogWarning("catalog metadata publication failed [" + dir.Name + "]: " + e.Message); }
+                            result.ExtractMs = metadataTimer.Elapsed.TotalMilliseconds;
+                            if (result.So != null) yield break;
+                        }
+                        else Log.LogInfo("catalog metadata fallback [" + dir.Name + "]: " + request.Error);
+                    }
+                }
+                finally
+                {
+                    if (request != null) request.Dispose();
+                    if (ReferenceEquals(_catalogRead, request)) _catalogRead = null;
                 }
             }
 

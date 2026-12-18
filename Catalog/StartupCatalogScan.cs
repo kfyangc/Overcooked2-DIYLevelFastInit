@@ -28,7 +28,6 @@ namespace DIYLevelFastInit
 
         private readonly string _levelsDir;
         private readonly bool _optimizeFiles;
-        private readonly bool _restoreFiles;
         private volatile bool _cancelled, _done;
         private ScannedSet[] _sets = new ScannedSet[0];
         private List<string> _warnings = new List<string>();
@@ -38,11 +37,10 @@ namespace DIYLevelFastInit
         private double _totalScanMs, _indexLoadMs, _dirScanMs, _headerProbeMs, _cacheLookupMs;
         private bool _indexLoadedFromDisk;
 
-        internal StartupCatalogScan(string levelsDir, bool optimizeFiles, bool restoreFiles)
+        internal StartupCatalogScan(string levelsDir, bool optimizeFiles)
         {
             _levelsDir = levelsDir;
             _optimizeFiles = optimizeFiles;
-            _restoreFiles = restoreFiles;
         }
 
         internal bool Done { get { return _done; } }
@@ -93,7 +91,6 @@ namespace DIYLevelFastInit
                 DirectoryInfo[] dirs = ReadDirectories(_levelsDir);
                 if (_cancelled) return;
 
-                bool convertFiles = _optimizeFiles || _restoreFiles;
                 ScannedSet[] scanned = new ScannedSet[dirs.Length];
                 HashSet<string> existingNormalized = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -102,7 +99,7 @@ namespace DIYLevelFastInit
                     if (_cancelled) return;
                     DirectoryInfo dir = dirs[i];
                     existingNormalized.Add(CatalogIndexStore.NormalizeDir(dir.FullName));
-                    scanned[i] = ScanDirectory(store, dir, i, convertFiles);
+                    scanned[i] = ScanDirectory(store, dir, i);
                 }
 
                 _dirScanMs = step.Elapsed.TotalMilliseconds - _headerProbeMs - _cacheLookupMs;
@@ -139,7 +136,7 @@ namespace DIYLevelFastInit
             }
         }
 
-        private ScannedSet ScanDirectory(CatalogIndexStore store, DirectoryInfo dir, int index, bool convertFiles)
+        private ScannedSet ScanDirectory(CatalogIndexStore store, DirectoryInfo dir, int index)
         {
             ScannedSet result = new ScannedSet
             {
@@ -162,9 +159,8 @@ namespace DIYLevelFastInit
 
             LevelDirectorySnapshot.FileStamp[] stamps = new LevelDirectorySnapshot.FileStamp[files.Length];
             SetSnapshot snapshot = new SetSnapshot { DirectoryName = dir.Name };
-            bool hasWorkDir = convertFiles && Directory.Exists(Path.Combine(dir.FullName, ".diylevel-fastinit"));
-            bool needsWork = hasWorkDir;
-            List<FastFileStamp> verifiedFast = (_optimizeFiles && !_restoreFiles) ? new List<FastFileStamp>(files.Length) : null;
+            bool needsWork = _optimizeFiles && Directory.Exists(Path.Combine(dir.FullName, ".diylevel-fastinit"));
+            List<FastFileStamp> verifiedFast = _optimizeFiles ? new List<FastFileStamp>(files.Length) : null;
 
             for (int i = 0; i < files.Length; i++)
             {
@@ -188,28 +184,9 @@ namespace DIYLevelFastInit
                     snapshot.InfoMtimeUtc = new DateTime(modified, DateTimeKind.Utc);
                 }
 
-                if (!convertFiles) continue;
-                if (_restoreFiles)
-                {
-                    if (!hasWorkDir) continue;
-                    // Restore mode only needs bundle paths when a .diylevel-fastinit work dir exists.
-                    byte cachedKind;
-                    if (store.TryGetFastFile(dir.FullName, file.Name, length, modified, out cachedKind))
-                    {
-                        _fastFileHits++;
-                        if (cachedKind == FastFileStamp.KindFastBundle) result.BundlePaths.Add(file.FullName);
-                    }
-                    else
-                    {
-                        Stopwatch probe = Stopwatch.StartNew();
-                        _headerProbes++;
-                        if (LevelBundleFiles.IsBundle(file.FullName)) result.BundlePaths.Add(file.FullName);
-                        _headerProbeMs += probe.Elapsed.TotalMilliseconds;
-                    }
-                    continue;
-                }
+                if (!_optimizeFiles) continue;
 
-                // Optimize mode: reuse verified fast-bundle / non-bundle stamps when (length, mtime) match.
+                // Reuse verified fast-bundle / non-bundle stamps when (length, mtime) match.
                 byte kind;
                 if (store.TryGetFastFile(dir.FullName, file.Name, length, modified, out kind))
                 {

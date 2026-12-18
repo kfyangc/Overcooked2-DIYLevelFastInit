@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputPath>bin/loading-settings/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LoadingSettingsRegression.cs" />
+    <Compile Include="../Plugin/FastInitPlugin.Configuration.cs" />
+  </ItemGroup>
+</Project>

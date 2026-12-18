@@ -143,7 +143,7 @@ namespace CacheProbe
             Check(Same(original, Hash(source)), "codec rewrote source");
             Check(UnityFsRepacker.Classify(serial) == UnityFsRepacker.SourceKind.AlreadyHighCompression, "output is not validated HC");
             string parallel = Path.Combine(Path.GetDirectoryName(source), "parallel");
-            UnityFsRepacker.WorkPlan plan = UnityFsRepacker.Plan(source, 800 * MiB, 4, false);
+            UnityFsRepacker.WorkPlan plan = UnityFsRepacker.Plan(source, 800 * MiB, 4);
             Check(plan.Parallel, "large decoded source must use parallel encoding");
             using (BundleWorkScheduler scheduler = new BundleWorkScheduler(4))
             {
@@ -176,7 +176,7 @@ namespace CacheProbe
             Directory.SetLastWriteTimeUtc(parent, stamp);
             byte[] original = Hash(raw);
             long ticks = File.GetLastWriteTimeUtc(raw).Ticks;
-            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(new[] { raw }, false, 800 * MiB, 2))
+            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(new[] { raw }, 800 * MiB, 2))
             {
                 Wait(batch);
                 Check(batch.Completed == 1 && batch.Failed == 0 && batch.PreparedFiles.Length == 1, "raw readiness receipt missing");
@@ -197,12 +197,35 @@ namespace CacheProbe
             Check(Same(optimized, Hash(source)) && File.GetLastWriteTimeUtc(source).Ticks == ticks, "idempotent conversion rewrote HC");
         }
 
+        private static void FailedVerificationRollsBack()
+        {
+            string source = Raw("rollback", "info_test");
+            string directory = Path.GetDirectoryName(source);
+            string replacement = Path.Combine(directory, "candidate");
+            string backup = Path.Combine(directory, "original");
+            File.WriteAllText(replacement, "unverified output");
+            byte[] original = Hash(source);
+            byte[] candidate = Hash(replacement);
+            // Supply a wrong output hash at the atomic replacement boundary.
+            var commit = typeof(InfoBundleOptimizer).GetMethod("Commit",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            bool accepted = (bool)commit.Invoke(null, new object[] {
+                source, replacement, backup, new FileInfo(source).Length, original,
+                new FileInfo(replacement).Length, original, directory, null, 0L
+            });
+            Check(!accepted, "replacement with a mismatched hash was accepted");
+            Check(Same(Hash(source), original), "automatic rollback did not restore the source");
+            Check(Same(Hash(backup), original), "automatic rollback lost the captured original");
+            string[] failed = Directory.GetFiles(directory, "failed-output-*.bundle");
+            Check(failed.Length == 1 && Same(Hash(failed[0]), candidate), "failed output was not retained");
+        }
+
         private static void BatchBudgetAndFailure()
         {
             string[] paths = { Lzma("batch1", "info_test"), Lzma("batch2", "s_test"), Lzma("batch3", "custom_recipes") };
-            long reserved = UnityFsRepacker.Plan(paths[0], 800 * MiB, 4, false).ReservationBytes;
+            long reserved = UnityFsRepacker.Plan(paths[0], 800 * MiB, 4).ReservationBytes;
             long budget = reserved * 2;
-            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(paths, false, budget, 4))
+            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(paths, budget, 4))
             {
                 Wait(batch);
                 Check(batch.Completed == paths.Length && batch.Failed == 0 && batch.PreparedFiles.Length == paths.Length, "batch did not prepare all three file roles");
@@ -224,13 +247,13 @@ namespace CacheProbe
 
             string constrained = Lzma("low-budget", "s_test");
             byte[] original = Hash(constrained);
-            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(new[] { constrained }, false, MiB, 4))
+            using (InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(new[] { constrained }, MiB, 4))
             {
                 Wait(batch);
                 Check(batch.Completed == 1 && batch.Failed == 1 && batch.PreparedFiles.Length == 0, "unaffordable source was not rejected");
             }
             Check(Same(original, Hash(constrained)), "budget rejection changed original");
-            UnityFsRepacker.WorkPlan stale = UnityFsRepacker.Plan(constrained, 800 * MiB, 4, false);
+            UnityFsRepacker.WorkPlan stale = UnityFsRepacker.Plan(constrained, 800 * MiB, 4);
             File.SetLastWriteTimeUtc(constrained, File.GetLastWriteTimeUtc(constrained).AddSeconds(2));
             long length, ticks;
             Check(InfoBundleOptimizer.Optimize(constrained, null, null, out length, out ticks, null, stale)
@@ -247,6 +270,7 @@ namespace CacheProbe
             {
                 CodecRoundTrip();
                 FastLayoutAndIdempotence();
+                FailedVerificationRollsBack();
                 BatchBudgetAndFailure();
                 Console.WriteLine("PASS " + _checks + " synthetic codec, optimizer and scheduler assertions");
                 return 0;

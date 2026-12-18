@@ -79,7 +79,7 @@ namespace DIYLevelFastInit
         internal int Failed, Completed;
         internal int Total { get { return _paths.Length; } }
         internal PreparedFile[] PreparedFiles = new PreparedFile[0];
-        internal InfoBundleOptimizationBatch(string[] paths, bool restore) { _paths = paths; }
+        internal InfoBundleOptimizationBatch(string[] paths) { _paths = paths; }
         internal void Start()
         {
             Starts++;
@@ -99,7 +99,7 @@ namespace DIYLevelFastInit
     {
         private bool _patchesReady = true, _destroying, _directoryChanged, _directoryScanFailed, _refreshRetry;
         private static bool _started = true;
-        private static bool OptimizeInfoFilesOnStartup = true, RestoreInfoFilesOnStartup;
+        private static bool OptimizeInfoFilesOnStartup = true;
         private static bool Loading, Syncing, InfoFilesPreparing;
         private static int TotalSets, _builtCount, InfoOptimizationDone, InfoOptimizationTotal;
         private static float InfoOptimizationStartedRealtime;
@@ -171,6 +171,7 @@ namespace DIYLevelFastInit
             OC2DIYLevel.DIYLevelAssetBundleManager.levelSetInfos.Clear();
             OC2DIYLevel.DIYLevelAssetBundleManager.levelSetInfos.Add(new KeyValuePair<string, LevelEditorStub.LevelSetInfoSO>(set, new LevelEditorStub.LevelSetInfoSO()));
             Loading = Syncing = InfoFilesPreparing = false;
+            OptimizeInfoFilesOnStartup = true;
             FailLoad = FailSweep = InfoBundleOptimizationBatch.Fail = false;
             InfoBundleOptimizationBatch.Process = InfoBundleOptimizationBatch.AfterProcessing = null;
             InfoBundleOptimizationBatch.Starts = Started = Reloaded = Added = Swept = Healed = OnDemandResources.Resets = UnityEngine.Resources.Collections = 0;
@@ -203,6 +204,9 @@ namespace DIYLevelFastInit
                 Check(Started == 1 && Swept > 0 && Reloaded == 0 && InfoBundleOptimizationBatch.Starts == 1, "scene-only change swept and converted without info reload");
                 Check(!test._refreshRetry && !test._directoryChanged && !Loading && !Syncing, "successful refresh accepts expected baseline and releases flags");
                 test.Poll(); Check(Started == 1, "own successful refresh does not loop"); test.Stop();
+            test = Setup(); OptimizeInfoFilesOnStartup = false; ChangeScene(); test.Poll();
+            Check(Started == 1 && Swept > 0 && InfoBundleOptimizationBatch.Starts == 0 && !test._refreshRetry,
+                "disabled level optimization still refreshes without converting"); test.Stop();
                 test = Setup(); ChangeScene(); OC2DIYLevel.PseudoPrefabManager.isInCustomLevel = true; test.Poll();
                 Check(Started == 0 && test._directoryChanged, "gameplay defers changed directory");
                 OC2DIYLevel.PseudoPrefabManager.isInCustomLevel = false; UnityEngine.Time.realtimeSinceStartup = 6; test.LateUpdate();

@@ -190,9 +190,8 @@ namespace DIYLevelFastInit
                 phase.Start();
                 System.Diagnostics.Stopwatch slice = System.Diagnostics.Stopwatch.StartNew();
                 string levelsDir = Path.Combine(pluginDir, "levels");
-                bool convertFiles = FastInitPlugin.OptimizeInfoFilesOnStartup || FastInitPlugin.RestoreInfoFilesOnStartup;
-                StartupCatalogScan scan = new StartupCatalogScan(levelsDir,
-                    FastInitPlugin.OptimizeInfoFilesOnStartup, FastInitPlugin.RestoreInfoFilesOnStartup);
+                bool convertFiles = FastInitPlugin.OptimizeInfoFilesOnStartup;
+                StartupCatalogScan scan = new StartupCatalogScan(levelsDir, convertFiles);
                 FastInitPlugin._startupScan = scan;
                 StartupCatalogScan.ScannedSet[] scannedSets;
                 try
@@ -224,32 +223,29 @@ namespace DIYLevelFastInit
                 int sets = 0;
                 bool menuDirty = false;
                 bool menuNeedsHeal = false;
-                if (FastInitPlugin.UseDirectCatalogReader)
+                List<StartupCatalogScan.ScannedSet> pass0Misses = new List<StartupCatalogScan.ScannedSet>();
+                for (int i = 0; i < scannedSets.Length; i++)
                 {
-                    List<StartupCatalogScan.ScannedSet> pass0Misses = new List<StartupCatalogScan.ScannedSet>();
-                    for (int i = 0; i < scannedSets.Length; i++)
+                    StartupCatalogScan.ScannedSet candidate = scannedSets[i];
+                    if (!candidate.NeedsConversionWork && candidate.InfoFile != null && candidate.CachedMetadata == null)
+                        pass0Misses.Add(candidate);
+                }
+                if (pass0Misses.Count >= 2)
+                {
+                    try
                     {
-                        StartupCatalogScan.ScannedSet candidate = scannedSets[i];
-                        if (!candidate.NeedsConversionWork && candidate.InfoFile != null && candidate.CachedMetadata == null)
-                            pass0Misses.Add(candidate);
+                        metadataPool = new CatalogMetadataPool(pass0Misses);
+                        FastInitPlugin._catalogPool = metadataPool;
+                        metadataPool.Start();
+                        FastInitPlugin.Log.LogInfo("catalog metadata prefetch pool started: " + metadataPool.Count
+                            + " missed sets across " + metadataPool.WorkerCount + " workers");
                     }
-                    if (pass0Misses.Count >= 2)
+                    catch (Exception e)
                     {
-                        try
-                        {
-                            metadataPool = new CatalogMetadataPool(pass0Misses);
-                            FastInitPlugin._catalogPool = metadataPool;
-                            metadataPool.Start();
-                            FastInitPlugin.Log.LogInfo("catalog metadata prefetch pool started: " + metadataPool.Count
-                                + " missed sets across " + metadataPool.WorkerCount + " workers");
-                        }
-                        catch (Exception e)
-                        {
-                            if (metadataPool != null) metadataPool.Dispose();
-                            if (ReferenceEquals(FastInitPlugin._catalogPool, metadataPool)) FastInitPlugin._catalogPool = null;
-                            metadataPool = null;
-                            FastInitPlugin.Log.LogWarning("catalog metadata prefetch pool unavailable: " + e.Message);
-                        }
+                        if (metadataPool != null) metadataPool.Dispose();
+                        if (ReferenceEquals(FastInitPlugin._catalogPool, metadataPool)) FastInitPlugin._catalogPool = null;
+                        metadataPool = null;
+                        FastInitPlugin.Log.LogWarning("catalog metadata prefetch pool unavailable: " + e.Message);
                     }
                 }
                 for (int pass = 0; pass < 2; pass++)
@@ -268,7 +264,7 @@ namespace DIYLevelFastInit
                         // Conversion is pure managed I/O with no Unity requests; keep it ahead of
                         // the transition wait so scene changes do not stall the pipeline.
                         // Pass 0 already-fast sets publish immediately without spinning up a batch;
-                        // only Pass 1 sets needing real conversion/restore run PrepareSetInfoFiles
+                        // only Pass 1 sets needing real conversion run PrepareSetInfoFiles
                         // after shared common* conversion settles so only one memory-budgeted batch runs at once.
                         if (pass == 0)
                         {

@@ -21,6 +21,8 @@ namespace DIYLevelFastInit
         private enum Mode { Off, Observe, Takeover }
 
         private const string LoaderTypeName = "LevelRuntimeLoader";
+        private const float LoadTimeoutSeconds = 60f;
+        private const float ConversionTimeoutSeconds = 300f;
         private const float StallSeconds = 20f;
 
         private static Mode _mode = Mode.Off;
@@ -51,7 +53,6 @@ namespace DIYLevelFastInit
         private static InfoBundleOptimizationBatch _conversionBatch;
         private static readonly HashSet<string> _convertingNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static float _conversionStartedRealtime;
-        private static bool _conversionRestore;
         private static bool _entryWaiting;
         private static bool _shutdown;
         private static string _lastWaitEndReason;
@@ -74,8 +75,8 @@ namespace DIYLevelFastInit
                 if (batch == null || batch.Done) return null;
                 string current = batch.Current;
                 if (string.IsNullOrEmpty(current))
-                    return I18n.Format(_conversionRestore ? TextKey.HudCommonRestoring : TextKey.HudCommonOptimizing, batch.Completed, batch.Total);
-                return I18n.Format(_conversionRestore ? TextKey.HudCommonRestoringFile : TextKey.HudCommonOptimizingFile, batch.Completed, batch.Total, current);
+                    return I18n.Format(TextKey.HudCommonOptimizing, batch.Completed, batch.Total);
+                return I18n.Format(TextKey.HudCommonOptimizingFile, batch.Completed, batch.Total, current);
             }
         }
 
@@ -330,8 +331,7 @@ namespace DIYLevelFastInit
             List<FileInfo> toConvert = new List<FileInfo>();
             List<KeyValuePair<string, AssetBundleCreateRequest>> externalPending =
                 new List<KeyValuePair<string, AssetBundleCreateRequest>>();
-            bool restore = FastInitPlugin.RestoreInfoFilesOnStartup;
-            bool optimize = !restore && FastInitPlugin.OptimizeSharedCommonBundlesOnStartup;
+            bool optimize = FastInitPlugin.OptimizeSharedCommonBundlesOnStartup;
             if (optimize)
             {
                 string indexWarning;
@@ -361,7 +361,7 @@ namespace DIYLevelFastInit
                     TrackExternalPending(externalPending, file.Name, extRequest);
                     continue;
                 }
-                if ((optimize || restore) && FileNeedsSharedWork(file, restore))
+                if (optimize && FileNeedsSharedWork(file))
                     toConvert.Add(file);
                 else
                     readyNow.Add(file);
@@ -394,12 +394,11 @@ namespace DIYLevelFastInit
                         convertingByPath[full] = toConvert[i];
                         _convertingNames.Add(toConvert[i].Name);
                     }
-                    _conversionRestore = restore;
                     _conversionStartedRealtime = Time.realtimeSinceStartup;
-                    InfoBundleOptimizationBatch conversion = new InfoBundleOptimizationBatch(convertPaths, restore);
+                    InfoBundleOptimizationBatch conversion = new InfoBundleOptimizationBatch(convertPaths);
                     _conversionBatch = conversion;
-                    FastInitPlugin.Log.LogInfo("shared dependency bundle " + (restore ? "restoration" : "LZ4HC optimization")
-                        + " started: " + toConvert.Count + " file(s) (" + readyNow.Count + " already fast)");
+                    FastInitPlugin.Log.LogInfo("shared dependency bundle LZ4HC optimization started: "
+                        + toConvert.Count + " file(s) (" + readyNow.Count + " already fast)");
                     conversion.Start();
                 }
 
@@ -418,16 +417,14 @@ namespace DIYLevelFastInit
                             if (!convertingByPath.TryGetValue(settledPath, out convertedFile)) continue;
                             convertingByPath.Remove(settledPath);
                             _convertingNames.Remove(convertedFile.Name);
-                            if (settledResult == InfoBundleOptimizer.Result.Replaced
-                                || settledResult == InfoBundleOptimizer.Result.Restored)
-                                anyReplaced = true;
+                            if (settledResult == InfoBundleOptimizer.Result.Replaced) anyReplaced = true;
                             if (!_shutdown)
                                 DispatchSharedLoad(convertedFile, pending, requests, reaped, externalPending, ref remaining, ref skipped);
                         }
                         if (conversion.Done)
                         {
                             DrainBatchLogs(conversion);
-                            if (!restore) RecordPreparedSharedStamps(conversion);
+                            RecordPreparedSharedStamps(conversion);
                             conversion.Dispose();
                             if (ReferenceEquals(_conversionBatch, conversion)) _conversionBatch = null;
                             if (convertingByPath.Count > 0)
@@ -500,7 +497,7 @@ namespace DIYLevelFastInit
                 if (conversion != null)
                 {
                     DrainBatchLogs(conversion);
-                    if (!restore && conversion.Done) RecordPreparedSharedStamps(conversion);
+                    if (conversion.Done) RecordPreparedSharedStamps(conversion);
                     conversion.Dispose();
                     if (ReferenceEquals(_conversionBatch, conversion)) _conversionBatch = null;
                 }
@@ -604,7 +601,7 @@ namespace DIYLevelFastInit
             remaining++;
         }
 
-        private static bool FileNeedsSharedWork(FileInfo file, bool restore)
+        private static bool FileNeedsSharedWork(FileInfo file)
         {
             try
             {
@@ -612,7 +609,6 @@ namespace DIYLevelFastInit
                 string dir = Path.GetDirectoryName(path);
                 if (!string.IsNullOrEmpty(dir) && Directory.Exists(Path.Combine(dir, ".diylevel-fastinit")))
                     return true;
-                if (restore) return false;
                 long length = file.Length;
                 long modified = file.LastWriteTimeUtc.Ticks;
                 byte cachedKind;
@@ -666,7 +662,6 @@ namespace DIYLevelFastInit
                 BoostActiveLoads();
                 float start = Time.realtimeSinceStartup;
                 float nextNotice = start + 5f;
-                float timeout = FastInitPlugin.WLoaderGateTimeoutSeconds;
                 int settled, total;
                 float fraction = ReadOverallProgress(out settled, out total);
                 float conversionWork = _conversionBatch != null ? _conversionBatch.OverallWorkUnits : 0f;
@@ -690,10 +685,8 @@ namespace DIYLevelFastInit
                         lastProgress = Time.realtimeSinceStartup;
                         if (uiChanged && progress != null && total > 0) progress(settled, total, fraction);
                     }
-                    // First-launch LZ4HC conversion of heavy commonW* packs can legitimately run
-                    // longer than the default 60s load timeout on slower CPUs; allow up to 300s
-                    // while actively converting (no-progress stalls still trip at 20s).
-                    float effectiveTimeout = converting ? Math.Max(timeout, 300f) : timeout;
+                    // Allow extra time for first-run conversion while still detecting stalls.
+                    float effectiveTimeout = converting ? ConversionTimeoutSeconds : LoadTimeoutSeconds;
                     if (Time.realtimeSinceStartup - start >= effectiveTimeout)
                     {
                         _lastWaitEndReason = "timeout";

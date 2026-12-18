@@ -41,18 +41,16 @@ Close the game and restore your backed-up DLL (or delete `DIYLevelFastInit.dll`)
 
 ## Configuration
 
-Settings live under `[Loading]` in `BepInEx/config/oc2.diylevel.fastinit.cfg`. Restart the game after changing any option.
+Edit the four settings below in `BepInEx/config/oc2.diylevel.fastinit.cfg` under `[Loading]` and restart the game. OC2ModSettings and BepInEx ConfigurationManager (F1) hide all four settings. FastInit ignores older keys that remain in the file.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `EnableIndividualLevelAssets` | `true` | Load only the selected `LevelInfoSO` asset when its bundle address is unambiguous; fall back to full `LevelSetInfo` otherwise. |
-| `EnableDirectCatalogReader` | `true` | Read missing catalog metadata directly from serialized bundle bytes on background workers without native Unity loads; unsupported layouts fall back automatically. |
 | `OptimizeInfoBundlesOnStartup` | `true` | Convert LZMA-compressed UnityFS bundles inside level-set directories (`info*`, `s_*`, `custom_recipes`, etc.) to 128 KiB LZ4HC in place on startup. Verified replacements keep no original backup. |
 | `OptimizeSharedCommonBundlesOnStartup` | `true` | Convert LZMA-compressed shared dependency bundles (`common0*` and taken-over `commonW*`, excluding `common`) to 128 KiB LZ4HC in place on startup to cut load time and resident memory. Verified replacements keep no original backup. |
-| `RestoreOriginalInfoBundlesOnStartup` | `false` | Restore surviving legacy backups created before 1.9.0 instead of optimizing. Takes precedence on startup; new conversions retain no backups. Disable again after restoring. |
 | `ConversionMemoryBudgetMiB` | `800` | Estimated admission budget (`16`–`2048` MiB) for concurrent bundle conversions. Controls worker scheduling, not a hard process memory cap. |
 | `TakeOverWLoaderSharedBundles` | `true` | Schedule WLoader `commonW*` shared bundles alongside DIYLevel `common0*` in parallel and gate level entry until shared packs are ready. Set to `false` to restore native WLoader scheduling. |
-| `WLoaderSharedBundleWaitTimeoutSeconds` | `60` | Maximum seconds level entry waits for shared dependency bundles (automatically extended to `300` s while actively converting; also ends after 20 s without progress). |
+
+FastInit tries direct catalog reads and single-level asset loading first, with automatic fallback to native loading. Level entry waits up to 60 seconds for shared bundles, extended to 300 seconds during conversion. The wait also ends after 20 seconds without progress. FastInit no longer restores legacy backups on startup. If a replacement fails verification, FastInit still attempts to roll it back.
 
 ## Known Limits & Troubleshooting
 

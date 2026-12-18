@@ -52,18 +52,17 @@ namespace DIYLevelFastInit.BundleCodecs
         private const int CheckSize = 64 * 1024, MaxMetadata = 8 * 1024 * 1024;
         private const long MaxBytes = 2L * 1024 * 1024 * 1024 - 1;
         private const uint MaxDictionary = 64 * 1024 * 1024;
-        internal static WorkPlan Plan(string path, long budget, int workers, bool restore)
+        internal static WorkPlan Plan(string path, long budget, int workers)
         {
             FileInfo stamp = new FileInfo(path);
             WorkPlan plan = new WorkPlan { SourceLength = stamp.Length, SourceModified = stamp.LastWriteTimeUtc.Ticks };
             Layout layout = null;
-            if (!restore)
-                using (FileStream input = OpenSource(path))
-                {
-                    try { layout = ReadLayout(input); }
-                    catch (IOException) { }
-                }
-            plan.Parallel = !restore && layout != null && layout.DataLength > ChunkSize;
+            using (FileStream input = OpenSource(path))
+            {
+                try { layout = ReadLayout(input); }
+                catch (IOException) { }
+            }
+            plan.Parallel = layout != null && layout.DataLength > ChunkSize;
             plan.WorkingBytes = WorkingMemory(layout, plan.Parallel, workers);
             if (plan.WorkingBytes > budget && plan.Parallel)
             {

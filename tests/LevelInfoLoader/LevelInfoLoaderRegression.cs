@@ -84,7 +84,6 @@ namespace DIYLevelFastInit
     }
     class FastInitPlugin
     {
-        public static bool UseIndividualLevelAssets = true;
         public static LogSink Log = new LogSink();
     }
     static class InfoBundleGraph
@@ -138,7 +137,6 @@ namespace DIYLevelFastInit
         {
             Sets.Clear(); InfoBundles.Clear(); PendingInfos.Clear(); PendingLevelInfos.Clear();
             OC2DIYLevel.DIYLevelAssetBundleManager.levelSetInfos.Clear();
-            FastInitPlugin.UseIndividualLevelAssets = true;
         }
         internal static void AddTestSet(string path, AssetBundle bundle, params LevelInfoSO[] metadata)
         {
@@ -250,10 +248,6 @@ class LoaderChecks
         Check("null native request startup falls back once", () => Fallback(() => _bundle.StartModes[A] = 2));
         Check("throwing native request startup falls back once", () => Fallback(() => _bundle.StartModes[A] = 1));
         Check("throwing asset index falls back once", () => Fallback(() => _bundle.ThrowNames = true));
-        Check("disabled individual loading uses full set without reading index", () => {
-            Fallback(() => FastInitPlugin.UseIndividualLevelAssets = false);
-            Assert(_bundle.NamesRead == 0 && _bundle.DirectStarts == 0, "disabled option still inspected direct assets");
-        });
         Check("throwing native asset getter falls back after completion", () => {
             _bundle.AutoComplete = false; Box<LevelInfoSO> box = new Box<LevelInfoSO>(); Runner work = Prepare("scene_a", box, null);
             Assert(work.Step(), "direct request did not suspend");

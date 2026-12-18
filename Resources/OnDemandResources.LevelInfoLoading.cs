@@ -33,7 +33,7 @@ namespace DIYLevelFastInit
         private static bool TryLevelAddress(LoadedSet set, LevelInfoSO metadata, out string address)
         {
             address = null;
-            if (!FastInitPlugin.UseIndividualLevelAssets || metadata == null) return false;
+            if (metadata == null) return false;
             if (!set.AssetNamesRead)
             {
                 set.AssetNamesRead = true;

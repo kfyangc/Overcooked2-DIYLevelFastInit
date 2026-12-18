@@ -34,7 +34,6 @@ namespace DIYLevelFastInit
         }
         internal static long MemoryBudgetBytes = 800L * 1024 * 1024;
         private readonly string[] _paths;
-        private readonly bool _restore;
         private readonly long _memoryBudget;
         private readonly int _workerCount;
         private readonly object _sync = new object();
@@ -48,14 +47,14 @@ namespace DIYLevelFastInit
         private Thread _worker;
         private volatile BundleWorkScheduler _scheduler;
         private volatile bool _cancelled, _done;
-        private int _completed, _failed, _replaced, _ready, _skipped, _restored, _fast;
+        private int _completed, _failed, _replaced, _ready, _skipped, _fast;
         private int _inFlight, _nextFile, _peakFiles, _memoryWaits;
         private long _reserved, _peakReserved;
 
-        internal InfoBundleOptimizationBatch(string[] paths, bool restore)
-            : this(paths, restore, MemoryBudgetBytes, Math.Max(1, Environment.ProcessorCount)) { }
+        internal InfoBundleOptimizationBatch(string[] paths)
+            : this(paths, MemoryBudgetBytes, Math.Max(1, Environment.ProcessorCount)) { }
 
-        internal InfoBundleOptimizationBatch(string[] paths, bool restore, long memoryBudget, int workers)
+        internal InfoBundleOptimizationBatch(string[] paths, long memoryBudget, int workers)
         {
             if (paths == null) throw new ArgumentNullException("paths");
             if (memoryBudget < 1 || workers < 1) throw new ArgumentOutOfRangeException("memoryBudget");
@@ -66,7 +65,7 @@ namespace DIYLevelFastInit
                 string full = Path.GetFullPath(path);
                 if (seen.Add(full)) unique.Add(full);
             }
-            _paths = unique.ToArray(); _restore = restore; _memoryBudget = memoryBudget; _workerCount = workers;
+            _paths = unique.ToArray(); _memoryBudget = memoryBudget; _workerCount = workers;
         }
 
         internal bool Done { get { return _done; } }
@@ -175,7 +174,7 @@ namespace DIYLevelFastInit
                     if (_cancelled) return;
                     try
                     {
-                        UnityFsRepacker.WorkPlan plan = UnityFsRepacker.Plan(path, _memoryBudget, _workerCount, _restore);
+                        UnityFsRepacker.WorkPlan plan = UnityFsRepacker.Plan(path, _memoryBudget, _workerCount);
                         planned.Add(new FileWork { Path = path, Plan = plan });
                         LogDebug("level bundle memory plan [" + Path.GetFileName(path) + "]: " + plan.ReservationBytes
                             + " bytes reserved, " + plan.WorkingBytes + " estimated working bytes, parallel=" + plan.Parallel
@@ -221,9 +220,9 @@ namespace DIYLevelFastInit
             catch (Exception error) { _cancelled = true; Interlocked.Increment(ref _failed); Log("level bundle worker failed: " + error); }
             finally
             {
-                Log("level bundle " + (_restore ? "restore" : "optimization") + (_cancelled ? " cancelled" : " complete")
+                Log("level bundle optimization" + (_cancelled ? " cancelled" : " complete")
                     + ": " + _replaced + " replaced, " + _ready + " already HC, " + _fast + " fast (raw/LZ4) kept, "
-                    + _restored + " restored, " + _skipped + " skipped, " + _failed + " failed (" + _completed + "/"
+                    + _skipped + " skipped, " + _failed + " failed (" + _completed + "/"
                     + _paths.Length + ", " + StartupTimings.Ms(timer.Elapsed.TotalMilliseconds) + " ms)");
                 lock (_sync)
                 {
@@ -266,11 +265,10 @@ namespace DIYLevelFastInit
             {
                 if (_cancelled) return;
                 UnityFsRepacker.CheckPlan(path, file.Plan);
-                long preparedLength = 0, preparedModified = 0;
-                InfoBundleOptimizer.Result result = _restore
-                    ? InfoBundleOptimizer.Restore(path, () => _cancelled, Log)
-                    : InfoBundleOptimizer.Optimize(path, () => _cancelled, Log, out preparedLength, out preparedModified, _scheduler, file.Plan,
-                        delegate(float fraction) { lock (_sync) _fileProgress[path] = fraction; });
+                long preparedLength, preparedModified;
+                InfoBundleOptimizer.Result result = InfoBundleOptimizer.Optimize(path, () => _cancelled, Log,
+                    out preparedLength, out preparedModified, _scheduler, file.Plan,
+                    delegate(float fraction) { lock (_sync) _fileProgress[path] = fraction; });
                 fileResult = result;
                 if (preparedLength > 0 && (result == InfoBundleOptimizer.Result.Replaced
                     || result == InfoBundleOptimizer.Result.AlreadyOptimized
@@ -278,8 +276,7 @@ namespace DIYLevelFastInit
                     lock (_sync) _prepared.Add(new PreparedFile { Path = path, Length = preparedLength, Modified = preparedModified });
                 string timingLine = "level bundle preparation timing [" + Path.GetFileName(path) + "]: "
                     + StartupTimings.Ms(timer.Elapsed.TotalMilliseconds) + " ms, result=" + result;
-                if (result == InfoBundleOptimizer.Result.Replaced || result == InfoBundleOptimizer.Result.Restored
-                    || result == InfoBundleOptimizer.Result.Failed)
+                if (result == InfoBundleOptimizer.Result.Replaced || result == InfoBundleOptimizer.Result.Failed)
                     Log(timingLine);
                 else
                     LogDebug(timingLine);
@@ -288,7 +285,6 @@ namespace DIYLevelFastInit
                     case InfoBundleOptimizer.Result.Replaced: Interlocked.Increment(ref _replaced); break;
                     case InfoBundleOptimizer.Result.AlreadyOptimized: Interlocked.Increment(ref _ready); break;
                     case InfoBundleOptimizer.Result.FastLayout: Interlocked.Increment(ref _fast); break;
-                    case InfoBundleOptimizer.Result.Restored: Interlocked.Increment(ref _restored); break;
                     case InfoBundleOptimizer.Result.Failed: Interlocked.Increment(ref _failed); break;
                     default: Interlocked.Increment(ref _skipped); break;
                 }

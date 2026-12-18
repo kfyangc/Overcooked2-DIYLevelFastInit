@@ -87,7 +87,7 @@ namespace DIYLevelFastInit
 
         private IEnumerator PrepareChangedBundleFiles(LevelDirectorySnapshot source, List<DirectoryInfo> changed, Box<bool> failed)
         {
-            if (!OptimizeInfoFilesOnStartup || RestoreInfoFilesOnStartup || changed.Count == 0) yield break;
+            if (!OptimizeInfoFilesOnStartup || changed.Count == 0) yield break;
             List<string> paths = new List<string>();
             foreach (DirectoryInfo directory in changed)
                 foreach (LevelDirectorySnapshot.FileStamp file in source.Sets[directory.FullName].Files)
@@ -96,7 +96,7 @@ namespace DIYLevelFastInit
                     if (LevelBundleFiles.IsBundle(path)) paths.Add(path);
                 }
             if (paths.Count == 0) yield break;
-            InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(paths.ToArray(), false);
+            InfoBundleOptimizationBatch batch = new InfoBundleOptimizationBatch(paths.ToArray());
             try
             {
                 _infoOptimization = batch;

@@ -30,14 +30,10 @@ namespace DIYLevelFastInit
         HudSharedAssetsPercent,
         HudInfoChecking,
         HudInfoCheckingFile,
-        HudInfoRestoring,
-        HudInfoRestoringFile,
         HudLevelsRefreshing,
         HudLevelsLoading,
         HudCommonOptimizing,
         HudCommonOptimizingFile,
-        HudCommonRestoring,
-        HudCommonRestoringFile,
         HudPreviewsCaching,
 
         // Plugin conflict dialogs
@@ -285,14 +281,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "common asset files {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY info checking {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY info checking {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY info restoring {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY info restoring {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY levels refreshing";
             t[(int)TextKey.HudLevelsLoading] = "DIY levels loading {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY common optimizing {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY common optimizing {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY common restoring {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY common restoring {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY previews caching {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Legacy DIYLevel FastInit detected";
@@ -420,14 +412,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "共享资源包 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 关卡包检查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 关卡包检查中 {0}/{1}：{2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY 关卡包恢复中 {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY 关卡包恢复中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 关卡列表刷新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 关卡加载中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包优化中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包优化中 {0}/{1}：{2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY 共享包恢复中 {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY 共享包恢复中 {0}/{1}：{2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面缓存中 {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "检测到旧版 DIYLevel 快速载入（启动速度优化）";
@@ -555,14 +543,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "共享資源包 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 關卡包檢查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 關卡包檢查中 {0}/{1}：{2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY 關卡包還原中 {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY 關卡包還原中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 關卡清單重新整理中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 關卡載入中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包最佳化中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包最佳化中 {0}/{1}：{2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY 共享包還原中 {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY 共享包還原中 {0}/{1}：{2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面快取中 {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "偵測到舊版 DIYLevel 快速載入";
@@ -690,14 +674,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "共有アセット {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY バンドル確認中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY バンドル確認中 {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY バンドル復元中 {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY バンドル復元中 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY ステージ一覧を更新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY ステージ読み込み中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY 共有バンドル最適化中 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共有バンドル最適化中 {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY 共有バンドル復元中 {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY 共有バンドル復元中 {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY プレビューキャッシュ中 {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "旧版 DIYLevel FastInit を検出";
@@ -825,14 +805,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "공유 에셋 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 번들 확인 중 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 번들 확인 중 {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY 번들 복원 중 {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY 번들 복원 중 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 레벨 새로고침 중";
             t[(int)TextKey.HudLevelsLoading] = "DIY 레벨 로딩 중 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY 공유 번들 최적화 중 {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY 공유 번들 최적화 중 {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY 공유 번들 복원 중 {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY 공유 번들 복원 중 {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 미리보기 캐시 중 {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "구버전 DIYLevel FastInit 감지됨";
@@ -960,14 +936,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "packs communs {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY vérification {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY vérification {0}/{1} : {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY restauration {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY restauration {0}/{1} : {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualisation des niveaux";
             t[(int)TextKey.HudLevelsLoading] = "DIY chargement des niveaux {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY optimisation common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimisation common {0}/{1} : {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY restauration common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY restauration common {0}/{1} : {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache des aperçus {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Ancienne version de DIYLevel FastInit détectée";
@@ -1095,14 +1067,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "pacchetti comuni {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY controllo {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY controllo {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY ripristino {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY ripristino {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY aggiornamento livelli";
             t[(int)TextKey.HudLevelsLoading] = "DIY caricamento livelli {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY ottimizzazione common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY ottimizzazione common {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY ripristino common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY ripristino common {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache anteprime {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Rilevata vecchia versione di DIYLevel FastInit";
@@ -1230,14 +1198,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "gemeinsame Pakete {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY Pakete prüfen {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY Pakete prüfen {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY Pakete wiederherstellen {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY Pakete wiederherstellen {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY Level aktualisieren";
             t[(int)TextKey.HudLevelsLoading] = "DIY Level laden {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY Common optimieren {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY Common optimieren {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY Common wiederherstellen {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY Common wiederherstellen {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY Vorschauen cachen {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Alte Version von DIYLevel FastInit erkannt";
@@ -1365,14 +1329,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "paquetes comunes {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY comprobando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY comprobando {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY restaurando {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY restaurando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualizando niveles";
             t[(int)TextKey.HudLevelsLoading] = "DIY cargando niveles {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY optimizando common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimizando common {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY restaurando common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY restaurando common {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY caché de vistas previas {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Detectada versión antigua de DIYLevel FastInit";
@@ -1500,14 +1460,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "общие пакеты {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY проверка {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY проверка {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY восстановление {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY восстановление {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY обновление уровней";
             t[(int)TextKey.HudLevelsLoading] = "DIY загрузка уровней {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY оптимизация common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY оптимизация common {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY восстановление common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY восстановление common {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY кэш обложек {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Обнаружена старая версия DIYLevel FastInit";
@@ -1635,14 +1591,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "wspólne pakiety {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY sprawdzanie {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY sprawdzanie {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY przywracanie {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY przywracanie {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY odświeżanie poziomów";
             t[(int)TextKey.HudLevelsLoading] = "DIY ładowanie poziomów {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY optymalizacja common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY optymalizacja common {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY przywracanie common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY przywracanie common {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY buforowanie podglądów {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Wykryto starą wersję DIYLevel FastInit";
@@ -1770,14 +1722,10 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HudSharedAssetsPercent] = "pacotes comuns {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY verificando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY verificando {0}/{1}: {2}";
-            t[(int)TextKey.HudInfoRestoring] = "DIY restaurando {0}/{1}";
-            t[(int)TextKey.HudInfoRestoringFile] = "DIY restaurando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY atualizando fases";
             t[(int)TextKey.HudLevelsLoading] = "DIY carregando fases {0}/{1}";
             t[(int)TextKey.HudCommonOptimizing] = "DIY otimizando common {0}/{1}";
             t[(int)TextKey.HudCommonOptimizingFile] = "DIY otimizando common {0}/{1}: {2}";
-            t[(int)TextKey.HudCommonRestoring] = "DIY restaurando common {0}/{1}";
-            t[(int)TextKey.HudCommonRestoringFile] = "DIY restaurando common {0}/{1}: {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache de capas {0}/{1}";
 
             t[(int)TextKey.ConflictLegacyTitle] = "Versão antiga do DIYLevel FastInit detectada";

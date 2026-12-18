@@ -50,13 +50,11 @@ namespace DIYLevelFastInit
             new Dictionary<string, SetSnapshot>(StringComparer.OrdinalIgnoreCase);
 
         private static GUIStyle _progressStyle;
-        internal static bool UseIndividualLevelAssets = true;
         internal static bool InfoFilesPreparing;
         // Directory of the set whose startup conversion batch is running; null between
         // batches. Refresh batches span several changed sets and keep the global gate.
         internal static string PreparingSetDirectory;
         internal static bool OptimizeInfoFilesOnStartup = true;
-        internal static bool RestoreInfoFilesOnStartup;
         private static InfoBundleOptimizationBatch _infoOptimization;
         internal static string InfoOptimizationProgress;
         // realtimeSinceStartup when the active conversion batch started; the corner
@@ -66,10 +64,8 @@ namespace DIYLevelFastInit
         // Startup accumulates across per-set batches; a refresh resets both per batch.
         internal static int InfoOptimizationDone;
         internal static int InfoOptimizationTotal;
-        internal static bool UseDirectCatalogReader = true;
         // Web loader shared dependency takeover (WLoaderInterop).
         internal static bool TakeOverWLoaderBundles = true;
-        internal static float WLoaderGateTimeoutSeconds = 60f;
         private static CatalogMetadataRequest _catalogRead;
         private LevelDirectoryPoller _directoryPoller;
         private LevelDirectorySnapshot _notifiedDirectory;

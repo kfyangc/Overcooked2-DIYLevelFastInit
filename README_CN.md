@@ -41,18 +41,16 @@
 
 ## 配置说明
 
-配置文件位于 `BepInEx/config/oc2.diylevel.fastinit.cfg` 的 `[Loading]` 节，修改后需重启游戏生效。
+下列 4 项仅通过 `BepInEx/config/oc2.diylevel.fastinit.cfg` 的 `[Loading]` 节设置，修改后重启游戏生效。OC2ModSettings 和 BepInEx ConfigurationManager（F1）均隐藏这 4 项。旧版配置文件中可能保留其他键，插件会忽略它们。
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `EnableIndividualLevelAssets` | `true` | 地址无歧义时仅加载选中关卡的 `LevelInfoSO`；否则回退加载完整 `LevelSetInfo`。 |
-| `EnableDirectCatalogReader` | `true` | 缓存未命中时在后台直接从序列化字节提取目录元数据，免原生加载；不支持的包自动回退原生扫描。 |
 | `OptimizeInfoBundlesOnStartup` | `true` | 启动时将关卡集目录内 LZMA 压缩的 UnityFS 包（`info*`、`s_*`、`custom_recipes` 等）原地转为 128 KiB LZ4HC。校验通过后不保留原件备份。 |
 | `OptimizeSharedCommonBundlesOnStartup` | `true` | 启动时将共享依赖包（`common0*` 与接管的 `commonW*`，不含 `common`）中的 LZMA 包原地转为 128 KiB LZ4HC，大幅降低加载耗时与常驻内存。校验通过后不保留原件备份。 |
-| `RestoreOriginalInfoBundlesOnStartup` | `false` | 启动时优先恢复 1.9.0 之前保留的历史原件备份（新版本转换成功不再留备份）。恢复完成后请改回 `false`。 |
 | `ConversionMemoryBudgetMiB` | `800` | 并发转换任务的估算调度预算（`16`–`2048` MiB），仅用于控制任务准入，不是进程总内存硬上限。 |
 | `TakeOverWLoaderSharedBundles` | `true` | 由 FastInit 与 `common0*` 一并并行调度 WLoader 的 `commonW*` 共享包，并在进图前等待就绪。设为 `false` 可恢复 WLoader 原生调度。 |
-| `WLoaderSharedBundleWaitTimeoutSeconds` | `60` | 进图前等待共享依赖包的超时秒数（共享包转换期间自动放宽至 `300` 秒；连续 20 秒无进展也会提前结束等待）。 |
+
+插件优先直读目录元数据、单独加载所选关卡，失败时自动回退到原生加载。进图时最多等待共享包 60 秒，转换期间放宽至 300 秒，连续 20 秒无进展也会结束等待。启动时不再恢复历史备份，原地替换校验失败时仍会自动尝试回滚。
 
 ## 已知边界与排障
 
