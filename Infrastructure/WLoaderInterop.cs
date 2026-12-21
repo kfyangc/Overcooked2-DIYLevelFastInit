@@ -274,23 +274,15 @@ namespace DIYLevelFastInit
                 }
                 else if (_mode == Mode.Takeover)
                 {
-                    int state = ReadDepState();
-                    if (state == 0)
+                    // Non-web sets can reference commonW* even when the loader is dormant.
+                    // Keep the probe patched in case the loader activates later.
+                    foreach (FileInfo file in SharedFiles())
                     {
-                        // The web loader never activated its dependency pipeline (no web-exported
-                        // sets); release the suppression so a later activation still loads alone.
-                        Release("web loader dependency pipeline not active");
-                    }
-                    else
-                    {
-                        foreach (FileInfo file in SharedFiles())
-                        {
-                            string full = NormalizePath(file.FullName);
-                            if (queuedByName.ContainsKey(file.Name)) continue;
-                            queuedByName[file.Name] = full;
-                            batch.Add(file);
-                            wloaderFiles++;
-                        }
+                        string full = NormalizePath(file.FullName);
+                        if (queuedByName.ContainsKey(file.Name)) continue;
+                        queuedByName[file.Name] = full;
+                        batch.Add(file);
+                        wloaderFiles++;
                     }
                 }
             }

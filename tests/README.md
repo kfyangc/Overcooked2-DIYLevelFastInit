@@ -21,6 +21,7 @@ live under `tests/obj/` and `tests/bin/`.
 
 | Suite | Behavior covered |
 |---|---|
+| WLoader | Shared bundle takeover with a dormant web loader and no web markers. Append `-- --active` to the individual run command to check the active loader in a fresh process. |
 | BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, rollback after failed verification, idempotent checks, work-directory cleanup |
 | CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload |
 | DirectoryPolling | Filesystem snapshots, UTC stamps, rename/removal, locked files, background polling, shutdown and recovery |

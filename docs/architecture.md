@@ -21,7 +21,7 @@
   - 需要转换的 LZMA 共享包（或存在 `.diylevel-fastinit` 工作目录的共享包）按文件体积由小到大进入单个 `InfoBundleOptimizationBatch`，每校验替换完成一个即流式派发异步加载；发生文件替换时失效 `ThumbnailCache`。
   - 共享包转换期间延后 Pass-1 关卡集转换及手动/自动热刷新，确保同一时间只有一个受内存预算约束的转换批次在运行。
   - `FastInitPlugin.OnDestroy` 经 `WLoaderInterop.Shutdown()` 安全取消进行中的转换批次。
-- 接管机制：在 `Awake` 安装对 WLoader 私有 `IsBundleLoaded(string)` 的 Harmony prefix（必要时提前 `Assembly.LoadFrom` `Loader.dll`），对 `commonW<digits>` 返回已加载以跳过其串行后台队列。若加载期 `_depLoadState` 为 `0` 或反射成员契约变化（对照 WLoader 3.10.2 / 4.0.0），立即撤除接管并退回观察模式，绝不造成双加载。
+- 接管机制：在 `Awake` 安装对 WLoader 私有 `IsBundleLoaded(string)` 的 Harmony prefix（必要时提前 `Assembly.LoadFrom` `Loader.dll`），对 `commonW<digits>` 返回已加载以跳过其串行后台队列。非 Web 关卡也可能引用这些包，因此即使缺少 `requires.txt` 和 `stub_levels.txt`、WLoader 休眠（`_depLoadState == 0`），FastInit 仍调度全部匹配包并保留接管，避免 WLoader 后续激活时重复加载。反射成员契约不匹配时仍退回观察模式。
 - 混装与重复检测：`OwnsSharedBundle`（未接管时也从已加载程序集解析 `_loaderDir`）保证将 `Loader.dll` 混装在 `OC2DIYLevel/` 内时不会双加载或触发误报；跨目录真实重复由 `DuplicateCommonDialog` 弹窗告警（优先加载 WLoader 侧），同一磁盘路径不误报。
 
 ### 插件冲突防护（`PluginConflictDialog`）
