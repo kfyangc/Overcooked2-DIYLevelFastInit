@@ -6,7 +6,8 @@
     <OutputPath>bin/i18n/</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="I18n/I18nRegression.cs" />
+    <Compile Include="I18n/*.cs" />
+    <Compile Include="../Resources/InfoBundleGraph.Diagnostics.cs" />
     <Compile Include="../Infrastructure/I18n.cs" />
     <Compile Include="../ResourceFailures/PreparationFailure.cs" />
   </ItemGroup>

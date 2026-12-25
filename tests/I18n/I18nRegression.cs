@@ -41,6 +41,7 @@ internal static class I18nRegression
     {
         VerifyUtf8Bom();
         VerifyAllLanguagesAndKeys();
+        VerifyDiagnosticScope();
         VerifyTraditionalChineseDistinct();
         VerifyLanguageResolutionAndFallback();
         VerifyPreparationFailureFormattingAcrossLanguages();
@@ -52,6 +53,21 @@ internal static class I18nRegression
     {
         _assertions++;
         if (!condition) throw new Exception("Assertion failed: " + message);
+    }
+
+    private static void VerifyDiagnosticScope()
+    {
+        string dir = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "test-maps", "demo")).FullName;
+        string info = Path.Combine(dir, "info_demo");
+        File.WriteAllText(info, "");
+        var report = InfoBundleGraph.DiagnoseUnresolved("test", info, null, null, null, dir);
+        Assert(report.FailedBundles.Count == 1 && report.FailedBundles[0] == "common01", "only traced failures");
+        Assert(report.UnloadedBundles.Count == 0 && report.OtherPending.Contains("common03"), "exclude unrelated pending files");
+        Assert(report.OtherFailures.Contains("common02"), "retain background diagnostics");
+        Assert(PreparationFailure.UnresolvedReferences("demo", dir, report).LogSummary.Contains("otherFailures=common02"),
+            "background failures available to support");
+        var incomplete = InfoBundleGraph.DiagnoseUnresolved("test", info, null, null, null, null);
+        Assert(incomplete.InspectionIncomplete && incomplete.DiyCommonCount < 0, "failed listing is not an empty listing");
     }
 
     private static void VerifyUtf8Bom()

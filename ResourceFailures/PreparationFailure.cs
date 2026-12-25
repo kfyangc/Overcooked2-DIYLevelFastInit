@@ -33,7 +33,10 @@ namespace DIYLevelFastInit.ResourceFailures
         internal readonly List<string> InstalledSharedBundles = new List<string>();
         internal bool MissingQichiRuntime;
         internal bool WLoaderInstalled;
-        internal int DiyCommonCount;
+        internal int DiyCommonCount = -1;
+        internal bool InspectionIncomplete;
+        internal readonly List<string> OtherFailures = new List<string>();
+        internal readonly List<string> OtherPending = new List<string>();
         internal string WaitEndReason;
         internal string SharedStateSummary;
 
@@ -278,6 +281,11 @@ namespace DIYLevelFastInit.ResourceFailures
                 log.Append("; missingCABs=").Append(string.Join(",", report.MissingCabs.ToArray()));
             if (report.LoadedReferencedBundles.Count > 0)
                 log.Append("; loadedReferencedBundles=").Append(string.Join(",", report.LoadedReferencedBundles.ToArray()));
+            if (report.OtherFailures.Count > 0)
+                log.Append("; otherFailures=").Append(string.Join(",", report.OtherFailures.ToArray()));
+            if (report.OtherPending.Count > 0)
+                log.Append("; otherPending=").Append(string.Join(",", report.OtherPending.ToArray()));
+            if (report.InspectionIncomplete) log.Append("; diagnostics=incomplete");
             log.Append("; wloaderInstalled=").Append(report.WLoaderInstalled);
             log.Append("; diyCommonCount=").Append(report.DiyCommonCount);
             if (!string.IsNullOrEmpty(report.WaitEndReason))

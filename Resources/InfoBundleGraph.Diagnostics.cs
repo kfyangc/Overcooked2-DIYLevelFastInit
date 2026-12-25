@@ -53,10 +53,10 @@ namespace DIYLevelFastInit
                 for (int i = 0; i < inspectTargets.Count; i++)
                 {
                     Source source = TryOpenSilent(inspectTargets[i]);
-                    if (source == null) continue;
+                    if (source == null) { report.InspectionIncomplete = true; continue; }
                     CollectCabinetNames(source, selfCabs);
                     string[] refs = TryReferencesSilent(source);
-                    if (refs == null) continue;
+                    if (refs == null) { report.InspectionIncomplete = true; continue; }
                     for (int r = 0; r < refs.Length; r++) referencedCabs.Add(refs[r]);
                 }
 
@@ -76,7 +76,7 @@ namespace DIYLevelFastInit
                     if (!string.Equals(name, "common", StringComparison.OrdinalIgnoreCase) && installedNames.Add(name))
                         report.InstalledSharedBundles.Add(name);
                     Source source = TryOpenSilent(sharedPath);
-                    if (source == null) continue;
+                    if (source == null) { report.InspectionIncomplete = true; continue; }
                     foreach (Node node in source.Nodes)
                     {
                         if (!IsCabinetNode(node.Name)) continue;
@@ -155,16 +155,11 @@ namespace DIYLevelFastInit
                     missingCabs.Add(cab);
                 }
 
-                // Also include any shared bundles that failed to load or remained unloaded overall
-                // if none of the referenced CABs directly mapped to a failed/unloaded bundle
-                // (for instance, a corrupt common* whose UnityFS header could not be parsed).
+                // Scheduling failures for other maps are useful diagnostics, not evidence about this one.
                 foreach (string failed in WLoaderInterop.GetFailedBundleNames())
-                    failedSet.Add(failed);
-                if (unloadedSet.Count == 0)
-                {
-                    foreach (string unloaded in WLoaderInterop.GetUnloadedScheduledNames())
-                        unloadedSet.Add(unloaded);
-                }
+                    if (!failedSet.Contains(failed)) report.OtherFailures.Add(failed);
+                foreach (string unloaded in WLoaderInterop.GetUnloadedScheduledNames())
+                    if (!unloadedSet.Contains(unloaded)) report.OtherPending.Add(unloaded);
 
                 report.FailedBundles.AddRange(failedSet);
                 report.FailedBundles.Sort(StringComparer.OrdinalIgnoreCase);
@@ -177,6 +172,7 @@ namespace DIYLevelFastInit
             }
             catch (Exception e)
             {
+                report.InspectionIncomplete = true;
                 FastInitPlugin.Log.LogWarning("unresolved reference diagnostics failed [" + scene + "]: " + e.Message);
             }
             return report;
