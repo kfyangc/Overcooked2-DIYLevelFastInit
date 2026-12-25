@@ -73,7 +73,7 @@ namespace DIYLevelFastInit
                     Folder = string.IsNullOrEmpty(_path) ? null : System.IO.Path.GetDirectoryName(_path)
                 };
                 _dialog = dialog;
-                HelpDialog.Show(dialog, help, null);
+                HelpDialog.Show(dialog, help, delegate { _dialog = null; });
                 _shown = true;
             }
             catch (Exception error)

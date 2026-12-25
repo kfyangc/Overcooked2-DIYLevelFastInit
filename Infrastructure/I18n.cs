@@ -62,6 +62,7 @@ namespace DIYLevelFastInit
         HelpCoreUnreadable,
         HelpCoreContent,
         HelpRepairCore,
+        HelpCheckCore,
 
         // Map files and list
         HelpNoSet,
@@ -301,6 +302,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "The main OC2DIYLevel file “common” could not be opened.";
             t[(int)TextKey.HelpCoreContent] = "Some core OC2DIYLevel content is missing.";
             t[(int)TextKey.HelpRepairCore] = "Quit and reinstall the full OC2DIYLevel package, then restart. Keep your maps and saves.";
+            t[(int)TextKey.HelpCheckCore] = "Compare the OC2DIYLevel folder with the original package. Reinstall only if files are missing.";
 
             t[(int)TextKey.HelpNoSet] = "The map folder was not found.";
             t[(int)TextKey.HelpNoInfo] = "The map pack’s level list file was not found.";
@@ -414,6 +416,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "无法打开 OC2DIYLevel 的基础文件 common。";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel 的基础内容不完整。";
             t[(int)TextKey.HelpRepairCore] = "退出游戏，完整解压同一版本的 OC2DIYLevel 主插件，再重开游戏。保留地图和存档。";
+            t[(int)TextKey.HelpCheckCore] = "对照原安装包检查 OC2DIYLevel 文件夹。确认少了文件，再退出游戏补装主插件。";
 
             t[(int)TextKey.HelpNoSet] = "找不到这张地图的文件夹。";
             t[(int)TextKey.HelpNoInfo] = "找不到地图包的关卡列表文件。";
@@ -527,6 +530,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "無法開啟 OC2DIYLevel 的基礎檔案 common。";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel 的基礎內容不完整。";
             t[(int)TextKey.HelpRepairCore] = "退出遊戲，完整解壓縮同一版本的 OC2DIYLevel 主插件，再重開遊戲。保留地圖和存檔。";
+            t[(int)TextKey.HelpCheckCore] = "對照原安裝包檢查 OC2DIYLevel 資料夾。確認缺少檔案後，再退出遊戲補裝主插件。";
 
             t[(int)TextKey.HelpNoSet] = "找不到這張地圖的資料夾。";
             t[(int)TextKey.HelpNoInfo] = "找不到地圖包的關卡清單檔案。";
@@ -640,6 +644,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "OC2DIYLevel の基本ファイル common を開けません。";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel の基本データが不足しています。";
             t[(int)TextKey.HelpRepairCore] = "ゲームを終了し、OC2DIYLevel 一式を入れ直して再起動してください。マップとセーブは残してください。";
+            t[(int)TextKey.HelpCheckCore] = "OC2DIYLevel フォルダーを配布内容と比較してください。足りない場合だけ入れ直してください。";
 
             t[(int)TextKey.HelpNoSet] = "マップのフォルダーが見つかりません。";
             t[(int)TextKey.HelpNoInfo] = "マップのステージ一覧が見つかりません。";
@@ -753,6 +758,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "OC2DIYLevel의 기본 파일 common을 열 수 없습니다.";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel의 기본 데이터가 부족합니다.";
             t[(int)TextKey.HelpRepairCore] = "맵과 저장 파일을 보존하세요. 게임을 끄고 OC2DIYLevel 전체를 다시 설치한 뒤 시작하세요.";
+            t[(int)TextKey.HelpCheckCore] = "OC2DIYLevel 폴더를 원본 패키지와 비교하고 빠진 파일이 있을 때만 다시 설치하세요.";
 
             t[(int)TextKey.HelpNoSet] = "맵 폴더를 찾지 못했습니다.";
             t[(int)TextKey.HelpNoInfo] = "맵 팩의 스테이지 목록 파일을 찾지 못했습니다.";
@@ -866,6 +872,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Impossible d’ouvrir le fichier common d’OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "L’installation d’OC2DIYLevel est incomplète.";
             t[(int)TextKey.HelpRepairCore] = "Quittez le jeu, réinstallez tout le pack OC2DIYLevel et relancez. Gardez les cartes et sauvegardes.";
+            t[(int)TextKey.HelpCheckCore] = "Comparez le dossier OC2DIYLevel au pack d’origine. Réinstallez seulement s’il manque des fichiers.";
 
             t[(int)TextKey.HelpNoSet] = "Dossier de la carte introuvable.";
             t[(int)TextKey.HelpNoInfo] = "Fichier de liste du pack introuvable.";
@@ -979,6 +986,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Impossibile aprire il file common di OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel è incompleto.";
             t[(int)TextKey.HelpRepairCore] = "Esci, reinstalla l’intero pacchetto OC2DIYLevel e riavvia. Conserva mappe e salvataggi.";
+            t[(int)TextKey.HelpCheckCore] = "Confronta la cartella OC2DIYLevel con il pacchetto originale. Reinstalla solo se mancano file.";
 
             t[(int)TextKey.HelpNoSet] = "Cartella della mappa non trovata.";
             t[(int)TextKey.HelpNoInfo] = "File con l’elenco dei livelli non trovato.";
@@ -1092,6 +1100,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Die Datei common von OC2DIYLevel lässt sich nicht öffnen.";
             t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel ist unvollständig.";
             t[(int)TextKey.HelpRepairCore] = "Beende das Spiel, installiere das ganze OC2DIYLevel-Paket neu und starte erneut. Behalte Karten und Spielstände.";
+            t[(int)TextKey.HelpCheckCore] = "Vergleiche den OC2DIYLevel-Ordner mit dem Originalpaket. Installiere es nur neu, falls Dateien fehlen.";
 
             t[(int)TextKey.HelpNoSet] = "Kartenordner nicht gefunden.";
             t[(int)TextKey.HelpNoInfo] = "Die Levelliste des Kartenpakets fehlt.";
@@ -1205,6 +1214,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "No se puede abrir el archivo common de OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "La instalación de OC2DIYLevel está incompleta.";
             t[(int)TextKey.HelpRepairCore] = "Cierra el juego, reinstala el paquete completo de OC2DIYLevel y vuelve a abrirlo. Conserva mapas y partidas.";
+            t[(int)TextKey.HelpCheckCore] = "Compara la carpeta OC2DIYLevel con el paquete original. Reinstala solo si faltan archivos.";
 
             t[(int)TextKey.HelpNoSet] = "No se encuentra la carpeta del mapa.";
             t[(int)TextKey.HelpNoInfo] = "No se encuentra la lista de niveles del paquete.";
@@ -1318,6 +1328,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Не удалось открыть файл common для OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "Не хватает части файлов OC2DIYLevel.";
             t[(int)TextKey.HelpRepairCore] = "Выйдите, переустановите полный пакет OC2DIYLevel и перезапустите игру. Сохраните карты и сохранения.";
+            t[(int)TextKey.HelpCheckCore] = "Сравните папку OC2DIYLevel с исходным пакетом. Переустановите только при нехватке файлов.";
 
             t[(int)TextKey.HelpNoSet] = "Папка карты не найдена.";
             t[(int)TextKey.HelpNoInfo] = "Не найден файл со списком уровней набора.";
@@ -1431,6 +1442,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Nie można otworzyć pliku common w OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "Brakuje części pakietu OC2DIYLevel.";
             t[(int)TextKey.HelpRepairCore] = "Zamknij grę, zainstaluj ponownie cały pakiet OC2DIYLevel i uruchom grę. Zachowaj mapy i zapisy.";
+            t[(int)TextKey.HelpCheckCore] = "Porównaj folder OC2DIYLevel z oryginalnym pakietem. Zainstaluj ponownie tylko wtedy, gdy brakuje plików.";
 
             t[(int)TextKey.HelpNoSet] = "Nie znaleziono folderu mapy.";
             t[(int)TextKey.HelpNoInfo] = "Brakuje pliku z listą poziomów.";
@@ -1544,6 +1556,7 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpCoreUnreadable] = "Não foi possível abrir o arquivo common do OC2DIYLevel.";
             t[(int)TextKey.HelpCoreContent] = "O OC2DIYLevel está incompleto.";
             t[(int)TextKey.HelpRepairCore] = "Feche o jogo, reinstale o pacote completo do OC2DIYLevel e reinicie. Mantenha mapas e jogos salvos.";
+            t[(int)TextKey.HelpCheckCore] = "Compare a pasta OC2DIYLevel com o pacote original. Reinstale somente se faltarem arquivos.";
 
             t[(int)TextKey.HelpNoSet] = "Pasta do mapa não encontrada.";
             t[(int)TextKey.HelpNoInfo] = "Arquivo da lista de fases não encontrado.";

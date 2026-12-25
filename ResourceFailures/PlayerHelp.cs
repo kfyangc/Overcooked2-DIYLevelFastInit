@@ -36,7 +36,7 @@ namespace DIYLevelFastInit.ResourceFailures
                 case PreparationFailureKind.CorruptOrUnreadableBundle:
                     return ReadError(failure.TechnicalDetail);
                 case PreparationFailureKind.MissingBundleAsset:
-                    return Reload(TextKey.HelpNoData);
+                    return Reload(failure.AssetName == "LevelSetInfo" ? TextKey.HelpSkipped : TextKey.HelpNoData);
                 case PreparationFailureKind.CatalogOutOfSync:
                     return Reload(TextKey.HelpNotListed);
                 case PreparationFailureKind.StillPreparing:
@@ -68,7 +68,7 @@ namespace DIYLevelFastInit.ResourceFailures
                 return new PlayerHelp(report.WaitEndReason == "timeout" ? TextKey.HelpSlow
                     : report.WaitEndReason == "stall" ? TextKey.HelpStalled : TextKey.HelpPending, TextKey.HelpWaitFix);
             if (!report.InspectionIncomplete && report.DiyCommonCount == 0)
-                return new PlayerHelp(TextKey.HelpNoCommon, TextKey.HelpRepairCore);
+                return new PlayerHelp(TextKey.HelpNoCommon, TextKey.HelpCheckCore) { Guide = true };
             TextKey problem = Content(report);
             if (report.InspectionIncomplete) return new PlayerHelp(problem, TextKey.HelpOther);
             if (report.MissingCabs.Count > 0)

@@ -18,6 +18,7 @@ namespace DIYLevelFastInit.ResourceFailures
         private static bool runtimeIssue, failed;
 
         internal static void Later(TextKey key) { deferred = key; }
+
         // The game's disconnect handler is internal. Observe the actual notification, never a reset request.
         internal static void WatchConnection(bool attach)
         {
@@ -53,9 +54,11 @@ namespace DIYLevelFastInit.ResourceFailures
 
         internal static void Scanned(List<string> missingInfo, List<string> unreadable, bool manual)
         {
+            if (recovery != null) return;
             var files = new List<string>(missingInfo);
             files.AddRange(unreadable);
-            string signature = string.Join("\n", files.ToArray());
+            files.Sort(StringComparer.OrdinalIgnoreCase);
+            string signature = missingInfo.Count + "\n" + string.Join("\n", files.ToArray());
             if (files.Count == 0)
             {
                 previous = null;

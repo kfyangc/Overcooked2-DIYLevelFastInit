@@ -62,7 +62,7 @@ namespace DIYLevelFastInit.ResourceFailures
 
         internal static void Locate(PlayerHelp help, PreparationFailure failure)
         {
-            if (string.IsNullOrEmpty(failure.TargetPath)) return;
+            if (string.IsNullOrEmpty(failure.TargetPath) || failure.TargetPath.IndexOfAny(Path.GetInvalidPathChars()) >= 0) return;
             string path = failure.TargetPath;
             switch (failure.Kind)
             {
@@ -195,6 +195,7 @@ namespace DIYLevelFastInit.ResourceFailures
             if (help.Refresh) { button = TextKey.HelpRefresh; action = FastInitPlugin.TrySyncReload; }
             else if (folder != null) { button = TextKey.HelpOpen; action = delegate { Open(folder); }; }
             else if (help.Guide) { button = TextKey.HelpInstructions; action = Guide; }
+            if (dialog.m_DeclineButton == null) action = null;
 
             // T17 focuses Decline when both buttons are present. Keep OK as the default.
             const string okay = "Text.Button.Okay";
@@ -213,7 +214,13 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 if (closed) return;
                 close();
-                if (action != null) action();
+                if (action == null) return;
+                try { action(); }
+                catch (Exception e)
+                {
+                    FastInitPlugin.Log.LogWarning("Help action failed: " + e);
+                    Hint(help.Refresh ? TextKey.HelpListError : TextKey.HelpUnavailable);
+                }
             };
 
             // A pooled dialog may be queued behind another. Only the visible one owns the clipboard.

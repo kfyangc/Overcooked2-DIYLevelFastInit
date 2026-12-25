@@ -71,6 +71,7 @@ internal class T17DialogBox
     internal delegate void DialogEventInfo(T17DialogBox dialog);
     internal enum Symbols { Error, Warning }
     internal bool IsActive, Queued;
+    internal object m_DeclineButton = new object();
     internal bool activeInHierarchy => IsActive;
     internal T17DialogBox gameObject => this;
     internal string Message, Confirm, Decline;

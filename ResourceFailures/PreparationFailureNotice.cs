@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using BepInEx.Logging;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             internal string Scene;
             internal string RawReason;
+            internal string File;
             internal PreparationFailure Structured;
         }
 
@@ -119,13 +121,14 @@ namespace DIYLevelFastInit.ResourceFailures
                 && string.Equals(activeFailure.SceneName, scene, StringComparison.OrdinalIgnoreCase))
                 return;
             string key = string.IsNullOrEmpty(scene) ? "__unknown__" : scene;
+            FileNotFoundException missing = unwrapped as FileNotFoundException;
             string reason = unwrapped.GetType().FullName + (string.IsNullOrEmpty(unwrapped.Message) ? string.Empty : ": " + unwrapped.Message);
             reason = FirstLine(reason, 0);
             lock (Gate)
             {
                 if (pending.Count >= MaxPendingNotices) return;
                 if (!reported.Add(key)) return;
-                pending.Add(new NoticeItem { Scene = key, RawReason = reason });
+                pending.Add(new NoticeItem { Scene = key, RawReason = reason, File = missing == null ? null : missing.FileName });
             }
             BlockerLog.Warning("Preparation", "OBSERVED",
                 "FastInit level preparation failed; scene=" + key + " reason=" + reason);
@@ -212,7 +215,10 @@ namespace DIYLevelFastInit.ResourceFailures
                 if (active != null)
                 {
                     lock (Gate)
-                        pending.RemoveAll(item => string.Equals(item.Scene, active.SceneName, StringComparison.OrdinalIgnoreCase));
+                    {
+                        if (pending.Count > 0)
+                            pending.RemoveAll(item => string.Equals(item.Scene, active.SceneName, StringComparison.OrdinalIgnoreCase));
+                    }
                     return;
                 }
                 NoticeItem next = null;
@@ -243,6 +249,8 @@ namespace DIYLevelFastInit.ResourceFailures
                 return;
             }
             if (item.Structured != null) HelpDialog.Locate(help, item.Structured);
+            else if (!string.IsNullOrEmpty(item.File) && item.File.IndexOf(',') < 0)
+                help.File = PlayerHelp.Name(item.File);
             string set = item.Structured == null ? null : item.Structured.LevelSetName;
             if (item.Structured != null && (item.Structured.Kind == PreparationFailureKind.MissingDependencyFile
                 || item.Structured.Kind == PreparationFailureKind.CorruptOrUnreadableBundle)) set = null;
@@ -257,6 +265,7 @@ namespace DIYLevelFastInit.ResourceFailures
             activeDialog = dialog;
             HelpDialog.Show(dialog, help, delegate
             {
+                activeDialog = null;
                 BlockerLog.Info("Preparation", "CONFIRMED", "preparation-failure dialog confirmed: scene=" + scene);
             });
             lock (Gate)

@@ -22,10 +22,10 @@ live under `tests/obj/` and `tests/bin/`.
 | Suite | Behavior covered |
 |---|---|
 | WLoader | Shared bundle takeover with a dormant web loader and no web markers. Append `-- --active` to the individual run command to check the active loader in a fresh process. |
-| BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, rollback after failed verification, idempotent checks, work-directory cleanup |
-| CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload |
+| BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, rollback after failed verification, unverified recovery notification, idempotent checks, work-directory cleanup |
+| CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload, manual refresh hints and nested extraction |
 | DirectoryPolling | Filesystem snapshots, UTC stamps, rename/removal, locked files, background polling, shutdown and recovery |
-| I18n | All 12 game languages × every `TextKey` non-empty, placeholder consistency, UTF-8 BOM, dynamic language fallback, and `PreparationFailure` formatting |
+| I18n | All 12 game languages × every `TextKey` non-empty, placeholder consistency, UTF-8 BOM, dynamic language fallback, player advice, map-specific evidence, delayed clipboard write and readback, dialog actions, deduplication and recovery warning priority |
 | LevelAssetIndex | Address matching, ambiguity, separators, Unicode and invariant case |
 | LevelInfoLoader | Selected asset request/fallback, request coalescing, cancellation, synchronous/asynchronous coordination |
 | LoadingSettings | Four hidden loading keys, settings panel metadata, defaults, overrides, ignored legacy settings and memory budget bounds |

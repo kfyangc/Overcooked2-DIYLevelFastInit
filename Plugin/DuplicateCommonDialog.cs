@@ -234,7 +234,7 @@ namespace DIYLevelFastInit
                 List<DuplicateEntry> batch = new List<DuplicateEntry>(PendingEntries);
 
                 _activeDialog = dialog;
-                HelpDialog.Show(dialog, BuildHelp(batch), null, true);
+                HelpDialog.Show(dialog, BuildHelp(batch), delegate { _activeDialog = null; }, true);
                 PendingEntries.Clear();
                 _errorLogged = false;
                 FastInitPlugin.Log.LogInfo("duplicate common bundle warning dialog shown (" + batch.Count + " duplicate(s))");

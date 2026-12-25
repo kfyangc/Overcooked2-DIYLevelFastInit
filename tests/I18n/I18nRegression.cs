@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -49,6 +49,7 @@ internal static class I18nRegression
         VerifyTraditionalChineseDistinct();
         VerifyLanguageResolutionAndFallback();
         VerifyPreparationFailureFormattingAcrossLanguages();
+        VerifyPlayerAdvice();
         VerifyHelpDialogs();
         VerifyBackgroundHelp();
         Console.WriteLine("I18nRegression PASSED (" + _assertions + " assertions)");
@@ -229,6 +230,44 @@ internal static class I18nRegression
         I18n.LanguageOverride = null;
     }
 
+    private static void VerifyPlayerAdvice()
+    {
+        var report = new UnresolvedReferenceReport { DiyCommonCount = 1 };
+        var failure = PreparationFailure.UnresolvedReferences("s_internal", "/levels/example", report);
+        report.OtherFailures.Add("common99");
+        report.OtherPending.Add("commonW3");
+        Assert(PlayerHelp.ForPreparation(failure).Action == TextKey.HelpOther, "unrelated failures are not proof");
+        report.MissingCabs.Add("CAB-sample");
+        Assert(PlayerHelp.ForPreparation(failure).Action == TextKey.HelpWeb, "conditional web instructions");
+        report.WLoaderInstalled = true;
+        Assert(PlayerHelp.ForPreparation(failure).Action == TextKey.HelpPacks, "installed loader never requires reinstall by default");
+        report.InspectionIncomplete = true;
+        report.DiyCommonCount = 0;
+        Assert(PlayerHelp.ForPreparation(failure).Action == TextKey.HelpOther, "incomplete inspection avoids installation advice");
+        report.InspectionIncomplete = false;
+        Assert(PlayerHelp.ForPreparation(failure).Action == TextKey.HelpCheckCore, "confirm before repairing core");
+        report.UnloadedBundles.Add("common01");
+        report.WaitEndReason = "timeout";
+        Assert(PlayerHelp.ForPreparation(failure).Problem == TextKey.HelpSlow, "timeout");
+        report.WaitEndReason = "stall";
+        Assert(PlayerHelp.ForPreparation(failure).Problem == TextKey.HelpStalled, "stalled");
+        report.FailedBundles.Add("common02");
+        Assert(PlayerHelp.ForPreparation(failure).File == "common02", "only directly relevant file");
+        foreach (string reason in new[] { "unsupported Qichi runtime resource loader", "Qichi runtime still has an active resource request",
+            "qichi_assets bundle returned null" })
+        {
+            var help = PlayerHelp.ForPreparation(PreparationFailure.QichiDependencyFailed("s_hidden", reason));
+            TextKey expected = reason.StartsWith("unsupported") ? TextKey.HelpQichiVersion
+                : reason.Contains("active") ? TextKey.HelpPending : TextKey.HelpQichiRead;
+            Assert(help.Problem == expected && !help.Message().Contains(reason), "Qichi action");
+        }
+        Assert(PlayerHelp.ForRaw("System.IO.IOException: Level no longer in catalog").Refresh, "specific cause before generic IO");
+        Assert(PlayerHelp.ForRaw("System.UnauthorizedAccessException: no access").Problem == TextKey.HelpAccess, "access denied");
+        Assert(PlayerHelp.ForRaw("the files are being prepared").Title == TextKey.HelpWait, "raw busy state");
+        Assert(PlayerHelp.Label(new string('x', 10000)).Length <= 65 && !PlayerHelp.Label("x\n<color>").Contains("<"),
+            "bounded single-line map names");
+    }
+
     private static void VerifyHelpDialogs()
     {
         I18n.LanguageOverride = SupportedLanguages.Chinese;
@@ -267,12 +306,18 @@ internal static class I18nRegression
         dialog.OnCancel();
         Assert(confirms == 1 && FastInitPlugin.Refreshes == 1, "single close and refresh");
         dialog.Queued = false;
+        dialog.m_DeclineButton = null;
+        HelpDialog.Show(dialog, help, null);
+        dialog.OnConfirm();
+        Assert(dialog.Confirm == "Text.Button.Okay" && FastInitPlugin.Refreshes == 1, "single button safely dismisses");
+        dialog.m_DeclineButton = new object();
         GUIUtility.Deny = true;
         HelpDialog.Show(dialog, help, () => confirms++);
         dialog.OnDecline();
         Assert(dialog.Message.Contains("截图") && !dialog.Message.Contains("已复制") && confirms == 2 && FastInitPlugin.Refreshes == 1,
             "clipboard failure does not block default dismissal");
         GUIUtility.Deny = false;
+        GUIUtility.Buffer = "unchanged";
         GUIUtility.Ignore = true;
         HelpDialog.Show(dialog, help, null);
         Assert(dialog.Message.Contains("截图"), "verify clipboard readback");

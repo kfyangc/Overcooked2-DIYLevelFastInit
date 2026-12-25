@@ -10,15 +10,11 @@ namespace DIYLevelFastInit.ResourceFailures
         internal string LevelName;
         internal string SceneName;
         internal string LevelSetDirectory;
-        internal string LevelSetRoot;
-        internal string LevelFile;
-        internal object SourceLevelInfo;
         internal int PlayerCount;
         internal string Phase;
         internal string Resource;
         internal string FailedBundleName;
         internal string ExceptionText;
-        internal string ExceptionMessage;
         internal string ExceptionType;
         internal bool ReferenceMissing;
         internal string ReferenceCaller;
@@ -33,13 +29,6 @@ namespace DIYLevelFastInit.ResourceFailures
 
         private static string NormalizePath(string value)
         { return string.IsNullOrEmpty(value) ? string.Empty : value.Replace('\\', '/'); }
-
-        internal static string LevelFileName(string sceneName, string levelName)
-        {
-            string value = string.IsNullOrEmpty(sceneName) ? levelName : sceneName;
-            if (string.IsNullOrEmpty(value)) return string.Empty;
-            return NormalizePath(value).TrimStart('/');
-        }
 
         internal static string FindLevelSetDirectory(object levelInfo)
         {
@@ -157,13 +146,10 @@ namespace DIYLevelFastInit.ResourceFailures
             string failedBundleName = null)
         {
             FailureInfo info = new FailureInfo();
-            info.SourceLevelInfo = levelInfo;
             info.LevelName = Text(levelInfo, "levelName");
             info.SceneName = Text(levelInfo, "sceneName");
             if (levelInfo is string && string.IsNullOrEmpty(info.LevelName)) info.LevelName = (string)levelInfo;
             info.LevelSetDirectory = FailureInfo.FindLevelSetDirectory(levelInfo);
-            info.LevelSetRoot = "levels";
-            info.LevelFile = FailureInfo.LevelFileName(info.SceneName, info.LevelName);
             info.PlayerCount = playerCount;
             info.Phase = phase;
             info.Resource = ResourceText(resource);
@@ -173,7 +159,6 @@ namespace DIYLevelFastInit.ResourceFailures
             info.TemplateResource = templateResource;
             Exception unwrapped = error is TargetInvocationException && error.InnerException != null ? error.InnerException : error;
             info.ExceptionText = unwrapped == null ? string.Empty : unwrapped.ToString();
-            info.ExceptionMessage = unwrapped == null ? string.Empty : unwrapped.Message;
             info.ExceptionType = unwrapped == null ? "null result" : unwrapped.GetType().FullName;
             if (string.IsNullOrEmpty(info.LevelName)) info.LevelName = fallbackLevel;
             Activate(info, phase, unwrapped);
@@ -183,11 +168,10 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             FailureInfo info = new FailureInfo();
             info.LevelName = I18n.Get(TextKey.HelpPlugin);
-            info.LevelSetRoot = "levels";
-            info.LevelFile = string.Empty;
+
+
             info.Phase = phase;
             info.ExceptionText = (message ?? string.Empty) + (error == null ? string.Empty : Environment.NewLine + error);
-            info.ExceptionMessage = error == null ? string.Empty : error.Message;
             info.ExceptionType = error == null ? "resource unavailable" : error.GetType().FullName;
             Activate(info, phase, error);
         }
@@ -207,7 +191,7 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 BlockerLog.Error("FailureGate", "ACTIVATE", "DIYLevel blocked; level=" + info.LevelName
                     + " scene=" + info.SceneName + " phase=" + info.Phase
-                    + " resource=" + info.Resource + " failedBundle=" + info.FailedBundleName
+                    + " variant=" + info.PlayerCount + " resource=" + info.Resource + " failedBundle=" + info.FailedBundleName
                     + " caller=" + info.ReferenceCaller + " template=" + info.TemplateResource + " exception=" + info.ExceptionText);
                 BlockerRuntime.RequestFailureHandling();
             }
@@ -221,7 +205,6 @@ namespace DIYLevelFastInit.ResourceFailures
                     {
                         original.ExceptionType = error.GetType().FullName;
                         original.ExceptionText = error.ToString();
-                        original.ExceptionMessage = error.Message;
                     }
                     if (phase == "LevelConfigSetup.SetupConfig" && !string.IsNullOrEmpty(info.Resource))
                         original.Resource = info.Resource;

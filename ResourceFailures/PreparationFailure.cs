@@ -50,7 +50,6 @@ namespace DIYLevelFastInit.ResourceFailures
             }
             return sb.ToString();
         }
-
     }
 
     /// <summary>Structured player-facing and diagnostic description of a DIY level preparation failure.</summary>
@@ -60,7 +59,6 @@ namespace DIYLevelFastInit.ResourceFailures
         internal string SceneName;
         internal string LevelSetName;
         internal string TargetPath;
-        internal string DisplayTarget;
         internal string AssetName;
         internal string TechnicalDetail;
         internal UnresolvedReferenceReport Unresolved;
@@ -69,9 +67,6 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static PreparationFailure MissingCoreFile(string fullPath, string assetName, bool unreadable, string detail)
         {
             string normalized = NormalizePath(fullPath);
-            string display = string.IsNullOrEmpty(assetName)
-                ? "OC2DIYLevel/common"
-                : "OC2DIYLevel/common -> " + assetName;
             string log = unreadable
                 ? "core common bundle could not be loaded: \"" + normalized + "\"" + Suffix(detail)
                 : string.IsNullOrEmpty(assetName)
@@ -82,7 +77,6 @@ namespace DIYLevelFastInit.ResourceFailures
                 Kind = PreparationFailureKind.MissingCoreFile,
                 SceneName = "__startup_common__",
                 TargetPath = normalized,
-                DisplayTarget = display,
                 AssetName = assetName,
                 TechnicalDetail = unreadable ? (string.IsNullOrEmpty(detail) ? "unreadable" : detail) : detail,
                 LogSummary = log
@@ -93,14 +87,12 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             string normalized = NormalizePath(setDir);
             string setName = FolderName(normalized);
-            string display = string.IsNullOrEmpty(setName) ? normalized : "levels/" + setName;
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.MissingLevelSetFolder,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = setName,
                 TargetPath = normalized,
-                DisplayTarget = display,
                 LogSummary = "missing level set folder: \"" + normalized + "\" (scene=" + (scene ?? string.Empty) + ")"
             };
         }
@@ -109,14 +101,12 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             string normalized = NormalizePath(setDir);
             string setName = FolderName(normalized);
-            string display = string.IsNullOrEmpty(setName) ? normalized + "/info*" : "levels/" + setName + "/info*";
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.MissingInfoBundle,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = setName,
                 TargetPath = normalized,
-                DisplayTarget = display,
                 LogSummary = "missing info bundle (info*) in \"" + normalized + "\" (scene=" + (scene ?? string.Empty) + ")"
             };
         }
@@ -125,16 +115,12 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             string normalized = NormalizePath(scenePath);
             string setName = FolderName(setDir);
-            string display = string.IsNullOrEmpty(setName)
-                ? normalized
-                : "levels/" + setName + "/" + (scene ?? string.Empty);
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.MissingSceneBundle,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = setName,
                 TargetPath = normalized,
-                DisplayTarget = display,
                 LogSummary = "missing level scene file: \"" + normalized + "\" (set=" + setName + ", scene=" + (scene ?? string.Empty) + ")"
             };
         }
@@ -142,14 +128,12 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static PreparationFailure MissingDependencyFile(string scene, string filePath)
         {
             string normalized = NormalizePath(filePath);
-            string display = ShortenBundlePath(normalized);
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.MissingDependencyFile,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = ParentFolderName(normalized),
                 TargetPath = normalized,
-                DisplayTarget = display,
                 LogSummary = "missing dependency bundle file: \"" + normalized + "\" (scene=" + (scene ?? string.Empty) + ")"
             };
         }
@@ -157,14 +141,12 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static PreparationFailure CorruptOrUnreadableBundle(string scene, string filePath, string detail)
         {
             string normalized = NormalizePath(filePath);
-            string display = ShortenBundlePath(normalized);
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.CorruptOrUnreadableBundle,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = ParentFolderName(normalized),
                 TargetPath = normalized,
-                DisplayTarget = display,
                 TechnicalDetail = detail ?? string.Empty,
                 LogSummary = "could not load bundle \"" + normalized + "\"" + Suffix(detail)
             };
@@ -174,14 +156,12 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             string normalized = NormalizePath(bundlePath);
             string setName = string.IsNullOrEmpty(setDir) ? ParentFolderName(normalized) : FolderName(setDir);
-            string display = ShortenBundlePath(normalized);
             return new PreparationFailure
             {
                 Kind = PreparationFailureKind.MissingBundleAsset,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = setName,
                 TargetPath = normalized,
-                DisplayTarget = display,
                 AssetName = assetName ?? string.Empty,
                 LogSummary = "missing asset \"" + (assetName ?? string.Empty) + "\" in bundle \"" + normalized + "\" (scene=" + (scene ?? string.Empty) + ")"
             };
@@ -217,7 +197,6 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 Kind = PreparationFailureKind.MissingQichiRuntime,
                 SceneName = scene ?? string.Empty,
-                DisplayTarget = "QichiRuntime / qichi_assets",
                 LogSummary = "missing QichiRuntime plugin (qichi_assets required for scene=" + (scene ?? string.Empty) + ")"
             };
         }
@@ -228,7 +207,6 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 Kind = PreparationFailureKind.QichiDependencyFailed,
                 SceneName = scene ?? string.Empty,
-                DisplayTarget = "qichi_assets",
                 TechnicalDetail = detail ?? string.Empty,
                 LogSummary = "Qichi dependency failed (qichi_assets)" + Suffix(detail)
             };
@@ -288,25 +266,13 @@ namespace DIYLevelFastInit.ResourceFailures
                 Kind = PreparationFailureKind.SetupConfigFailed,
                 SceneName = scene ?? string.Empty,
                 LevelSetName = setName,
-                DisplayTarget = failedBundle,
                 AssetName = failedAsset,
                 TechnicalDetail = detail ?? string.Empty,
                 LogSummary = log.ToString()
             };
         }
 
-        internal static string ShortenBundlePath(string path)
-        {
-            string normalized = NormalizePath(path);
-            if (string.IsNullOrEmpty(normalized)) return string.Empty;
-            int marker = normalized.IndexOf("/levels/", StringComparison.OrdinalIgnoreCase);
-            if (marker >= 0) return normalized.Substring(marker + 1);
-            int pluginMarker = normalized.IndexOf("/OC2DIYLevel/", StringComparison.OrdinalIgnoreCase);
-            if (pluginMarker >= 0) return normalized.Substring(pluginMarker + 1);
-            return normalized;
-        }
-
-        internal static string NormalizePath(string path)
+        private static string NormalizePath(string path)
         {
             return string.IsNullOrEmpty(path) ? string.Empty : path.Replace('\\', '/');
         }
