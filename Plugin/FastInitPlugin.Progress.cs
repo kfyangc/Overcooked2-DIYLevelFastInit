@@ -30,7 +30,8 @@ namespace DIYLevelFastInit
             string levelLoading = OnDemandResources.LevelLoadProgress;
             bool thumbnails = !QuietDirectoryRefresh && OnDemandResources.WarmingThumbnails
                 && !OnDemandResources.IsTransitioning && !PseudoPrefabManager.isInCustomLevel;
-            if (!catalogLoading && !thumbnails && levelLoading == null && infoPreparing == null && commonPreparing == null)
+            string hint = ResourceFailures.HelpDialog.Status;
+            if (hint == null && !catalogLoading && !thumbnails && levelLoading == null && infoPreparing == null && commonPreparing == null)
             {
                 return;
             }
@@ -47,11 +48,11 @@ namespace DIYLevelFastInit
                 List<KeyValuePair<string, LevelSetInfoSO>> infos = DIYLevelAssetBundleManager.levelSetInfos;
                 int done = (infos != null) ? infos.Count : 0;
                 // Foreground level entry outranks background conversion progress.
-                string text = levelLoading != null ? levelLoading
+                string text = hint ?? (levelLoading != null ? levelLoading
                     : infoPreparing != null ? infoPreparing
                     : catalogLoading ? (Syncing ? I18n.Get(TextKey.HudLevelsRefreshing) : I18n.Format(TextKey.HudLevelsLoading, done, TotalSets))
                     : commonPreparing != null ? commonPreparing
-                    : I18n.Format(TextKey.HudPreviewsCaching, OnDemandResources.ThumbnailDone, OnDemandResources.ThumbnailTotal);
+                    : I18n.Format(TextKey.HudPreviewsCaching, OnDemandResources.ThumbnailDone, OnDemandResources.ThumbnailTotal));
                 Rect rect = new Rect(Screen.width - 336, 6, 330, 26);
                 // The label used to assume 330px was enough; longer states (entry dependency
                 // progress) were clipped. Size the rect to the text instead, so no wording

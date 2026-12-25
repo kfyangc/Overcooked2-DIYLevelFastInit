@@ -4,6 +4,10 @@ using System.IO;
 using System.Text.RegularExpressions;
 using DIYLevelFastInit;
 using DIYLevelFastInit.ResourceFailures;
+using UnityEngine;
+using OC2DIYLevel;
+using OC2DIYLevel.Extension;
+using LevelEditorStub;
 
 public enum SupportedLanguages
 {
@@ -45,6 +49,7 @@ internal static class I18nRegression
         VerifyTraditionalChineseDistinct();
         VerifyLanguageResolutionAndFallback();
         VerifyPreparationFailureFormattingAcrossLanguages();
+        VerifyHelpDialogs();
         Console.WriteLine("I18nRegression PASSED (" + _assertions + " assertions)");
         return 0;
     }
@@ -200,21 +205,112 @@ internal static class I18nRegression
         foreach (SupportedLanguages lang in I18n.AllLanguages)
         {
             I18n.LanguageOverride = lang;
-            string title = unresolved.FormatTitle();
-            string msg = unresolved.FormatMessage();
-            string coreTitle = missingCore.FormatTitle();
-            string coreMsg = missingCore.FormatMessage();
-            string rawMsg = PreparationFailure.FormatRawMessage("s_demo", "System.IO.FileNotFoundException: Could not find file \"/levels/demo/info_demo\"");
-
-            Assert(!string.IsNullOrEmpty(title) && !string.IsNullOrEmpty(msg), lang + " unresolved failure formatted empty");
-            Assert(msg.Contains("s_demo") && msg.Contains("commonW1") && msg.Contains("common01"),
-                lang + " unresolved message missing identifiers");
-            Assert(!string.IsNullOrEmpty(coreTitle) && coreMsg.Contains("/plugins/common"),
-                lang + " missing core message invalid");
-            Assert(rawMsg.Contains("s_demo") && rawMsg.Contains("info_demo"),
-                lang + " raw message invalid");
+            var advice = PlayerHelp.ForPreparation(unresolved);
+            string msg = advice.Message();
+            string coreMsg = PlayerHelp.ForPreparation(missingCore).Message();
+            Assert(advice.Problem == TextKey.HelpQichiMissing && msg.Contains("QichiRuntime"), lang + " actionable known cause");
+            Assert(!msg.Contains("commonW1") && !msg.Contains("common01") && !msg.Contains("CAB-"), lang + " diagnostic dump");
+            Assert(!coreMsg.Contains("/plugins/") && coreMsg.Contains("OC2DIYLevel"), lang + " core advice");
+            foreach (PreparationFailureKind kind in Enum.GetValues(typeof(PreparationFailureKind)))
+            {
+                PlayerHelp entry = PlayerHelp.ForPreparation(new PreparationFailure { Kind = kind, TechnicalDetail = "opaque error" });
+                string body = entry.Message();
+                Assert(body.Length > 5 && !body.Contains("opaque error") && !body.Contains("{0}"), lang + " player message " + kind);
+            }
+            foreach (string reason in new[] { "FileNotFoundException", "IsolatedStorageException", "DirectoryNotFoundException",
+                "NullReferenceException", "IOException: Cannot load info dependency", "Unresolved level references", "unknown" })
+            {
+                string raw = PlayerHelp.ForRaw(reason + ": C:\\Users\\Private\\something").Message();
+                Assert(!raw.Contains("Private") && !raw.Contains("Exception"), lang + " raw error leaked");
+            }
             Assert(I18n.GetHudOsFontCandidates(lang).Length > 0, lang + " HUD font candidates empty");
         }
+        I18n.LanguageOverride = null;
+    }
+
+    private static void VerifyHelpDialogs()
+    {
+        I18n.LanguageOverride = SupportedLanguages.Chinese;
+        var catalog = DIYLevelAssetBundleManager.levelSetInfos;
+        catalog.Add(new("demo", new LevelSetInfoSO
+        {
+            levelSetName = "Test", levelSetNameZH = "测试包", version = "7",
+            levelInfos = new[] { new LevelInfoSO { sceneName = "s_map", levelName = "Map", levelNameZH = "厨房" } }
+        }));
+        var help = PlayerHelp.ForPreparation(PreparationFailure.CatalogOutOfSync("s_map", "secret"));
+        HelpDialog.Identify(help, "s_map", null, null);
+        Assert(help.Subject.Contains("测试包") && help.Subject.Contains("厨房") && help.Subject.Contains("7"), "map identity");
+        Assert(HelpDialog.LocalFolder(AppContext.BaseDirectory) != null, "plugin root allowed");
+        Assert(HelpDialog.LocalFolder(Path.Combine(AppContext.BaseDirectory, "..")) == null, "no parent escape");
+        Assert(HelpDialog.LocalFolder("https://example.invalid/") == null, "no arbitrary shell target");
+        Assert(PlayerHelp.Label("C:\\Users\\Private") == "" && PlayerHelp.Label(" /Users/Private") == "", "no profile paths");
+        var dialog = new T17DialogBox { Queued = true };
+        ConnectionStatusPublicizer.Online = true;
+        int confirms = 0;
+        HelpDialog.Show(dialog, help, () => confirms++);
+        Assert(GUIUtility.Writes == 0 && dialog.OnUpdate != null, "queued dialog did not copy");
+        var update = dialog.OnUpdate;
+        update(dialog);
+        Assert(GUIUtility.Writes == 0, "invisible dialog did not copy");
+        dialog.IsActive = true;
+        update(dialog);
+        string first = GUIUtility.Buffer;
+        Assert(first.Contains("厨房") && first.Contains("2 人") && first.Contains("加入房间")
+            && first.Contains("FastInit test") && first.Contains("OC2DIYLevel") && first.Contains("WLoader")
+            && !first.Contains("secret") && !first.Contains("s_map") && !first.Contains("已复制"), "actionable minimal summary");
+        Assert(dialog.Message.Contains("已复制") && dialog.Decline == "Text.Button.Okay", "visible success and default OK");
+        GUIUtility.Buffer = "new user text";
+        update(dialog);
+        Assert(GUIUtility.Writes == 1 && GUIUtility.Buffer == "new user text", "no per-frame overwrite");
+        dialog.OnConfirm();
+        dialog.OnCancel();
+        Assert(confirms == 1 && FastInitPlugin.Refreshes == 1, "single close and refresh");
+        dialog.Queued = false;
+        GUIUtility.Deny = true;
+        HelpDialog.Show(dialog, help, () => confirms++);
+        dialog.OnDecline();
+        Assert(dialog.Message.Contains("截图") && !dialog.Message.Contains("已复制") && confirms == 2 && FastInitPlugin.Refreshes == 1,
+            "clipboard failure does not block default dismissal");
+        GUIUtility.Deny = false;
+        GUIUtility.Ignore = true;
+        HelpDialog.Show(dialog, help, null);
+        Assert(dialog.Message.Contains("截图"), "verify clipboard readback");
+        GUIUtility.Ignore = false;
+        ConnectionStatusPublicizer.Host = true;
+        dialog.IsActive = false;
+        T17DialogBoxManager.Next = dialog;
+        int previous = GUIUtility.Writes;
+        PreparationFailureNotice.Report("s_map", PreparationFailure.StillPreparing("s_map", true));
+        PreparationFailureNotice.Tick();
+        Assert(GUIUtility.Writes == previous && !dialog.IsActive, "normal waits never overwrite clipboard");
+        PreparationFailureNotice.BeginAttempt("s_map");
+        PreparationFailureNotice.Report("s_map", PreparationFailure.MissingSceneBundle("s_map", "demo",
+            Path.Combine(AppContext.BaseDirectory, "demo", "map1")));
+        PreparationFailureNotice.Observe(BepInEx.Logging.LogLevel.Error, "other", "DIY level preparation [s_map] failed: private");
+        PreparationFailureNotice.Tick();
+        Assert(GUIUtility.Writes == previous + 1 && GUIUtility.Buffer.Contains("map1") && GUIUtility.Buffer.Contains("房主")
+            && !GUIUtility.Buffer.Contains(AppContext.BaseDirectory) && !GUIUtility.Buffer.Contains("private"), "structured before log echo");
+        dialog.IsActive = false;
+        PreparationFailureNotice.Tick();
+        Assert(GUIUtility.Writes == previous + 1, "one copy per attempt");
+        PreparationFailureNotice.BeginAttempt("s_map");
+        PreparationFailureNotice.ReportException("s_map", new Exception("private"));
+        PreparationFailureNotice.Report("s_map", PreparationFailure.MissingQichiRuntime("s_map"));
+        PreparationFailureNotice.Tick();
+        Assert(GUIUtility.Buffer.Contains("QichiRuntime") && GUIUtility.Buffer.Contains("七池地图插件"), "upgrade pending raw error");
+        dialog.IsActive = false;
+        PreparationFailureNotice.BeginAttempt("s_map");
+        PreparationFailureNotice.Report("s_map", PreparationFailure.CatalogOutOfSync("s_map", null));
+        FailureGate.First = new FailureInfo { SceneName = "s_map" };
+        PreparationFailureNotice.Tick();
+        FailureGate.First = null;
+        PreparationFailureNotice.Tick();
+        Assert(!dialog.IsActive, "one gate owns this failure");
+        var save = PlayerHelp.ForSave("unknown", "System.NullReferenceException", true, null);
+        save.SupportList = "test";
+        HelpDialog.Show(dialog, save, null);
+        Assert(GUIUtility.Buffer.Contains("无需删除存档") && !GUIUtility.Buffer.Contains("Exception"), "save advice");
+        PreparationFailureNotice.ResetForShutdown();
         I18n.LanguageOverride = null;
     }
 }

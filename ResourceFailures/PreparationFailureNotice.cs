@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using BepInEx.Logging;
 using UnityEngine;
@@ -10,7 +9,7 @@ namespace DIYLevelFastInit.ResourceFailures
     // Receives structured FastInit preparation failures directly (via Report / ReportException)
     // and also observes BepInEx's log bus through PreparationLogListener as a fallback for
     // unexpected preparation errors. Queued notices wait until T17DialogBoxManager is ready,
-    // deduplicate per load attempt, and format in CN/EN at display time.
+    // deduplicate per load attempt, and localize at display time.
     internal static class PreparationFailureNotice
     {
         private sealed class NoticeItem
@@ -91,9 +90,15 @@ namespace DIYLevelFastInit.ResourceFailures
                 return;
             lock (Gate)
             {
-                if (pending.Count >= MaxPendingNotices) return;
-                if (!reported.Add(key)) return;
-                pending.Add(new NoticeItem { Scene = key, Structured = failure, RawReason = failure.LogSummary });
+                // A log echo can arrive first. Replace that notice in place without replaying a visible failure.
+                for (int i = 0; i < pending.Count; i++)
+                {
+                    if (!string.Equals(pending[i].Scene, key, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (pending[i].Structured == null) pending[i] = new NoticeItem { Scene = key, Structured = failure };
+                    return;
+                }
+                if (pending.Count >= MaxPendingNotices || !reported.Add(key)) return;
+                pending.Add(new NoticeItem { Scene = key, Structured = failure });
             }
             BlockerLog.Warning("Preparation", "OBSERVED",
                 "FastInit level preparation failed; scene=" + key + " kind=" + failure.Kind + " detail=" + failure.LogSummary);
@@ -107,12 +112,6 @@ namespace DIYLevelFastInit.ResourceFailures
             if (structured != null && structured.Failure != null)
             {
                 Report(scene, structured.Failure);
-                return;
-            }
-            FileNotFoundException fnf = unwrapped as FileNotFoundException;
-            if (fnf != null && !string.IsNullOrEmpty(fnf.FileName))
-            {
-                Report(scene, PreparationFailure.MissingDependencyFile(scene, fnf.FileName));
                 return;
             }
             FailureInfo activeFailure = FailureGate.First;
@@ -209,7 +208,13 @@ namespace DIYLevelFastInit.ResourceFailures
                 }
                 // The FailureGate popup owns the dialog flow while it is active; queued notices resume once the gate
                 // is acknowledged and reset (BlockerRuntime.ShowPopup defers to DialogActive the same way).
-                if (FailureGate.Active) return;
+                FailureInfo active = FailureGate.First;
+                if (active != null)
+                {
+                    lock (Gate)
+                        pending.RemoveAll(item => string.Equals(item.Scene, active.SceneName, StringComparison.OrdinalIgnoreCase));
+                    return;
+                }
                 NoticeItem next = null;
                 lock (Gate)
                 {
@@ -229,30 +234,34 @@ namespace DIYLevelFastInit.ResourceFailures
                 LogPopupWait("native dialog manager not ready yet");
                 return;
             }
+            string scene = item.Scene;
+            PlayerHelp help = item.Structured != null ? PlayerHelp.ForPreparation(item.Structured) : PlayerHelp.ForRaw(item.RawReason);
+            if (help.Title == TextKey.HelpWait)
+            {
+                HelpDialog.Hint(help.Problem);
+                lock (Gate) pending.Remove(item);
+                return;
+            }
+            if (item.Structured != null) HelpDialog.Locate(help, item.Structured);
+            string set = item.Structured == null ? null : item.Structured.LevelSetName;
+            if (item.Structured != null && (item.Structured.Kind == PreparationFailureKind.MissingDependencyFile
+                || item.Structured.Kind == PreparationFailureKind.CorruptOrUnreadableBundle)) set = null;
+            HelpDialog.Identify(help, scene, set, null);
             T17DialogBox dialog = T17DialogBoxManager.GetDialog(false);
             if (dialog == null)
             {
                 LogPopupWait("native dialog pool has no available dialog");
                 return;
             }
-            string scene = item.Scene;
-            string title = item.Structured != null
-                ? item.Structured.FormatTitle()
-                : I18n.Get(TextKey.PrepTitleDefault);
-            string message = item.Structured != null
-                ? item.Structured.FormatMessage()
-                : PreparationFailure.FormatRawMessage(scene, item.RawReason);
-            dialog.Initialize(title, message, "Text.Button.Okay", null, null,
-                T17DialogBox.Symbols.Error, false, false, false);
-            dialog.OnConfirm = delegate
+            string message = help.Message();
+            activeDialog = dialog;
+            HelpDialog.Show(dialog, help, delegate
             {
                 BlockerLog.Info("Preparation", "CONFIRMED", "preparation-failure dialog confirmed: scene=" + scene);
-            };
-            activeDialog = dialog;
-            dialog.Show();
+            });
             lock (Gate)
             {
-                pending.RemoveAt(0);
+                pending.Remove(item);
                 shown++;
             }
             popupWaitLogged = false;

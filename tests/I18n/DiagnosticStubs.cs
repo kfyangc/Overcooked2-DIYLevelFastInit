@@ -54,6 +54,10 @@ namespace DIYLevelFastInit
     internal static class LevelBundleFiles { internal static bool IsBundle(string path) => false; }
     internal sealed class FastInitPlugin
     {
+        internal const string PluginVersion = "test";
+        internal static int Refreshes;
+        internal static void TrySyncReload() { Refreshes++; }
+        internal void LogDebug(string message) { }
         internal static readonly FastInitPlugin Log = new();
         internal void LogWarning(string message) { }
     }

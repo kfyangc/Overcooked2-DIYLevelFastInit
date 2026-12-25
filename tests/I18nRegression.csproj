@@ -10,5 +10,8 @@
     <Compile Include="../Resources/InfoBundleGraph.Diagnostics.cs" />
     <Compile Include="../Infrastructure/I18n.cs" />
     <Compile Include="../ResourceFailures/PreparationFailure.cs" />
+    <Compile Include="../ResourceFailures/PlayerHelp.cs" />
+    <Compile Include="../ResourceFailures/HelpDialog.cs" />
+    <Compile Include="../ResourceFailures/PreparationFailureNotice.cs" />
   </ItemGroup>
 </Project>
