@@ -190,12 +190,17 @@ namespace DIYLevelFastInit.ResourceFailures
         {
             StringBuilder text = new StringBuilder();
             if (!string.IsNullOrEmpty(Subject)) text.AppendLine(Subject);
-            text.Append(I18n.Get(Problem));
-            if (!string.IsNullOrEmpty(File)) text.AppendLine().Append(File);
+            if (Problem != Title) text.Append(I18n.Get(Problem));
+            if (!string.IsNullOrEmpty(File))
+            {
+                if (text.Length != 0) text.AppendLine();
+                text.Append(File);
+            }
             if (Action != TextKey.Count)
             {
-                text.AppendLine();
-                if (Action == TextKey.HelpRefreshFix)
+                if (text.Length != 0) text.AppendLine();
+                if (Action == TextKey.HelpStartup) text.Append(I18n.Format(Action, I18n.Get(TextKey.MenuMoreLevels)));
+                else if (Action == TextKey.HelpRefreshFix)
                     text.Append(I18n.Format(Action, I18n.Get(TextKey.MenuMoreLevels), I18n.Get(TextKey.MenuReloadLevelSets)));
                 else text.Append(I18n.Get(Action));
             }

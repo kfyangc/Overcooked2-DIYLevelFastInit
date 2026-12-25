@@ -40,6 +40,7 @@ namespace DIYLevelFastInit
             }
             catch (Exception e)
             {
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpMenu);
                 Log.LogWarning("HealLevelSetButtons failed: " + e.Message);
             }
         }

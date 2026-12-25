@@ -31,6 +31,7 @@ namespace DIYLevelFastInit.ResourceFailures
             }
             catch (Exception error)
             {
+                BackgroundHelp.Later(TextKey.HelpUnavailable);
                 FastInitPlugin.Log.LogError("Resource failure hooks could not be installed: " + error);
                 blocker.Dispose();
                 return null;

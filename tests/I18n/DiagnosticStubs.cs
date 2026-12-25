@@ -56,6 +56,7 @@ namespace DIYLevelFastInit
     {
         internal const string PluginVersion = "test";
         internal static int Refreshes;
+        internal static bool Loading { get; set; }
         internal static void TrySyncReload() { Refreshes++; }
         internal void LogDebug(string message) { }
         internal static readonly FastInitPlugin Log = new();

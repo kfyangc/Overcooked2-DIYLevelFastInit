@@ -128,6 +128,8 @@ namespace DIYLevelFastInit
                         while (_catalogBundles != null && PreviewIsCurrent(request)) yield return null;
                         if (!PreviewIsCurrent(request)) continue;
                         yield return FastInitHost.Guard(LoadPreview(request), "thumbnail " + Path.GetFileName(request.Path));
+                        if (PreviewIsCurrent(request) && request.Image.enabled && request.Image.sprite == null && _previewPath != null)
+                            ResourceFailures.HelpDialog.Hint(TextKey.HelpNoPreview);
                     }
                     finally { _previewLoading = false; }
                 }
@@ -249,6 +251,7 @@ namespace DIYLevelFastInit
                 {
                     request.Image.sprite = full.Value.screenshot;
                     request.Image.gameObject.SetActive(full.Value.screenshot != null);
+                    if (full.Value.screenshot == null) _previewPath = null;
                 }
                 FastInitPlugin.Log.LogInfo("thumbnail ready: " + request.Level.sceneName + " (async, " + timer.ElapsedMilliseconds + " ms elapsed)");
             }

@@ -53,6 +53,24 @@ namespace DIYLevelFastInit
             return result;
         }
 
+        // Check only an unlisted folder, never the regular poll or a valid map's contents.
+        internal static bool LooksLikeMap(DirectoryInfo dir, SetSnapshot snapshot)
+        {
+            if (snapshot == null || snapshot.Files == null) return false;
+            if (snapshot.InfoFileName != null) return true;
+            foreach (FileStamp file in snapshot.Files)
+                if (file.Name.StartsWith("s_", StringComparison.OrdinalIgnoreCase)
+                    || file.Name.Equals("requires.txt", StringComparison.OrdinalIgnoreCase)
+                    || file.Name.Equals("custom_recipes", StringComparison.OrdinalIgnoreCase)) return true;
+            try
+            {
+                foreach (DirectoryInfo child in dir.GetDirectories())
+                    if ((child.Attributes & FileAttributes.ReparsePoint) == 0 && child.GetFiles("info*").Length > 0) return true;
+            }
+            catch (Exception) { }
+            return false;
+        }
+
         internal bool SameAs(LevelDirectorySnapshot other)
         {
             if (other == null || Sets.Count != other.Sets.Count) return false;

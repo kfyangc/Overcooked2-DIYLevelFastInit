@@ -220,6 +220,28 @@ namespace CacheProbe
             Check(failed.Length == 1 && Same(Hash(failed[0]), candidate), "failed output was not retained");
         }
 
+        private static void FailedRecoveryIsReportedOnce()
+        {
+            string source = Raw("failed-recovery", "info_bad");
+            string directory = Path.GetDirectoryName(source);
+            string replacement = Path.Combine(directory, "absent");
+            var commit = typeof(InfoBundleOptimizer).GetMethod("Commit",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            byte[] expected = new byte[32];
+            Check(InfoBundleOptimizer.TakeRecoveryWarning() == null, "verified rollback should not alarm players");
+            bool accepted = (bool)commit.Invoke(null, new object[] {
+                source, replacement, Path.Combine(directory, "no-backup"), new FileInfo(source).Length, expected,
+                0L, expected, directory, null, 0L
+            });
+            string[] warnings = InfoBundleOptimizer.TakeRecoveryWarning();
+            Check(!accepted && warnings != null && warnings.Length == 1 && warnings[0] == source,
+                "unverified recovery must reach the main thread");
+            Check(InfoBundleOptimizer.TakeRecoveryWarning() == null && InfoBundleOptimizer.NeedsRecovery(source),
+                "repeat ticks must not replay the same warning");
+            Check(InfoBundleOptimizer.Optimize(source, null, null) == InfoBundleOptimizer.Result.Failed,
+                "unsafe automatic retry after failed recovery");
+        }
+
         private static void BatchBudgetAndFailure()
         {
             string[] paths = { Lzma("batch1", "info_test"), Lzma("batch2", "s_test"), Lzma("batch3", "custom_recipes") };
@@ -271,6 +293,7 @@ namespace CacheProbe
                 CodecRoundTrip();
                 FastLayoutAndIdempotence();
                 FailedVerificationRollsBack();
+                FailedRecoveryIsReportedOnce();
                 BatchBudgetAndFailure();
                 Console.WriteLine("PASS " + _checks + " synthetic codec, optimizer and scheduler assertions");
                 return 0;

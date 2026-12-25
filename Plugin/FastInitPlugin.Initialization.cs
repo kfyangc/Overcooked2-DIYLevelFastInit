@@ -42,6 +42,7 @@ namespace DIYLevelFastInit
             {
                 _started = false;
                 if (_infoOptimization == null || _infoOptimization.Done) InfoFilesPreparing = false;
+                ResourceFailures.BackgroundHelp.StartupFailed();
                 Log.LogError("FastInit init failed (DIY levels unavailable this attempt): " + e);
             }
             return false;

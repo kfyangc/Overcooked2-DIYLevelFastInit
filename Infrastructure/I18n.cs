@@ -9,7 +9,6 @@ namespace DIYLevelFastInit
     {
         // Common punctuation, list formatting, and fallbacks
         CommonUnknown,
-        CommonListSeparator,
         CommonMoreItemsSuffix,
 
         // Frontend menu and DLC card
@@ -109,7 +108,8 @@ namespace DIYLevelFastInit
 
         // Menu and loading status
         HelpInstall,
-        HelpBack,
+        HelpStale,
+        HelpMenu,
         HelpBusy,
         HelpListError,
         HelpSkipped,
@@ -252,7 +252,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "unknown";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} more)";
 
             t[(int)TextKey.MenuMoreLevels] = "More Levels";
@@ -261,15 +260,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Enjoy extra levels from the community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY level preparing {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY level preparing (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "common asset files {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "common asset files {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Joining the host {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Map files {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Map files {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY info checking {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY info checking {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY levels refreshing";
             t[(int)TextKey.HudLevelsLoading] = "DIY levels loading {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY common optimizing {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY common optimizing {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparing shared maps {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparing shared maps {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY previews caching {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Can't open this level";
@@ -344,7 +343,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "The level could not open. The cause is unclear.";
 
             t[(int)TextKey.HelpInstall] = "Quit. Extract each map pack into its own folder under levels. Install the plug-ins and versions listed by the author, then restart.";
-            t[(int)TextKey.HelpBack] = "Back";
+            t[(int)TextKey.HelpStale] = "Still using the previous map list. Check the version after restarting.";
+            t[(int)TextKey.HelpMenu] = "Reopen More Levels to see the updated list.";
             t[(int)TextKey.HelpBusy] = "Finish the current action, then refresh from the main menu.";
             t[(int)TextKey.HelpListError] = "List update failed. Finish copying the maps and refresh. If it fails again, restart.";
             t[(int)TextKey.HelpSkipped] = "These map packs could not be listed.";
@@ -365,7 +365,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "未知";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（另有 {0} 个）";
 
             t[(int)TextKey.MenuMoreLevels] = "更多关卡";
@@ -374,15 +373,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "游玩来自玩家社区的更多关卡！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 关卡准备中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 关卡准备中（客机）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共享资源包 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共享资源包 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "正在加入房主的关卡 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "地图素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "地图素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 关卡包检查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 关卡包检查中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 关卡列表刷新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 关卡加载中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包优化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包优化中 {0}/{1}：{2}";
+            t[(int)TextKey.HudCommonOptimizing] = "正在准备通用地图素材 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "正在准备通用地图素材 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面缓存中 {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "无法进入这关";
@@ -457,7 +456,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "这次没能打开关卡，暂时没查到原因。";
 
             t[(int)TextKey.HelpInstall] = "退出游戏。把地图包完整解压到 levels 下，每个地图包一个文件夹。插件按作者指定的版本和位置安装，再重开游戏。";
-            t[(int)TextKey.HelpBack] = "返回";
+            t[(int)TextKey.HelpStale] = "仍在用旧列表。请重开游戏后核对地图版本。";
+            t[(int)TextKey.HelpMenu] = "请重新打开「更多关卡」查看更新后的列表。";
             t[(int)TextKey.HelpBusy] = "当前操作结束后，回到主菜单再刷新。";
             t[(int)TextKey.HelpListError] = "列表没能更新。等地图复制完成再刷新，仍失败请重开游戏。";
             t[(int)TextKey.HelpSkipped] = "以下地图包没能加入列表。";
@@ -478,7 +478,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "未知";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（另有 {0} 個）";
 
             t[(int)TextKey.MenuMoreLevels] = "更多關卡";
@@ -487,15 +486,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "遊玩來自玩家社群的更多關卡！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 關卡準備中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 關卡準備中（客機）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共享資源包 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共享資源包 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "正在加入房主的關卡 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "地圖素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "地圖素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 關卡包檢查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 關卡包檢查中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 關卡清單重新整理中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 關卡載入中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包最佳化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包最佳化中 {0}/{1}：{2}";
+            t[(int)TextKey.HudCommonOptimizing] = "正在準備共用地圖素材 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "正在準備共用地圖素材 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面快取中 {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "無法進入這一關";
@@ -570,7 +569,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "這次沒能開啟關卡，暫時沒查到原因。";
 
             t[(int)TextKey.HelpInstall] = "退出遊戲。將地圖包完整解壓縮到 levels 下，每包一個資料夾。按作者指定的版本與位置安裝插件，再重開遊戲。";
-            t[(int)TextKey.HelpBack] = "返回";
+            t[(int)TextKey.HelpStale] = "仍在使用舊清單。請重開遊戲後核對地圖版本。";
+            t[(int)TextKey.HelpMenu] = "請重新開啟「更多關卡」查看更新後的清單。";
             t[(int)TextKey.HelpBusy] = "目前操作結束後，回到主選單再重新整理。";
             t[(int)TextKey.HelpListError] = "清單更新失敗。等地圖複製完成再重新整理，仍失敗請重開遊戲。";
             t[(int)TextKey.HelpSkipped] = "以下地圖包未能加入清單。";
@@ -591,7 +591,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "不明";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（他 {0} 件）";
 
             t[(int)TextKey.MenuMoreLevels] = "追加ステージ";
@@ -600,15 +599,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "コミュニティ制作の追加ステージを楽しもう！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY ステージ準備中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY ステージ準備中（クライアント）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共有アセット {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共有アセット {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "ホストのステージに参加中 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "マップ素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "マップ素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY バンドル確認中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY バンドル確認中 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY ステージ一覧を更新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY ステージ読み込み中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共有バンドル最適化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共有バンドル最適化中 {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "共通のマップ素材を準備中 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "共通のマップ素材を準備中 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY プレビューキャッシュ中 {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "このステージを開けません";
@@ -683,7 +682,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "ステージを開けません。原因は不明です。";
 
             t[(int)TextKey.HelpInstall] = "ゲームを終了し、levels 内にパックごとにフォルダーを作って展開してください。作者指定のプラグインを指定の場所に入れ、再起動します。";
-            t[(int)TextKey.HelpBack] = "戻る";
+            t[(int)TextKey.HelpStale] = "以前の一覧を使用中です。再起動後にマップのバージョンを確認してください。";
+            t[(int)TextKey.HelpMenu] = "ステージ一覧を開き直して確認してください。";
             t[(int)TextKey.HelpBusy] = "操作を終えてメインメニューから更新してください。";
             t[(int)TextKey.HelpListError] = "更新できません。マップのコピー後に更新し、直らなければ再起動してください。";
             t[(int)TextKey.HelpSkipped] = "次のマップパックを一覧に追加できませんでした。";
@@ -704,7 +704,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "알 수 없음";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (외 {0}개)";
 
             t[(int)TextKey.MenuMoreLevels] = "추가 레벨";
@@ -713,15 +712,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "커뮤니티가 만든 추가 레벨을 즐겨보세요!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 레벨 준비 중 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 레벨 준비 중 (클라이언트) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "공유 에셋 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "공유 에셋 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "방장 스테이지에 참가 중 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "맵 파일 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "맵 파일 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 번들 확인 중 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 번들 확인 중 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 레벨 새로고침 중";
             t[(int)TextKey.HudLevelsLoading] = "DIY 레벨 로딩 중 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 공유 번들 최적화 중 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 공유 번들 최적화 중 {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "공용 맵 파일 준비 중 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "공용 맵 파일 준비 중 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 미리보기 캐시 중 {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "이 스테이지를 열 수 없습니다";
@@ -796,7 +795,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "스테이지를 열 수 없습니다. 원인은 아직 알 수 없습니다.";
 
             t[(int)TextKey.HelpInstall] = "게임을 끄고 levels 아래 팩별로 폴더를 만들어 압축을 푸세요. 안내된 버전과 위치에 플러그인을 설치하고 다시 시작하세요.";
-            t[(int)TextKey.HelpBack] = "뒤로";
+            t[(int)TextKey.HelpStale] = "이전 목록을 사용 중입니다. 다시 시작하고 맵 버전을 확인하세요.";
+            t[(int)TextKey.HelpMenu] = "스테이지 목록을 다시 열어 확인하세요.";
             t[(int)TextKey.HelpBusy] = "현재 작업을 마친 뒤 메인 메뉴에서 새로 고치세요.";
             t[(int)TextKey.HelpListError] = "갱신 실패. 맵 복사가 끝나면 새로 고치세요. 계속 실패하면 게임을 다시 시작하세요.";
             t[(int)TextKey.HelpSkipped] = "목록에 추가하지 못한 맵 팩입니다.";
@@ -817,7 +817,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "inconnu";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} autres)";
 
             t[(int)TextKey.MenuMoreLevels] = "Plus de niveaux";
@@ -826,15 +825,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Profitez de niveaux créés par la communauté !";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY préparation du niveau {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY préparation (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "packs communs {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "packs communs {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Connexion à l’hôte {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Fichiers de carte {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Fichiers de carte {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY vérification {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY vérification {0}/{1} : {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualisation des niveaux";
             t[(int)TextKey.HudLevelsLoading] = "DIY chargement des niveaux {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optimisation common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimisation common {0}/{1} : {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Préparation des cartes {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Préparation des cartes {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache des aperçus {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Niveau inaccessible";
@@ -909,7 +908,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Impossible d’ouvrir le niveau. Cause inconnue.";
 
             t[(int)TextKey.HelpInstall] = "Quittez. Décompressez chaque pack dans son propre dossier sous levels. Installez les versions et extensions aux emplacements indiqués puis relancez.";
-            t[(int)TextKey.HelpBack] = "Retour";
+            t[(int)TextKey.HelpStale] = "Ancienne liste conservée. Vérifiez la version de la carte après le redémarrage.";
+            t[(int)TextKey.HelpMenu] = "Rouvrez la liste des niveaux pour voir les changements.";
             t[(int)TextKey.HelpBusy] = "Terminez l’action puis actualisez depuis le menu principal.";
             t[(int)TextKey.HelpListError] = "Échec de l’actualisation. Réessayez après la copie des cartes. Si besoin, relancez.";
             t[(int)TextKey.HelpSkipped] = "Packs absents de la liste";
@@ -930,7 +930,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "sconosciuto";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} altri)";
 
             t[(int)TextKey.MenuMoreLevels] = "Altri livelli";
@@ -939,15 +938,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Divertiti con livelli extra creati dalla community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparazione livello {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparazione (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "pacchetti comuni {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "pacchetti comuni {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Connessione all’host {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "File della mappa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "File della mappa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY controllo {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY controllo {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY aggiornamento livelli";
             t[(int)TextKey.HudLevelsLoading] = "DIY caricamento livelli {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY ottimizzazione common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY ottimizzazione common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparazione delle mappe {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparazione delle mappe {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache anteprime {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Livello non disponibile";
@@ -1022,7 +1021,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Impossibile aprire il livello. Causa sconosciuta.";
 
             t[(int)TextKey.HelpInstall] = "Esci. Estrai ogni pacchetto in una cartella separata sotto levels. Installa le versioni dei plugin nei percorsi indicati e riavvia.";
-            t[(int)TextKey.HelpBack] = "Indietro";
+            t[(int)TextKey.HelpStale] = "È ancora in uso l’elenco precedente. Riavvia e verifica la versione della mappa.";
+            t[(int)TextKey.HelpMenu] = "Riapri l’elenco dei livelli per vedere le modifiche.";
             t[(int)TextKey.HelpBusy] = "Termina l’operazione e aggiorna dal menu principale.";
             t[(int)TextKey.HelpListError] = "Elenco non aggiornato. Riprova dopo la copia. Se necessario riavvia.";
             t[(int)TextKey.HelpSkipped] = "Pacchetti non aggiunti all’elenco";
@@ -1043,7 +1043,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "unbekannt";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} weitere)";
 
             t[(int)TextKey.MenuMoreLevels] = "Mehr Level";
@@ -1052,15 +1051,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Spiele zusätzliche Level aus der Community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY Level wird vorbereitet {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY Level wird vorbereitet (Client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "gemeinsame Pakete {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "gemeinsame Pakete {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Beitritt zum Gastgeber {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Kartendateien {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Kartendateien {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY Pakete prüfen {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY Pakete prüfen {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY Level aktualisieren";
             t[(int)TextKey.HudLevelsLoading] = "DIY Level laden {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY Common optimieren {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY Common optimieren {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Kartendaten vorbereiten {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Kartendaten vorbereiten {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY Vorschauen cachen {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Level nicht verfügbar";
@@ -1135,7 +1134,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Level lässt sich nicht öffnen. Ursache unklar.";
 
             t[(int)TextKey.HelpInstall] = "Beende das Spiel. Entpacke jedes Paket in einen eigenen Ordner unter levels. Installiere die angegebenen Plug-in-Versionen am vorgesehenen Ort und starte neu.";
-            t[(int)TextKey.HelpBack] = "Zurück";
+            t[(int)TextKey.HelpStale] = "Alte Liste weiterhin in Gebrauch. Prüfe die Kartenversion nach dem Neustart.";
+            t[(int)TextKey.HelpMenu] = "Öffne die Levelliste erneut, um Änderungen zu sehen.";
             t[(int)TextKey.HelpBusy] = "Schließe den Vorgang ab und aktualisiere im Hauptmenü.";
             t[(int)TextKey.HelpListError] = "Aktualisierung fehlgeschlagen. Nach dem Kopieren erneut versuchen, bei Bedarf neu starten.";
             t[(int)TextKey.HelpSkipped] = "Diese Kartenpakete fehlen in der Liste";
@@ -1156,7 +1156,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "desconocido";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} más)";
 
             t[(int)TextKey.MenuMoreLevels] = "Más niveles";
@@ -1165,15 +1164,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "¡Disfruta de niveles extra de la comunidad!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparando nivel {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparando (cliente) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "paquetes comunes {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "paquetes comunes {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Uniéndose al anfitrión {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Archivos del mapa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Archivos del mapa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY comprobando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY comprobando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualizando niveles";
             t[(int)TextKey.HudLevelsLoading] = "DIY cargando niveles {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optimizando common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimizando common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparando mapas {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparando mapas {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY caché de vistas previas {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "No se puede abrir el nivel";
@@ -1248,7 +1247,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "No se pudo abrir el nivel. Se desconoce la causa.";
 
             t[(int)TextKey.HelpInstall] = "Cierra el juego. Extrae cada paquete en su propia carpeta dentro de levels. Instala las versiones indicadas en las carpetas del autor y reinicia.";
-            t[(int)TextKey.HelpBack] = "Volver";
+            t[(int)TextKey.HelpStale] = "Se mantiene la lista anterior. Reinicia y comprueba la versión del mapa.";
+            t[(int)TextKey.HelpMenu] = "Vuelve a abrir la lista de niveles para ver los cambios.";
             t[(int)TextKey.HelpBusy] = "Termina la acción y actualiza desde el menú principal.";
             t[(int)TextKey.HelpListError] = "Error al actualizar. Reintenta tras la copia y reinicia si persiste.";
             t[(int)TextKey.HelpSkipped] = "Estos paquetes no se añadieron a la lista";
@@ -1269,7 +1269,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "неизвестно";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (и ещё {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Больше уровней";
@@ -1278,15 +1277,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Играйте в дополнительные уровни от сообщества!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY подготовка уровня {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY подготовка (клиент) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "общие пакеты {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "общие пакеты {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Вход в игру хозяина {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Файлы карты {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Файлы карты {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY проверка {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY проверка {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY обновление уровней";
             t[(int)TextKey.HudLevelsLoading] = "DIY загрузка уровней {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY оптимизация common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY оптимизация common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Подготовка данных карт {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Подготовка данных карт {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY кэш обложек {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Не удалось открыть уровень";
@@ -1361,7 +1360,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Уровень не открылся. Причина пока неизвестна.";
 
             t[(int)TextKey.HelpInstall] = "Выйдите. Распакуйте каждый набор в отдельную папку внутри levels. Установите указанные версии плагинов по инструкции и перезапустите игру.";
-            t[(int)TextKey.HelpBack] = "Назад";
+            t[(int)TextKey.HelpStale] = "Используется старый список. После перезапуска проверьте версию карты.";
+            t[(int)TextKey.HelpMenu] = "Откройте список уровней заново, чтобы увидеть изменения.";
             t[(int)TextKey.HelpBusy] = "Завершите действие и обновите список в главном меню.";
             t[(int)TextKey.HelpListError] = "Ошибка обновления. Повторите после копирования. Если не помогло, перезапустите игру.";
             t[(int)TextKey.HelpSkipped] = "Эти наборы не попали в список";
@@ -1382,7 +1382,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "nieznany";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} więcej)";
 
             t[(int)TextKey.MenuMoreLevels] = "Więcej poziomów";
@@ -1391,15 +1390,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Graj w dodatkowe poziomy od społeczności!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY przygotowanie poziomu {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY przygotowanie (klient) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "wspólne pakiety {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "wspólne pakiety {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Dołączanie do gospodarza {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Pliki mapy {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Pliki mapy {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY sprawdzanie {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY sprawdzanie {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY odświeżanie poziomów";
             t[(int)TextKey.HudLevelsLoading] = "DIY ładowanie poziomów {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optymalizacja common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optymalizacja common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Przygotowywanie map {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Przygotowywanie map {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY buforowanie podglądów {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Nie można otworzyć poziomu";
@@ -1474,7 +1473,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Nie udało się otworzyć poziomu. Przyczyna nieznana.";
 
             t[(int)TextKey.HelpInstall] = "Zamknij grę. Wypakuj każdy pakiet do osobnego folderu w levels. Zainstaluj wskazane wersje wtyczek zgodnie z instrukcją i uruchom grę.";
-            t[(int)TextKey.HelpBack] = "Wróć";
+            t[(int)TextKey.HelpStale] = "Nadal używana jest stara lista. Po ponownym uruchomieniu sprawdź wersję mapy.";
+            t[(int)TextKey.HelpMenu] = "Otwórz ponownie listę poziomów, aby zobaczyć zmiany.";
             t[(int)TextKey.HelpBusy] = "Zakończ bieżącą czynność i odśwież z menu głównego.";
             t[(int)TextKey.HelpListError] = "Błąd odświeżania. Spróbuj po kopiowaniu. W razie potrzeby uruchom grę ponownie.";
             t[(int)TextKey.HelpSkipped] = "Tych pakietów nie dodano do listy";
@@ -1495,7 +1495,6 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "desconhecido";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} mais)";
 
             t[(int)TextKey.MenuMoreLevels] = "Mais fases";
@@ -1504,15 +1503,15 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Curta fases extras criadas pela comunidade!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparando fase {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparando (cliente) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "pacotes comuns {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "pacotes comuns {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Entrando na fase do anfitrião {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Arquivos do mapa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Arquivos do mapa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY verificando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY verificando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY atualizando fases";
             t[(int)TextKey.HudLevelsLoading] = "DIY carregando fases {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY otimizando common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY otimizando common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparando mapas {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparando mapas {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache de capas {0}/{1}";
 
             t[(int)TextKey.HelpLevel] = "Não foi possível abrir a fase";
@@ -1587,7 +1586,8 @@ namespace DIYLevelFastInit
             t[(int)TextKey.HelpUnknown] = "Não foi possível abrir a fase. A causa ainda é desconhecida.";
 
             t[(int)TextKey.HelpInstall] = "Feche o jogo. Extraia cada pacote em uma pasta própria dentro de levels. Instale as versões dos plugins nos locais indicados e reinicie.";
-            t[(int)TextKey.HelpBack] = "Voltar";
+            t[(int)TextKey.HelpStale] = "A lista anterior continua em uso. Reinicie e verifique a versão do mapa.";
+            t[(int)TextKey.HelpMenu] = "Abra a lista de fases de novo para ver as mudanças.";
             t[(int)TextKey.HelpBusy] = "Termine a ação e atualize pelo menu principal.";
             t[(int)TextKey.HelpListError] = "Falha ao atualizar. Tente após a cópia. Se necessário, reinicie o jogo.";
             t[(int)TextKey.HelpSkipped] = "Estes pacotes não entraram na lista";

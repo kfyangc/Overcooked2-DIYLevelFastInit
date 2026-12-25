@@ -50,6 +50,7 @@ internal static class I18nRegression
         VerifyLanguageResolutionAndFallback();
         VerifyPreparationFailureFormattingAcrossLanguages();
         VerifyHelpDialogs();
+        VerifyBackgroundHelp();
         Console.WriteLine("I18nRegression PASSED (" + _assertions + " assertions)");
         return 0;
     }
@@ -311,6 +312,49 @@ internal static class I18nRegression
         HelpDialog.Show(dialog, save, null);
         Assert(GUIUtility.Buffer.Contains("无需删除存档") && !GUIUtility.Buffer.Contains("Exception"), "save advice");
         PreparationFailureNotice.ResetForShutdown();
+        I18n.LanguageOverride = null;
+    }
+    private static void VerifyBackgroundHelp()
+    {
+        I18n.LanguageOverride = SupportedLanguages.Chinese;
+        int writes = GUIUtility.Writes;
+        var dialog = new T17DialogBox();
+        T17DialogBoxManager.Next = dialog;
+        var missing = new List<string> { Path.Combine(AppContext.BaseDirectory, "map1"), Path.Combine(AppContext.BaseDirectory, "map2") };
+        var empty = new List<string>();
+        BackgroundHelp.Scanned(missing, empty, false);
+        PseudoPrefabManager.isInCustomLevel = true;
+        BackgroundHelp.Tick();
+        Assert(GUIUtility.Writes == writes, "no background clipboard writes while playing");
+        PseudoPrefabManager.isInCustomLevel = false;
+        Time.unscaledTime++;
+        BackgroundHelp.Tick();
+        Assert(dialog.IsActive && GUIUtility.Writes == ++writes && GUIUtility.Buffer.Contains("map1")
+            && GUIUtility.Buffer.Contains("map2") && !GUIUtility.Buffer.Contains(AppContext.BaseDirectory), "one complete relative list");
+        dialog.IsActive = false;
+        Time.unscaledTime++;
+        BackgroundHelp.Scanned(missing, empty, false);
+        BackgroundHelp.Tick();
+        Assert(GUIUtility.Writes == writes, "auto refresh does not repeat identical alerts");
+        BackgroundHelp.Scanned(missing, empty, true);
+        InfoBundleOptimizer.Recovery = new[] { Path.Combine(AppContext.BaseDirectory, "map1", "info_bad") };
+        Time.unscaledTime++;
+        BackgroundHelp.Tick();
+        Assert(GUIUtility.Writes == ++writes && GUIUtility.Buffer.Contains("备份") && !GUIUtility.Buffer.Contains("解压"),
+            "preserve recovery files before any generic reinstall advice");
+        dialog.IsActive = false;
+        Time.unscaledTime++;
+        BackgroundHelp.Tick();
+        Assert(GUIUtility.Writes == writes, "no conflicting catalog warning after recovery");
+        BackgroundHelp.WatchConnection(true);
+        ClientLoadGate.Tracing = true;
+        DisconnectionHandler.SessionConnectionLostEvent();
+        Time.unscaledTime++;
+        BackgroundHelp.Tick();
+        Assert(GUIUtility.Writes == writes && HelpDialog.Status.Contains("联机"), "real disconnect is a non-blocking hint");
+        BackgroundHelp.WatchConnection(false);
+        Assert(DisconnectionHandler.SessionConnectionLostEvent == null, "disconnect callback removed");
+        BackgroundHelp.Reset();
         I18n.LanguageOverride = null;
     }
 }

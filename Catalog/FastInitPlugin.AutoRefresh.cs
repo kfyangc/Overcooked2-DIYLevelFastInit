@@ -33,11 +33,17 @@ namespace DIYLevelFastInit
                 {
                     _directoryChanged = _refreshRetry || !snapshot.SameAs(_observedDirectory);
                     _directoryScanFailed = false;
+                    _scanWarningShown = false;
                 }
                 else if (!_directoryScanFailed)
                 {
                     _directoryScanFailed = true;
                     Log.LogWarning("directory poll failed; keeping catalog and retrying: " + error);
+                }
+                else if (!_scanWarningShown && CanRefreshDirectory())
+                {
+                    _scanWarningShown = true;
+                    ResourceFailures.HelpDialog.Hint(TextKey.HelpListError);
                 }
             }
             if (!_directoryChanged || Time.realtimeSinceStartup < _nextAutomaticSync) return;

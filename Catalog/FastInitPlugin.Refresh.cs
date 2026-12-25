@@ -19,48 +19,58 @@ namespace DIYLevelFastInit
             if (Loading)
             {
                 Log.LogInfo("sync skipped: initial load or previous sync still running");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpRefreshing);
                 return;
             }
             if (WLoaderInterop.IsConvertingSharedBundles)
             {
                 Log.LogInfo("sync skipped: shared common bundles are still optimizing");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpOptimizing);
                 return;
             }
             if (!DIYLevelAssetBundleManager.IsInitialized)
             {
                 Log.LogInfo("sync skipped: DIY level manager not initialized");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpListError);
                 return;
             }
             if (PseudoPrefabManager.isInCustomLevel)
             {
                 Log.LogInfo("sync skipped: inside a DIY level");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpBusy);
                 return;
             }
             if (OnDemandResources.IsTransitioning)
             {
                 Log.LogInfo("sync skipped: a DIY level load is in progress");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpBusy);
                 return;
             }
             if (OnDemandResources.HasDiySaveSelection || LoadingScreenFlow.IsLoading)
             {
                 Log.LogInfo("sync skipped: save selection or scene loading is active");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpBusy);
                 return;
             }
             // Sessions can linger in the frontend; PrepareLevel replaces stale directories.
             if (GameObject.Find("/Frontend/FrontendParent/FrontendRootMenu") == null)
             {
                 Log.LogInfo("sync skipped: not in the frontend scene");
+                ResourceFailures.HelpDialog.Hint(TextKey.HelpBusy);
                 return;
             }
-            Instance.StartCoroutine(FastInitHost.Guard(Instance.SyncRoutine(), "catalog sync"));
+            Instance.StartCoroutine(FastInitHost.Guard(Instance.SyncRoutine(true), "catalog sync"));
         }
 
-        private IEnumerator SyncRoutine()
+        private IEnumerator SyncRoutine(bool manual = false)
         {
             Loading = true;
             Syncing = true;
             QuietDirectoryRefresh = true;
             bool completed = false;
+            bool scanFinished = false;
+            List<string> missingInfo = new List<string>();
+            List<string> unreadable = new List<string>();
             try
             {
                 Log.LogInfo("sync started");
@@ -97,6 +107,7 @@ namespace DIYLevelFastInit
                         if (snap.InfoFileName == null)
                         {
                             Log.LogWarning("sync: missing info file: " + dir.Name);
+                            if (LevelDirectorySnapshot.LooksLikeMap(dir, snap)) missingInfo.Add(dir.FullName);
                             continue;
                         }
                         SetSnapshot old;
@@ -171,6 +182,7 @@ namespace DIYLevelFastInit
                     catch (Exception e)
                     {
                         failed++;
+                        if (manual || !_refreshRetry) ResourceFailures.HelpDialog.Hint(TextKey.HelpListError);
                         Log.LogWarning("sync: unload failed for [" + key + "]: " + e.Message);
                     }
                 }
@@ -187,6 +199,7 @@ namespace DIYLevelFastInit
                     else
                     {
                         failed++;
+                        if (manual || !_refreshRetry) ResourceFailures.HelpDialog.Hint(TextKey.HelpStale, dir.Name);
                     }
                 }
                 foreach (DirectoryInfo dir in contentChanged)
@@ -206,6 +219,7 @@ namespace DIYLevelFastInit
                     catch (Exception e)
                     {
                         failed++;
+                        if (manual || !_refreshRetry) ResourceFailures.HelpDialog.Hint(TextKey.HelpListError);
                         Log.LogWarning("sync: content sweep of [" + dir.Name + "] failed: " + e.Message);
                     }
                 }
@@ -222,6 +236,7 @@ namespace DIYLevelFastInit
                     else
                     {
                         failed++;
+                        unreadable.Add(dir.FullName);
                     }
                 }
                 try
@@ -247,6 +262,8 @@ namespace DIYLevelFastInit
                     HealLevelSetButtons();
                     ResetArcadeMenu();
                 }
+                scanFinished = true;
+                ResourceFailures.BackgroundHelp.Scanned(missingInfo, unreadable, manual);
                 if (conversionFailed.Value)
                 {
                     failed++;
@@ -278,6 +295,7 @@ namespace DIYLevelFastInit
             {
                 if (!completed)
                 {
+                    if (manual && !scanFinished && !_destroying) ResourceFailures.HelpDialog.Hint(TextKey.HelpListError);
                     _refreshRetry = true;
                     _directoryChanged = true;
                 }

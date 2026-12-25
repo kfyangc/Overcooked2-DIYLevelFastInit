@@ -187,7 +187,7 @@ namespace DIYLevelFastInit
             FastInitPlugin.Log.LogInfo("DIY client save acknowledgement repeated for an already confirmed choice");
         }
 
-        private static bool Tracing { get { return _traceClock != null && _traceClock.ElapsedMilliseconds < 120000; } }
+        internal static bool Tracing { get { return _traceClock != null && _traceClock.ElapsedMilliseconds < 120000; } }
 
         private static void DisconnectionTracePrefix(MethodBase __originalMethod)
         {

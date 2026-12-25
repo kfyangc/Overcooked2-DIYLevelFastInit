@@ -72,6 +72,7 @@ namespace DIYLevelFastInit
             }
             if (frontend)
             {
+                ResourceFailures.BackgroundHelp.ReturnedToMenu();
                 ClientLoadGate.Cancel("frontend scene loaded");
                 _selectionFrame = -1;
             }

@@ -12,6 +12,7 @@
     <Compile Include="../ResourceFailures/PreparationFailure.cs" />
     <Compile Include="../ResourceFailures/PlayerHelp.cs" />
     <Compile Include="../ResourceFailures/HelpDialog.cs" />
+    <Compile Include="../ResourceFailures/BackgroundHelp.cs" />
     <Compile Include="../ResourceFailures/PreparationFailureNotice.cs" />
   </ItemGroup>
 </Project>

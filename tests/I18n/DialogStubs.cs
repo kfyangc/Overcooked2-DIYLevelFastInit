@@ -27,6 +27,7 @@ namespace LevelEditorStub
 }
 namespace OC2DIYLevel
 {
+    internal static class PseudoPrefabManager { public static bool isInCustomLevel { get; set; } }
     internal static class DIYLevelAssetBundleManager { public static List<KeyValuePair<string, LevelSetInfoSO>> levelSetInfos = new(); }
 }
 namespace OC2DIYLevel.Extension
@@ -44,7 +45,8 @@ namespace Team17.Online
 }
 namespace UnityEngine
 {
-    internal static class Time { internal static float unscaledTime => 1; }
+    internal static class GameObject { public static object Find(string name) => typeof(GameObject); }
+    internal static class Time { internal static float unscaledTime = 1; }
     internal static class GUIUtility
     {
         internal static int Writes;
@@ -89,6 +91,7 @@ internal class T17DialogBox
 internal static class T17DialogBoxManager
 {
     internal static object Instance => typeof(T17DialogBoxManager);
+    internal static bool HasAnyOpenDialogs() => Next != null && Next.IsActive;
     internal static T17DialogBox Next;
     internal static T17DialogBox GetDialog(bool solo) => Next;
 }
@@ -104,5 +107,28 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static void Info(params string[] args) { }
         internal static void Warning(params string[] args) { }
         internal static void Error(params string[] args) => throw new Exception(string.Join(" ", args));
+    }
+}
+
+internal static class LoadingScreenFlow { internal static bool IsLoading { get; set; } }
+internal static class DisconnectionHandler { public static Action SessionConnectionLostEvent = null; }
+
+namespace DIYLevelFastInit
+{
+    internal static class ClientLoadGate { internal static bool Tracing { get; set; } }
+    internal static class OnDemandResources
+    {
+        internal static bool HasDiySaveSelection { get; set; }
+        internal static bool IsTransitioning { get; set; }
+    }
+    internal static class InfoBundleOptimizer
+    {
+        internal static string[] Recovery;
+        internal static string[] TakeRecoveryWarning()
+        {
+            var result = Recovery;
+            Recovery = null;
+            return result;
+        }
     }
 }

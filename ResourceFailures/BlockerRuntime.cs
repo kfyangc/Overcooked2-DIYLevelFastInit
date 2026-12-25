@@ -70,7 +70,11 @@ namespace DIYLevelFastInit.ResourceFailures
                     BlockerLog.Info("UI", "CLOSE", "closed failed DIYLevel save dialog instance=" + dialog.GetInstanceID());
                 }
             }
-            catch (Exception ex) { BlockerLog.Error("UI", "CLOSE_FAILED", ex.ToString()); }
+            catch (Exception ex)
+            {
+                HelpDialog.Hint(TextKey.HelpUnavailable);
+                BlockerLog.Error("UI", "CLOSE_FAILED", ex.ToString());
+            }
         }
 
         private static void CapForceCloseWatch()
@@ -151,7 +155,15 @@ namespace DIYLevelFastInit.ResourceFailures
                 popupShown = true;
                 BlockerLog.Info("Popup", "QUEUED", "native failure dialog queued for level=" + info.LevelName);
             }
-            catch (Exception ex) { BlockerLog.Error("Popup", "FAILED", ex.ToString()); }
+            catch (Exception ex)
+            {
+                if (!popupWaitLogged)
+                {
+                    HelpDialog.Hint(TextKey.HelpUnavailable);
+                    BlockerLog.Error("Popup", "FAILED", ex.ToString());
+                    popupWaitLogged = true;
+                }
+            }
         }
 
         private static void ConfirmFailure(FailureInfo info, int generation)

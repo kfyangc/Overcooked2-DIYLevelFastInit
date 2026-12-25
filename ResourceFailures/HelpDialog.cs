@@ -19,9 +19,9 @@ namespace DIYLevelFastInit.ResourceFailures
         private static float statusUntil;
 
         internal static string Status { get { return status != null && Time.unscaledTime < statusUntil ? status : null; } }
-        internal static void Hint(TextKey key)
+        internal static void Hint(TextKey key, string name = null)
         {
-            status = I18n.Get(key);
+            status = Join(PlayerHelp.Label(name, 36), I18n.Get(key));
             statusUntil = Time.unscaledTime + 6f;
         }
 

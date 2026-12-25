@@ -43,6 +43,7 @@ namespace DIYLevelFastInit
                         string prepScene;
                         if (ResourceFailures.PreparationFailureNotice.TryExtractGuardScene(what, out prepScene))
                             ResourceFailures.PreparationFailureNotice.ReportException(prepScene, failure);
+                        else if (what == "initial catalog load") ResourceFailures.BackgroundHelp.StartupFailed();
                         FastInitPlugin.Log.LogError(what + " failed: " + failure);
                         yield break;
                     }
@@ -114,6 +115,7 @@ namespace DIYLevelFastInit
             {
                 if (Time.realtimeSinceStartup - start > AsyncTimeoutSeconds)
                 {
+                    if (OnDemandResources.LevelLoadProgress != null) ResourceFailures.HelpDialog.Hint(TextKey.HelpLoading);
                     FastInitPlugin.Log.LogWarning(what + ": async still pending after " + AsyncTimeoutSeconds + "s; waiting without a duplicate request");
                     start = Time.realtimeSinceStartup;
                 }
@@ -200,6 +202,7 @@ namespace DIYLevelFastInit
                     while (!scan.Done) yield return null;
                     if (scan.Cancelled) yield break;
                     foreach (string warning in scan.Warnings) FastInitPlugin.Log.LogWarning(warning);
+                    if (scan.Failed) ResourceFailures.BackgroundHelp.Later(TextKey.HelpListError);
                     scannedSets = scan.Sets;
                     FastInitPlugin.Log.LogInfo("startup catalog scan: " + scannedSets.Length + " sets, "
                         + scan.TotalBundleFiles + " bundles, scanMs=" + StartupTimings.Ms(scan.TotalScanMs)
@@ -220,6 +223,8 @@ namespace DIYLevelFastInit
                 FastInitPlugin.InfoOptimizationDone = 0;
                 FastInitPlugin.InfoFilesPreparing = false;
                 Dictionary<string, int> publishedIndex = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                List<string> missingInfo = new List<string>();
+                List<string> unreadable = new List<string>();
                 int sets = 0;
                 bool menuDirty = false;
                 bool menuNeedsHeal = false;
@@ -308,7 +313,12 @@ namespace DIYLevelFastInit
                                 "catalog " + dir.Name);
                         }
                         timings.Add(dir.Name, load);
-                        if (load.So == null) continue;
+                        if (load.So == null)
+                        {
+                            if (scanned.ListingFailed || scanned.InfoFile != null) unreadable.Add(dir.FullName);
+                            else if (scanned.UnlistedMap) missingInfo.Add(dir.FullName);
+                            continue;
+                        }
                         // Insert at the directory-order position; quick sets append while
                         // slow sets slot in before already-published later directories.
                         List<KeyValuePair<string, LevelSetInfoSO>> infos = DIYLevelAssetBundleManager.levelSetInfos;
@@ -380,6 +390,7 @@ namespace DIYLevelFastInit
                 {
                     FastInitPlugin.Log.LogDebug("AddUI refresh skipped: " + e.Message);
                 }
+                ResourceFailures.BackgroundHelp.Scanned(missingInfo, unreadable, false);
                 complete = true;
             }
             finally

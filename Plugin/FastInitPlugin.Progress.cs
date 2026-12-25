@@ -60,6 +60,13 @@ namespace DIYLevelFastInit
                 GUIContent content = new GUIContent(text);
                 float width = Math.Min(Screen.width - 16f, _progressStyle.CalcSize(content).x + 12f);
                 if (width > rect.width) rect = new Rect(Screen.width - width - 6f, rect.y, width, rect.height);
+                _progressStyle.wordWrap = hint != null;
+                if (_progressStyle.wordWrap)
+                {
+                    rect.width = Mathf.Min(rect.width, Screen.width * 0.65f);
+                    rect.x = Screen.width - rect.width - 6f;
+                    rect.height = Mathf.Max(rect.height, _progressStyle.CalcHeight(content, rect.width) + 6f);
+                }
                 _progressStyle.normal.textColor = Color.black;
                 GUI.Label(new Rect(rect.x + 2f, rect.y + 2f, rect.width, rect.height), content, _progressStyle);
                 _progressStyle.normal.textColor = Color.white;
