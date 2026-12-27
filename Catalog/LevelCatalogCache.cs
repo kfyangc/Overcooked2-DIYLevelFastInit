@@ -132,10 +132,10 @@ namespace DIYLevelFastInit
             {
                 SetMetadata data = new SetMetadata
                 {
-                    schema = 2, directory = dir.FullName, infoFile = file.Name,
+                    directory = dir.FullName, infoFile = file.Name,
                     length = file.Length, modified = file.LastWriteTimeUtc.Ticks,
                     name = full.name, levelSetName = full.levelSetName, levelSetNameZH = full.levelSetNameZH,
-                    author = full.author, uid = full.uid, version = full.version,
+                    author = full.author, uid = full.uid, baseUID = SetBaseUid.Read(full), version = full.version,
                     levels = new LevelMetadata[full.levelInfos.Length]
                 };
                 for (int i = 0; i < data.levels.Length; i++)
@@ -206,6 +206,7 @@ namespace DIYLevelFastInit
             WriteText(writer, data.levelSetNameZH);
             WriteText(writer, data.author);
             WriteText(writer, data.uid);
+            if (data.schema == SetMetadata.CurrentSchema) WriteText(writer, data.baseUID);
             WriteText(writer, data.version);
             writer.Write(data.levels.Length);
             foreach (LevelMetadata level in data.levels)
@@ -240,10 +241,12 @@ namespace DIYLevelFastInit
 
         internal static SetMetadata ReadDataBody(BinaryReader reader)
         {
-            if (reader.ReadInt32() != 0x32434944 || reader.ReadInt32() != 2)
-                throw new IOException("Unsupported catalog format");
-            SetMetadata data = new SetMetadata();
-            data.schema = 2;
+            if (reader.ReadInt32() != 0x32434944) throw new IOException("Unsupported catalog format");
+            // Consume old records to preserve the surrounding index and its fast-file stamps.
+            // IsValid rejects those records so each source is read once for its stable ID.
+            int schema = reader.ReadInt32();
+            if (schema != 2 && schema != SetMetadata.CurrentSchema) throw new IOException("Unsupported catalog format");
+            SetMetadata data = new SetMetadata { schema = schema };
             data.directory = ReadText(reader);
             data.infoFile = ReadText(reader);
             data.length = reader.ReadInt64();
@@ -253,6 +256,7 @@ namespace DIYLevelFastInit
             data.levelSetNameZH = ReadText(reader);
             data.author = ReadText(reader);
             data.uid = ReadText(reader);
+            if (schema == SetMetadata.CurrentSchema) data.baseUID = ReadText(reader);
             data.version = ReadText(reader);
             data.levels = new LevelMetadata[ReadCount(reader)];
             for (int i = 0; i < data.levels.Length; i++)

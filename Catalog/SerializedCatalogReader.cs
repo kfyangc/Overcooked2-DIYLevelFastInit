@@ -50,6 +50,10 @@ namespace DIYLevelFastInit
             { "author", Kind.Text }, { "uid", Kind.Text }, { "version", Kind.Text }, { "levelInfos", Kind.Pointers },
             { "m_Script", Kind.Pointer }
         };
+        private static readonly Dictionary<string, Kind> SetFieldsWithBaseUid = new Dictionary<string, Kind>(SetFields)
+        {
+            { "baseUID", Kind.Text }
+        };
         private static readonly Dictionary<string, Kind> LevelFields = new Dictionary<string, Kind>
         {
             { "m_Name", Kind.Text }, { "levelName", Kind.Text }, { "levelNameZH", Kind.Text }, { "sceneName", Kind.Text },
@@ -129,7 +133,6 @@ namespace DIYLevelFastInit
             FileInfo current = new FileInfo(file.FullName);
             if (current.Length != length || current.LastWriteTimeUtc.Ticks != modified) throw new IOException("Catalog source changed during metadata read");
             if (result == null) throw new IOException("No supported LevelSetInfo in catalog source");
-            result.schema = 2;
             result.directory = dir.FullName;
             result.infoFile = file.Name;
             result.length = length;
@@ -144,13 +147,15 @@ namespace DIYLevelFastInit
             foreach (ObjectEntry obj in _objects.Values)
             {
                 if (obj.Type.ClassId != 114 || !obj.Type.Has("levelSetName") || !obj.Type.Has("levelInfos")) continue;
-                Dictionary<string, object> values = ReadObject(obj, SetFields, "LevelSetInfoSO");
+                bool hasBaseUid = obj.Type.Has("baseUID");
+                Dictionary<string, object> values = ReadObject(obj, hasBaseUid ? SetFieldsWithBaseUid : SetFields, "LevelSetInfoSO");
                 if ((string)values["m_Name"] != "LevelSetInfo") continue;
                 if (result != null) throw new IOException("Ambiguous LevelSetInfo object");
                 Pointer[] levels = (Pointer[])values["levelInfos"];
                 result = new SetMetadata { name = (string)values["m_Name"], levelSetName = (string)values["levelSetName"],
                     levelSetNameZH = (string)values["levelSetNameZH"], author = (string)values["author"],
-                    uid = (string)values["uid"], version = (string)values["version"], levels = new LevelMetadata[levels.Length] };
+                    uid = (string)values["uid"], baseUID = hasBaseUid ? (string)values["baseUID"] : null,
+                    version = (string)values["version"], levels = new LevelMetadata[levels.Length] };
                 for (int i = 0; i < levels.Length; i++)
                 {
                     values = ReadObject(Resolve(levels[i]), LevelFields, "LevelInfoSO");

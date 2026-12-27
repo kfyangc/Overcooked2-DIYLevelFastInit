@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Reflection;
 using LevelEditorStub;
 using UnityEngine;
 
@@ -70,16 +71,31 @@ namespace DIYLevelFastInit
         public PlayerMetadata[] players;
     }
 
+    // Access the editor's private serialized field only during main-thread SO conversion.
+    internal static class SetBaseUid
+    {
+        private static readonly FieldInfo Field = typeof(LevelSetInfoSO).GetField("baseUID",
+            BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
+        internal static string Read(LevelSetInfoSO set) => Field?.GetValue(set) as string;
+
+        internal static void Restore(LevelSetInfoSO set, string value)
+        {
+            if (Field != null && Field.FieldType == typeof(string)) Field.SetValue(set, value);
+        }
+    }
+
     internal sealed class SetMetadata
     {
-        public int schema;
-        public string directory, infoFile, name, levelSetName, levelSetNameZH, author, uid, version;
+        internal const int CurrentSchema = 3;
+        public int schema = CurrentSchema;
+        public string directory, infoFile, name, levelSetName, levelSetNameZH, author, uid, baseUID, version;
         public long length, modified;
         public LevelMetadata[] levels;
 
         internal bool IsValid(DirectoryInfo dir, FileInfo file)
         {
-            if (schema != 2 || !string.Equals(directory, dir.FullName, StringComparison.OrdinalIgnoreCase)
+            if (schema != CurrentSchema || !string.Equals(directory, dir.FullName, StringComparison.OrdinalIgnoreCase)
                 || infoFile != file.Name || length != file.Length || modified != file.LastWriteTimeUtc.Ticks
                 || levels == null || levels.Length > 20000) return false;
             foreach (LevelMetadata level in levels)
@@ -102,6 +118,7 @@ namespace DIYLevelFastInit
                 set.levelSetNameZH = levelSetNameZH;
                 set.author = author;
                 set.uid = uid;
+                SetBaseUid.Restore(set, baseUID);
                 set.version = version;
                 set.levelInfos = new LevelInfoSO[levels.Length];
                 for (int i = 0; i < levels.Length; i++)

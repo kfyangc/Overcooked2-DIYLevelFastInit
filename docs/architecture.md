@@ -36,7 +36,8 @@
 ### 统一目录索引（`CatalogIndexStore`）
 
 - 所有关卡集标量目录（`SetMetadata`、`LevelMetadata`、`PlayerMetadata`，仅含字符串、数值与数组）与已校验的快速包/非包文件指纹（`Name`、`Length`、`Modified`、`Kind`）统一保存于 `BepInEx/cache/DIYLevelFastInit/catalog.index`（magic `0x33434944`、schema 3、32 MiB 上限、拒绝尾随字节、临时文件回读原子替换）。
-- 自动兼容并迁移历史分散的 `<sha256>.catalog`（magic `0x32434944`、schema 2）；读写失败回退扫描，索引文件保持可随时删除重建。
+- 关卡集元数据（magic `0x32434944`、schema 3）同时保存稳定的 `baseUID` 和原始 `uid`。直读和原生提取在创建轻量对象时都恢复这两个字段。旧地图没有 `baseUID` 时保留原来的 `uid`。
+- 旧索引中的 schema 2 元数据及历史分散的 `<sha256>.catalog` 缺少 `baseUID`，首次使用时从源文件重读。外层索引仍可复用已校验的文件指纹。读写失败时回退扫描。
 
 ### 后台启动扫描与两轮发布（`StartupCatalogScan` / `FastInitPlugin.Discovery`）
 
