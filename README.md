@@ -29,11 +29,19 @@ Startup, memory, and stability optimization patch for [OC2DIYLevel](https://gith
 2. Back up any existing `BepInEx/plugins/DIYLevelFastInit.dll` **outside** `BepInEx/plugins/`.
 3. Copy the new `DIYLevelFastInit.dll` into `BepInEx/plugins/` and launch the game.
 
+### When a level will not open
+
+Follow the instructions in the dialog. **Open folder** shows the relevant files and **Refresh** updates the list without launching a level. Keep your saves if an error occurs during save selection.
+
+**Error and installation conflict dialogs automatically replace the clipboard contents when displayed.** Once copying is confirmed, paste the details into a text editor to review them before sharing with the map author or plug-in maintainer. They may include map names and versions, player count, session role, relevant plug-ins and relative file locations. Nothing is sent automatically. If copying fails, take a screenshot. Loading progress and wait messages leave the clipboard unchanged.
+
+If the game cannot confirm that a map file was restored, keep the map and backups intact. Ask for help before replacing files.
+
 ### Remove conflicting plugins
 
-- **Legacy FastInit (`yang.oc2.diylevel.fastinit`)**: Do not keep old 1.3-era FastInit DLLs alongside this plugin. If detected, FastInit stays inactive and shows a native dialog with the old DLL path—exit the game, remove the old DLL, and restart.
+- **Legacy FastInit (`yang.oc2.diylevel.fastinit`)**: Do not keep old 1.3-era FastInit DLLs alongside this plugin. If detected, FastInit stays inactive and shows a native dialog with the old plug-in location. Quit the game, move only the indicated old plug-in to the desktop as a backup, and restart.
 - **Standalone `ResourceReadFailureBlocker`**: Already integrated into FastInit. Remove any standalone DLL (such as `OC2DIYLevel-ResourceReadFailureBlocker-选档空白修复.dll`) from `BepInEx/plugins/`. If left installed, FastInit disables its built-in failure handler for that session and prompts you to uninstall the standalone DLL.
-- **Duplicate `common*` packs**: If duplicate `common*` / `commonW*` bundles are detected across directories, FastInit displays a native warning listing their paths so redundant files can be cleaned up.
+- **Duplicate `common*` packs**: If duplicate `common*` / `commonW*` bundles are detected across directories, check for a duplicate installation. Load order does not identify the older copy. If unsure, share the list with the pack provider before removing files.
 
 ### Rollback
 
@@ -54,9 +62,9 @@ FastInit tries direct catalog reads and single-level asset loading first, with a
 
 ## Known Limits & Troubleshooting
 
-- **First-run conversion wait**: Converting LZMA level sets or shared `common*` bundles adds one-time wait on the first launch (shown in the top-right corner as `DIY common` or `DIY info checking ...`). Subsequent launches skip verified files. Verified replacements do not retain original LZMA backups.
+- **First-run conversion wait**: Converting LZMA level sets or shared `common*` bundles adds one-time wait on the first launch (shown in the top-right corner). Subsequent launches skip verified files. Verified replacements do not retain original LZMA backups.
 - **Loading & memory boundaries**: Entering a level still opens its bundle container and transitive info dependencies; `common*` bundles and assets held by other mods remain outside FastInit's cleanup scope. Generating a complex level configuration or activating a Unity scene can still cause brief frame hitches. Wait for initial catalog discovery to finish before relying on the full level list or hosting/joining multiplayer.
-- **Reporting issues**: Include `BepInEx/LogOutput.log`. If a resource-failure dialog appeared, also attach the latest file under `BepInEx/logs/oc2.diylevel.fastinit.resource-failures/`.
+- If a maintainer needs further details, see the [diagnostics guide](docs/diagnostics.md). Review logs for personal information before sharing.
 
 ## Documentation & Disclaimer
 

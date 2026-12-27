@@ -70,7 +70,7 @@ namespace DIYLevelFastInit
         private LevelDirectoryPoller _directoryPoller;
         private LevelDirectorySnapshot _notifiedDirectory;
         private LevelDirectorySnapshot _observedDirectory;
-        private bool _directoryChanged, _directoryScanFailed, _destroying, _refreshRetry;
+        private bool _directoryChanged, _directoryScanFailed, _scanWarningShown, _destroying, _refreshRetry;
         private float _nextAutomaticSync;
         private ResourceFailures.ResourceFailureBlocker _resourceFailureBlocker;
         private PluginConflictDialog _legacyConflict;
@@ -94,6 +94,7 @@ namespace DIYLevelFastInit
             MethodInfo original = AccessTools.Method(typeof(DIYLevelAssetBundleManager), "Initialize");
             if (original == null)
             {
+                ResourceFailures.BackgroundHelp.Later(TextKey.HelpOff);
                 Log.LogError("DIYLevelAssetBundleManager.Initialize not found; FastInit inactive (original behavior kept).");
                 return;
             }
@@ -122,6 +123,7 @@ namespace DIYLevelFastInit
                 WashingStationCountEvents.Install(harmony);
                 Log.LogInfo("dirty stack destruction and sink count events ready: host count preserved; original serializers unchanged.");
                 _patchesReady = true;
+                ResourceFailures.BackgroundHelp.WatchConnection(true);
                 ConfigureBundleCache();
                 WLoaderInterop.TryInstall();
                 _blockerConflict = PluginConflictDialog.DetectStandaloneBlocker();
@@ -134,6 +136,7 @@ namespace DIYLevelFastInit
                 harmony.UnpatchSelf();
                 // Without the loading pipeline nobody loads the suppressed bundles.
                 WLoaderInterop.Release("FastInit hooks could not be installed");
+                ResourceFailures.BackgroundHelp.Later(TextKey.HelpOff);
                 Log.LogError("FastInit hooks could not be installed; original DIY loader retained: " + e);
             }
         }
@@ -152,6 +155,7 @@ namespace DIYLevelFastInit
             _destroying = true;
             if (_patchesReady)
             {
+                ResourceFailures.BackgroundHelp.WatchConnection(false);
                 WashingStationCountEvents.Uninstall();
                 DirtyPlateStackDestroyFix.Uninstall();
             }
@@ -167,6 +171,7 @@ namespace DIYLevelFastInit
             ClientLoadGate.Cancel("plugin shutdown");
             OnDemandResources.CancelServerPreparation("plugin shutdown");
             OnDemandResources.RestoreEntryPriority("plugin shutdown");
+            ResourceFailures.BackgroundHelp.Reset();
             DuplicateCommonDialog.ResetForShutdown();
             BundleFileCache.Shutdown();
         }

@@ -21,6 +21,7 @@ namespace DIYLevelFastInit
             internal FileInfo InfoFile;
             internal List<string> BundlePaths;
             internal bool NeedsConversionWork;
+            internal bool ListingFailed, UnlistedMap;
             internal SetMetadata CachedMetadata;
             internal string CacheMiss;
             internal double CacheReadMs;
@@ -43,6 +44,7 @@ namespace DIYLevelFastInit
             _optimizeFiles = optimizeFiles;
         }
 
+        internal bool Failed { get; private set; }
         internal bool Done { get { return _done; } }
         internal bool Cancelled { get { return _cancelled; } }
         internal ScannedSet[] Sets { get { return _sets; } }
@@ -113,6 +115,7 @@ namespace DIYLevelFastInit
             }
             catch (Exception e)
             {
+                Failed = true;
                 _warnings.Add("startup catalog scan failed: " + e.Message);
             }
             finally
@@ -131,6 +134,7 @@ namespace DIYLevelFastInit
             }
             catch (Exception e)
             {
+                Failed = true;
                 _warnings.Add("listing " + path + ": " + e.Message);
                 return new DirectoryInfo[0];
             }
@@ -152,6 +156,7 @@ namespace DIYLevelFastInit
             }
             catch (Exception e)
             {
+                result.ListingFailed = true;
                 _warnings.Add("listing " + dir.FullName + ": " + e.Message);
                 result.Snapshot = new SetSnapshot { DirectoryName = dir.Name, Files = new LevelDirectorySnapshot.FileStamp[0] };
                 return result;
@@ -234,6 +239,7 @@ namespace DIYLevelFastInit
                 return StringComparer.Ordinal.Compare(first.Name, second.Name);
             });
             snapshot.Files = stamps;
+            if (result.InfoFile == null) result.UnlistedMap = LevelDirectorySnapshot.LooksLikeMap(dir, snapshot);
             result.Snapshot = snapshot;
             result.NeedsConversionWork = needsWork;
             _totalBundleFiles += result.BundlePaths.Count;

@@ -70,7 +70,11 @@ namespace DIYLevelFastInit.ResourceFailures
                     BlockerLog.Info("UI", "CLOSE", "closed failed DIYLevel save dialog instance=" + dialog.GetInstanceID());
                 }
             }
-            catch (Exception ex) { BlockerLog.Error("UI", "CLOSE_FAILED", ex.ToString()); }
+            catch (Exception ex)
+            {
+                HelpDialog.Hint(TextKey.HelpUnavailable);
+                BlockerLog.Error("UI", "CLOSE_FAILED", ex.ToString());
+            }
         }
 
         private static void CapForceCloseWatch()
@@ -143,17 +147,23 @@ namespace DIYLevelFastInit.ResourceFailures
                     }
                     return;
                 }
-                dialog.Initialize(I18n.Get(TextKey.FailureTitle), info.PopupText(), "Text.Button.Okay", null, null,
-                    T17DialogBox.Symbols.Error, false, false, false);
-                BlockerLog.Info("Popup", "TEXT", info.PopupText().Replace("\r", string.Empty).Replace("\n", " | "));
+                PlayerHelp help = info.GetHelp();
+                BlockerLog.Info("Popup", "TEXT", help.Message().Replace("\r", string.Empty).Replace("\n", " | "));
                 int generation = failureGeneration;
-                dialog.OnConfirm = delegate { ConfirmFailure(info, generation); };
                 pendingPopup = dialog;
-                dialog.Show();
+                HelpDialog.Show(dialog, help, delegate { ConfirmFailure(info, generation); });
                 popupShown = true;
                 BlockerLog.Info("Popup", "QUEUED", "native failure dialog queued for level=" + info.LevelName);
             }
-            catch (Exception ex) { BlockerLog.Error("Popup", "FAILED", ex.ToString()); }
+            catch (Exception ex)
+            {
+                if (!popupWaitLogged)
+                {
+                    HelpDialog.Hint(TextKey.HelpUnavailable);
+                    BlockerLog.Error("Popup", "FAILED", ex.ToString());
+                    popupWaitLogged = true;
+                }
+            }
         }
 
         private static void ConfirmFailure(FailureInfo info, int generation)

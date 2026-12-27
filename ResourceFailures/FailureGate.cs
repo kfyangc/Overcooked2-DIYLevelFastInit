@@ -10,115 +10,25 @@ namespace DIYLevelFastInit.ResourceFailures
         internal string LevelName;
         internal string SceneName;
         internal string LevelSetDirectory;
-        internal string LevelSetRoot;
-        internal string LevelFile;
-        internal object SourceLevelInfo;
         internal int PlayerCount;
         internal string Phase;
         internal string Resource;
         internal string FailedBundleName;
         internal string ExceptionText;
-        internal string ExceptionMessage;
         internal string ExceptionType;
         internal bool ReferenceMissing;
         internal string ReferenceCaller;
         internal string TemplateResource;
 
-        internal string PopupText()
+        internal PlayerHelp GetHelp()
         {
-            string unknown = I18n.Get(TextKey.CommonUnknown);
-            string setDirectory = Safe(LevelSetDirectory, unknown);
-            string levelSetPath = CombinePath(Safe(LevelSetRoot, "levels"), setDirectory);
-            string levelPath = CombinePath(levelSetPath, Safe(LevelFile, unknown));
-            string levelLine = I18n.Format(TextKey.FailureLevelSet, setDirectory, levelSetPath)
-                + I18n.Format(TextKey.FailureLevelSuffix, Safe(LevelName, unknown), levelPath);
-            string bundleLine = string.IsNullOrEmpty(FailedBundleName)
-                ? string.Empty
-                : "\n" + I18n.Format(TextKey.FailureMissingBundleLine, FailedBundleName);
-            string resourceLine;
-            string templateLine = string.Empty;
-            if (ReferenceMissing)
-            {
-                // The failing descriptor itself is null, so there is no asset path to print. Say exactly that, name the
-                // caller that asked for it, and attach the level-config template the setup was building from.
-                resourceLine = I18n.Format(TextKey.FailureResourceLine, string.IsNullOrEmpty(ReferenceCaller)
-                    ? I18n.Get(TextKey.FailureNullRefNoCaller)
-                    : I18n.Format(TextKey.FailureNullRefWithCaller, ReferenceCaller));
-                if (!string.IsNullOrEmpty(TemplateResource))
-                    templateLine = "\n" + I18n.Format(TextKey.FailureTemplateLine, ResourceSummary(TemplateResource));
-            }
-            else resourceLine = I18n.Format(TextKey.FailureResourceLine, ResourceSummary(Resource));
-            return I18n.Get(TextKey.FailureHeader) + "\n" + levelLine + bundleLine + "\n" + resourceLine + templateLine + "\n" + FormatError();
-        }
-
-        private string FormatError()
-        {
-            string kind = Safe(ExceptionType, I18n.Get(TextKey.FailureUnknownResource));
-            int separator = kind.LastIndexOf('.');
-            if (separator >= 0) kind = kind.Substring(separator + 1);
-            string message = (ExceptionMessage ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
-            if (message.Length > 220) message = message.Substring(0, 220);
-
-            if (!string.IsNullOrEmpty(FailedBundleName)
-                && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
-            {
-                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrBundleLoad, FailedBundleName));
-            }
-            if (ReferenceMissing && string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
-            {
-                return I18n.Format(TextKey.FailureErrorLine, I18n.Get(TextKey.FailureErrNullPrereq));
-            }
-            if (string.Equals(kind, "NullReferenceException", StringComparison.Ordinal))
-            {
-                return I18n.Format(TextKey.FailureErrorLine, I18n.Get(TextKey.FailureErrNullTarget));
-            }
-            if (string.Equals(kind, "FileNotFoundException", StringComparison.Ordinal)
-                || string.Equals(kind, "IsolatedStorageException", StringComparison.Ordinal))
-            {
-                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrFileNotFound, message.Length == 0 ? kind : message));
-            }
-            if (string.Equals(kind, "DirectoryNotFoundException", StringComparison.Ordinal))
-            {
-                return I18n.Format(TextKey.FailureErrorLine, I18n.Format(TextKey.FailureErrFolderNotFound, message.Length == 0 ? kind : message));
-            }
-            return I18n.Format(TextKey.FailureErrorLine, kind + (message.Length == 0 ? string.Empty : ": " + message));
-        }
-
-        private static string Safe(string value, string fallback)
-        { return string.IsNullOrEmpty(value) ? fallback : value; }
-
-        private static string ResourceSummary(string value)
-        {
-            if (string.IsNullOrEmpty(value)) return I18n.Get(TextKey.FailureUnknownResource);
-            int bundleStart = value.IndexOf("bundle=", StringComparison.Ordinal);
-            int assetStart = value.IndexOf(" asset=", StringComparison.Ordinal);
-            if (bundleStart < 0 || assetStart < 0) return NormalizePath(value);
-            string bundle = value.Substring(bundleStart + 7, assetStart - bundleStart - 7).Trim();
-            string asset = NormalizePath(value.Substring(assetStart + 7).Trim());
-            const string longPrefix = "Assets/Resources/datafile/levelconfigs/overcooked_2/";
-            if (asset.StartsWith(longPrefix, StringComparison.OrdinalIgnoreCase))
-                asset = asset.Substring(longPrefix.Length);
-            if (string.IsNullOrEmpty(bundle)) bundle = I18n.Get(TextKey.FailureUnknownBundle);
-            if (string.IsNullOrEmpty(asset)) asset = I18n.Get(TextKey.FailureUnknownResource);
-            return bundle + "/" + asset;
+            PlayerHelp help = PlayerHelp.ForSave(Phase, ExceptionType, ReferenceMissing, FailedBundleName);
+            HelpDialog.Identify(help, SceneName, LevelSetDirectory, LevelName);
+            return help;
         }
 
         private static string NormalizePath(string value)
         { return string.IsNullOrEmpty(value) ? string.Empty : value.Replace('\\', '/'); }
-
-        private static string CombinePath(string left, string right)
-        {
-            if (string.IsNullOrEmpty(left)) return NormalizePath(right);
-            if (string.IsNullOrEmpty(right)) return NormalizePath(left);
-            return NormalizePath(left).TrimEnd('/') + "/" + NormalizePath(right).TrimStart('/');
-        }
-
-        internal static string LevelFileName(string sceneName, string levelName)
-        {
-            string value = string.IsNullOrEmpty(sceneName) ? levelName : sceneName;
-            if (string.IsNullOrEmpty(value)) return string.Empty;
-            return NormalizePath(value).TrimStart('/');
-        }
 
         internal static string FindLevelSetDirectory(object levelInfo)
         {
@@ -236,13 +146,10 @@ namespace DIYLevelFastInit.ResourceFailures
             string failedBundleName = null)
         {
             FailureInfo info = new FailureInfo();
-            info.SourceLevelInfo = levelInfo;
             info.LevelName = Text(levelInfo, "levelName");
             info.SceneName = Text(levelInfo, "sceneName");
             if (levelInfo is string && string.IsNullOrEmpty(info.LevelName)) info.LevelName = (string)levelInfo;
             info.LevelSetDirectory = FailureInfo.FindLevelSetDirectory(levelInfo);
-            info.LevelSetRoot = "levels";
-            info.LevelFile = FailureInfo.LevelFileName(info.SceneName, info.LevelName);
             info.PlayerCount = playerCount;
             info.Phase = phase;
             info.Resource = ResourceText(resource);
@@ -252,7 +159,6 @@ namespace DIYLevelFastInit.ResourceFailures
             info.TemplateResource = templateResource;
             Exception unwrapped = error is TargetInvocationException && error.InnerException != null ? error.InnerException : error;
             info.ExceptionText = unwrapped == null ? string.Empty : unwrapped.ToString();
-            info.ExceptionMessage = unwrapped == null ? string.Empty : unwrapped.Message;
             info.ExceptionType = unwrapped == null ? "null result" : unwrapped.GetType().FullName;
             if (string.IsNullOrEmpty(info.LevelName)) info.LevelName = fallbackLevel;
             Activate(info, phase, unwrapped);
@@ -261,12 +167,11 @@ namespace DIYLevelFastInit.ResourceFailures
         internal static void Activate(string phase, string message, Exception error)
         {
             FailureInfo info = new FailureInfo();
-            info.LevelName = I18n.Get(TextKey.FailureInitFallbackLevel);
-            info.LevelSetRoot = "levels";
-            info.LevelFile = string.Empty;
+            info.LevelName = I18n.Get(TextKey.HelpPlugin);
+
+
             info.Phase = phase;
             info.ExceptionText = (message ?? string.Empty) + (error == null ? string.Empty : Environment.NewLine + error);
-            info.ExceptionMessage = error == null ? string.Empty : error.Message;
             info.ExceptionType = error == null ? "resource unavailable" : error.GetType().FullName;
             Activate(info, phase, error);
         }
@@ -286,7 +191,8 @@ namespace DIYLevelFastInit.ResourceFailures
             {
                 BlockerLog.Error("FailureGate", "ACTIVATE", "DIYLevel blocked; level=" + info.LevelName
                     + " scene=" + info.SceneName + " phase=" + info.Phase
-                    + " resource=" + info.Resource + " exception=" + info.ExceptionText);
+                    + " variant=" + info.PlayerCount + " resource=" + info.Resource + " failedBundle=" + info.FailedBundleName
+                    + " caller=" + info.ReferenceCaller + " template=" + info.TemplateResource + " exception=" + info.ExceptionText);
                 BlockerRuntime.RequestFailureHandling();
             }
             else
@@ -299,7 +205,6 @@ namespace DIYLevelFastInit.ResourceFailures
                     {
                         original.ExceptionType = error.GetType().FullName;
                         original.ExceptionText = error.ToString();
-                        original.ExceptionMessage = error.Message;
                     }
                     if (phase == "LevelConfigSetup.SetupConfig" && !string.IsNullOrEmpty(info.Resource))
                         original.Resource = info.Resource;

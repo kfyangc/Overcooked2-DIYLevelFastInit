@@ -233,14 +233,8 @@ namespace DIYLevelFastInit
 
                 List<DuplicateEntry> batch = new List<DuplicateEntry>(PendingEntries);
 
-                string title = I18n.Get(TextKey.DuplicateCommonTitle);
-                string message = BuildMessage(batch);
-
-                dialog.Initialize(title, message, "Text.Button.Okay", null, null,
-                    T17DialogBox.Symbols.Warning, false, false, false);
-                dialog.OnConfirm = delegate { };
                 _activeDialog = dialog;
-                dialog.Show();
+                HelpDialog.Show(dialog, BuildHelp(batch), delegate { _activeDialog = null; }, true);
                 PendingEntries.Clear();
                 _errorLogged = false;
                 FastInitPlugin.Log.LogInfo("duplicate common bundle warning dialog shown (" + batch.Count + " duplicate(s))");
@@ -264,63 +258,28 @@ namespace DIYLevelFastInit
             _errorLogged = false;
         }
 
-        private static string BuildMessage(List<DuplicateEntry> entries)
+        private static PlayerHelp BuildHelp(List<DuplicateEntry> entries)
         {
-            // Group by (loadedDir, duplicateDir) so multiple duplicate bundles in the same
-            // folder pair stay readable inside T17DialogBox's bounded vertical height.
-            List<string> groupKeys = new List<string>();
-            Dictionary<string, List<string>> groupNames = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-            Dictionary<string, string[]> groupDirs = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
-
-            for (int i = 0; i < entries.Count; i++)
+            DuplicateEntry first = entries[0];
+            bool known = !string.IsNullOrEmpty(first.LoadedPath);
+            var help = new PlayerHelp(known ? TextKey.HelpDuplicates : TextKey.HelpUnknownCopy,
+                TextKey.HelpCheckCopies, TextKey.HelpDuplicate);
+            help.File = HelpDialog.Relative(first.DuplicatePath);
+            if (known) help.File += "\n" + HelpDialog.Relative(first.LoadedPath);
+            help.Folder = Path.GetDirectoryName(first.DuplicatePath);
+            if (entries.Count > 1)
             {
-                DuplicateEntry entry = entries[i];
-                string loadedDir = DirectoryOf(entry.LoadedPath);
-                string dupDir = DirectoryOf(entry.DuplicatePath);
-                string key = loadedDir + "\n" + dupDir;
-                List<string> names;
-                if (!groupNames.TryGetValue(key, out names))
+                help.File += I18n.Format(TextKey.CommonMoreItemsSuffix, entries.Count - 1);
+                StringBuilder more = new StringBuilder();
+                for (int i = 1; i < entries.Count; i++)
                 {
-                    names = new List<string>();
-                    groupKeys.Add(key);
-                    groupNames[key] = names;
-                    groupDirs[key] = new[] { loadedDir, dupDir };
+                    DuplicateEntry entry = entries[i];
+                    more.AppendLine(HelpDialog.Relative(entry.DuplicatePath));
+                    if (!string.IsNullOrEmpty(entry.LoadedPath)) more.AppendLine(HelpDialog.Relative(entry.LoadedPath));
                 }
-                names.Add(entry.BundleName);
+                help.SupportList = more.ToString().TrimEnd();
             }
-
-            string sep = I18n.Get(TextKey.CommonListSeparator);
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(I18n.Get(TextKey.DuplicateCommonHeader));
-
-            int shownGroups = Math.Min(groupKeys.Count, 3);
-            for (int i = 0; i < shownGroups; i++)
-            {
-                string key = groupKeys[i];
-                List<string> names = groupNames[key];
-                names.Sort(StringComparer.OrdinalIgnoreCase);
-                string[] dirs = groupDirs[key];
-                string joined = string.Join(sep, names.ToArray());
-                sb.AppendLine(I18n.Format(TextKey.DuplicateCommonFilesLine, joined));
-                sb.AppendLine(string.IsNullOrEmpty(dirs[0])
-                    ? I18n.Get(TextKey.DuplicateCommonLoadedByOther)
-                    : I18n.Format(TextKey.DuplicateCommonLoadedFromLine, dirs[0]));
-                if (!string.IsNullOrEmpty(dirs[1]) && !string.Equals(dirs[0], dirs[1], StringComparison.OrdinalIgnoreCase))
-                    sb.AppendLine(I18n.Format(TextKey.DuplicateCommonDuplicateInLine, dirs[1]));
-            }
-            if (groupKeys.Count > shownGroups)
-            {
-                sb.AppendLine(I18n.Format(TextKey.DuplicateCommonMoreGroups, groupKeys.Count - shownGroups));
-            }
-            sb.Append(I18n.Get(TextKey.DuplicateCommonFooter));
-            return sb.ToString();
-        }
-
-        private static string DirectoryOf(string path)
-        {
-            if (string.IsNullOrEmpty(path)) return string.Empty;
-            try { return Path.GetDirectoryName(path) ?? string.Empty; }
-            catch { return string.Empty; }
+            return help;
         }
 
         private static string NormalizePath(string path)

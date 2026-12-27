@@ -100,10 +100,13 @@ namespace DIYLevelFastInit
             if (FastInitPlugin.InfoFilesPreparing)
             {
                 // A published set can enter while another set's conversion batch runs;
-                // its own files settled before publication. Unpublished targets keep
-                // the old quiet drop until their set appears in the catalog.
+                // its own files settled before publication.
                 string published;
-                if (!TryFindScenePath(sceneName, out published)) return false;
+                if (!TryFindScenePath(sceneName, out published))
+                {
+                    ResourceFailures.HelpDialog.Hint(TextKey.HelpPreparing);
+                    return false;
+                }
             }
             if (FastInitPlugin.Syncing)
             {

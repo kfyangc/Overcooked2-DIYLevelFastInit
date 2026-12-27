@@ -455,6 +455,7 @@ namespace DIYLevelFastInit.ResourceFailures
                 }
                 else if (missingOrWrongTypeConsumed && PseudoPrefabManager.isInCustomLevel)
                 {
+                    BackgroundHelp.RuntimeIssue();
                     BlockerLog.Warning("Resource", "RUNTIME_CONSUMER_FAILED", "consumer=" + __state.Consumer
                         + " resource=" + Describe(__state.Resource)
                         + " outside SetupConfig; original exception preserved without activating the load gate: " + __exception);

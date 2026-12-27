@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using DIYLevelFastInit.BundleCodecs;
@@ -10,6 +11,25 @@ namespace DIYLevelFastInit
     internal static class InfoBundleOptimizer
     {
         internal enum Result { Replaced, AlreadyOptimized, Unsupported, Failed, FastLayout }
+
+        // Workers never touch the UI. Do not reprocess a file with an unverified rollback this session.
+        private static readonly HashSet<string> Unverified = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static volatile bool _recoveryChanged;
+
+        internal static string[] TakeRecoveryWarning()
+        {
+            if (!_recoveryChanged) return null;
+            lock (Unverified)
+            {
+                _recoveryChanged = false;
+                return new List<string>(Unverified).ToArray();
+            }
+        }
+
+        internal static bool NeedsRecovery(string path)
+        {
+            lock (Unverified) return Unverified.Contains(path);
+        }
 
         private sealed class Record
         {
@@ -49,6 +69,7 @@ namespace DIYLevelFastInit
             try
             {
                 source = SourcePath(source);
+                if (NeedsRecovery(source)) return Result.Failed;
                 CheckCancelled(cancelled);
                 string directory = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(source), ".diylevel-fastinit");
                 if (!Directory.Exists(directory))
@@ -185,7 +206,12 @@ namespace DIYLevelFastInit
                 }
                 finally { DeleteTemporary(rollback, log); }
             }
-            catch (Exception error) { Log(log, "automatic rollback failed; preserve all original/recovery files for manual recovery: " + source + "\n" + error); }
+            catch (Exception error)
+            {
+                lock (Unverified)
+                    if (Unverified.Add(source)) _recoveryChanged = true;
+                Log(log, "automatic rollback failed; preserve all original/recovery files for manual recovery: " + source + "\n" + error);
+            }
             return false;
         }
 

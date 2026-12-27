@@ -869,12 +869,15 @@ namespace DIYLevelFastInit
         // for failure-time CAB ownership diagnostics. Never runs on the happy path.
         internal static List<string> GetKnownSharedBundlePaths(string diyPluginDir, out int diyCommonCount)
         {
-            diyCommonCount = 0;
+            diyCommonCount = -1;
             List<string> paths = new List<string>();
             HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (!string.IsNullOrEmpty(diyPluginDir) && Directory.Exists(diyPluginDir))
             {
-                foreach (FileInfo file in FastInitHost.SafeGetFiles(new DirectoryInfo(diyPluginDir), "common*"))
+                // Let the failure-only caller distinguish a listing error from an empty directory.
+                FileInfo[] files = new DirectoryInfo(diyPluginDir).GetFiles("common*");
+                diyCommonCount = 0;
+                foreach (FileInfo file in files)
                 {
                     string full = NormalizePath(file.FullName);
                     if (!seen.Add(full)) continue;

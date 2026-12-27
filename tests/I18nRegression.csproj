@@ -6,8 +6,13 @@
     <OutputPath>bin/i18n/</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="I18n/I18nRegression.cs" />
+    <Compile Include="I18n/*.cs" />
+    <Compile Include="../Resources/InfoBundleGraph.Diagnostics.cs" />
     <Compile Include="../Infrastructure/I18n.cs" />
     <Compile Include="../ResourceFailures/PreparationFailure.cs" />
+    <Compile Include="../ResourceFailures/PlayerHelp.cs" />
+    <Compile Include="../ResourceFailures/HelpDialog.cs" />
+    <Compile Include="../ResourceFailures/BackgroundHelp.cs" />
+    <Compile Include="../ResourceFailures/PreparationFailureNotice.cs" />
   </ItemGroup>
 </Project>

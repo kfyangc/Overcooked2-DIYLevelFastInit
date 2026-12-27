@@ -39,7 +39,9 @@ namespace DIYLevelFastInit.ResourceFailures
         private RectState messageState, backingState, headerState, buttonsState;
         private FailureDialogBackground background;
         private bool requested, originalBestFit;
-        private VerticalWrapMode originalOverflow;
+        private int originalTitleSize, originalMessageSize;
+        private HorizontalWrapMode originalMessageWrap, originalTitleWrap;
+        private VerticalWrapMode originalOverflow, originalTitleOverflow;
         private TextAnchor originalAlignment;
         private float messageHeight, backingHeight;
         private float panelFill = 1f, panelBottomInset, panelTopInset;
@@ -64,6 +66,7 @@ namespace DIYLevelFastInit.ResourceFailures
                 if (layout == null) layout = target.gameObject.AddComponent<FailureDialogLayout>();
                 if (layout.message == null && !layout.Capture(target)) return;
                 layout.requested = true;
+                layout.nextCheck = 0f;
                 layout.lastText = null;
             }
             catch (Exception ex) { BlockerLog.Warning("Popup", "DIALOG_LAYOUT_APPLY_FAILED", ex.ToString()); }
@@ -103,6 +106,14 @@ namespace DIYLevelFastInit.ResourceFailures
                 background.enabled = false;
             }
 
+            if (title != null)
+            {
+                originalTitleSize = title.fontSize;
+                originalTitleWrap = title.horizontalOverflow;
+                originalTitleOverflow = title.verticalOverflow;
+            }
+            originalMessageSize = message.fontSize;
+            originalMessageWrap = message.horizontalOverflow;
             originalBestFit = message.resizeTextForBestFit;
             originalOverflow = message.verticalOverflow;
             originalAlignment = message.alignment;
@@ -139,6 +150,7 @@ namespace DIYLevelFastInit.ResourceFailures
             bool changedText = lastText != message.text;
             Restore();
             message.resizeTextForBestFit = false;
+            message.horizontalOverflow = HorizontalWrapMode.Wrap;
             message.verticalOverflow = VerticalWrapMode.Overflow;
             FitTitle();
 
@@ -149,12 +161,21 @@ namespace DIYLevelFastInit.ResourceFailures
 
             float topInset = message.fontSize * message.lineSpacing * 0.5f;
             float contentHeight = Mathf.Ceil(message.preferredHeight) + 8f;
+            // Grow first. Long translations or paths may still need a smaller font.
+            float allowedGrowth = Mathf.Max(0f, root.rect.height * 0.32f);
+            int minimum = Mathf.Min(originalMessageSize, Mathf.Max(12, originalMessageSize / 2));
+            while (message.fontSize > minimum && contentHeight + topInset > messageHeight + allowedGrowth)
+            {
+                message.fontSize = Mathf.Max(minimum, message.fontSize - 2);
+                topInset = message.fontSize * message.lineSpacing * 0.5f;
+                contentHeight = Mathf.Ceil(message.preferredHeight) + 8f;
+            }
             float wanted = Mathf.Max(messageHeight, contentHeight + topInset);
 
             // The stock card lives inside a full-screen dialog root whose animated ContentHolder reports canvas-space
             // coordinates, so the original HostUtilities bound (root edges) is always negative here. Allow enough growth
             // for multi-line missing-resource diagnostics while keeping comfortable screen margins.
-            float extra = Mathf.Min(wanted - messageHeight, Mathf.Max(0f, root.rect.height * 0.32f));
+            float extra = Mathf.Min(wanted - messageHeight, allowedGrowth);
             float height = messageHeight + extra;
 
             float panelExtra = extra / panelFill;
@@ -199,6 +220,14 @@ namespace DIYLevelFastInit.ResourceFailures
             if (backingState != null) backingState.Restore();
             if (headerState != null) headerState.Restore();
             if (buttonsState != null) buttonsState.Restore();
+            if (title != null)
+            {
+                title.fontSize = originalTitleSize;
+                title.horizontalOverflow = originalTitleWrap;
+                title.verticalOverflow = originalTitleOverflow;
+            }
+            message.fontSize = originalMessageSize;
+            message.horizontalOverflow = originalMessageWrap;
             message.resizeTextForBestFit = originalBestFit;
             message.verticalOverflow = originalOverflow;
             message.alignment = originalAlignment;

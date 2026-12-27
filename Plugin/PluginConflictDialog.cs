@@ -13,7 +13,7 @@ namespace DIYLevelFastInit
         internal const string StandaloneBlockerGuid = "com.ch3ngyz.plugin.overcooked2.diylevel.resourcereadfailureblocker";
 
         private readonly string _path;
-        private readonly TextKey _titleKey, _messageKey;
+        private readonly TextKey _problem, _action;
         private T17DialogBox _dialog;
         private bool _shown, _errorLogged;
 
@@ -25,11 +25,11 @@ namespace DIYLevelFastInit
             }
         }
 
-        private PluginConflictDialog(string path, TextKey titleKey, TextKey messageKey)
+        private PluginConflictDialog(string path, TextKey problem, TextKey action)
         {
             _path = path;
-            _titleKey = titleKey;
-            _messageKey = messageKey;
+            _problem = problem;
+            _action = action;
         }
 
         // Legacy FastInit cannot coexist at all: both versions install the same core hooks.
@@ -39,7 +39,7 @@ namespace DIYLevelFastInit
             if (!Chainloader.PluginInfos.TryGetValue(LegacyGuid, out legacy)) return null;
             FastInitPlugin.Log.LogError("Legacy FastInit detected (" + LegacyGuid + "): " + legacy.Location
                 + ". New FastInit hooks disabled. Uninstall the old DLL and restart the game.");
-            return new PluginConflictDialog(legacy.Location, TextKey.ConflictLegacyTitle, TextKey.ConflictLegacyMessage);
+            return new PluginConflictDialog(legacy.Location, TextKey.HelpLegacy, TextKey.HelpMoveOld);
         }
 
         // The standalone blocker only duplicates the integrated failure hooks: FastInit core
@@ -51,7 +51,7 @@ namespace DIYLevelFastInit
             FastInitPlugin.Log.LogError("Standalone ResourceReadFailureBlocker detected (" + StandaloneBlockerGuid + "): "
                 + blocker.Location + ". Integrated failure hooks stay disabled; the rest of FastInit keeps running. Uninstall the standalone DLL and restart the game.");
             return new PluginConflictDialog(blocker.Location,
-                TextKey.ConflictStandaloneBlockerTitle, TextKey.ConflictStandaloneBlockerMessage);
+                TextKey.HelpStandalone, TextKey.HelpMoveStandalone);
         }
 
         internal void Tick()
@@ -67,11 +67,13 @@ namespace DIYLevelFastInit
                 if (T17DialogBoxManager.Instance == null) return;
                 T17DialogBox dialog = T17DialogBoxManager.GetDialog(false);
                 if (dialog == null) return;
-                dialog.Initialize(I18n.Get(_titleKey), I18n.Format(_messageKey, _path ?? string.Empty),
-                    "Text.Button.Okay", null, null, T17DialogBox.Symbols.Error, false, false, false);
-                dialog.OnConfirm = delegate { };
+                var help = new PlayerHelp(_problem, _action, TextKey.HelpConflict)
+                {
+                    File = HelpDialog.Relative(_path),
+                    Folder = string.IsNullOrEmpty(_path) ? null : System.IO.Path.GetDirectoryName(_path)
+                };
                 _dialog = dialog;
-                dialog.Show();
+                HelpDialog.Show(dialog, help, delegate { _dialog = null; });
                 _shown = true;
             }
             catch (Exception error)

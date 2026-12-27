@@ -9,13 +9,7 @@ namespace DIYLevelFastInit
     {
         // Common punctuation, list formatting, and fallbacks
         CommonUnknown,
-        CommonNone,
-        CommonListSeparator,
         CommonMoreItemsSuffix,
-        CommonMoreItemsEllipsis,
-        CommonFieldCount,
-        CommonParenthetical,
-        CommonSetSuffix,
 
         // Frontend menu and DLC card
         MenuMoreLevels,
@@ -36,110 +30,100 @@ namespace DIYLevelFastInit
         HudCommonOptimizingFile,
         HudPreviewsCaching,
 
-        // Plugin conflict dialogs
-        ConflictLegacyTitle,
-        ConflictLegacyMessage,
-        ConflictStandaloneBlockerTitle,
-        ConflictStandaloneBlockerMessage,
+        // Player help and controls
+        HelpLevel,
+        HelpPlugin,
+        HelpConflict,
+        HelpDuplicate,
+        HelpList,
+        HelpWait,
+        HelpOpen,
+        HelpRefresh,
+        HelpInstructions,
+        HelpCopied,
+        HelpCopyFailed,
+        HelpOpenFailed,
+        HelpHost,
+        HelpGuest,
+        HelpLocal,
+        HelpPlayers,
+        HelpGuestCheck,
+        HelpHostCheck,
 
-        // Duplicate common* warning dialog
-        DuplicateCommonTitle,
-        DuplicateCommonHeader,
-        DuplicateCommonFilesLine,
-        DuplicateCommonLoadedByOther,
-        DuplicateCommonLoadedFromLine,
-        DuplicateCommonDuplicateInLine,
-        DuplicateCommonMoreGroups,
-        DuplicateCommonFooter,
+        // Installation
+        HelpLegacy,
+        HelpStandalone,
+        HelpMoveOld,
+        HelpMoveStandalone,
+        HelpDuplicates,
+        HelpUnknownCopy,
+        HelpCheckCopies,
+        HelpCoreMissing,
+        HelpCoreUnreadable,
+        HelpCoreContent,
+        HelpRepairCore,
+        HelpCheckCore,
 
-        // Resource read failure dialog
-        FailureTitle,
-        FailureHeader,
-        FailureLevelSet,
-        FailureLevelSuffix,
-        FailureMissingBundleLine,
-        FailureResourceLine,
-        FailureTemplateLine,
-        FailureErrorLine,
-        FailureUnknownResource,
-        FailureUnknownBundle,
-        FailureNullRefWithCaller,
-        FailureNullRefNoCaller,
-        FailureInitFallbackLevel,
-        FailureErrBundleLoad,
-        FailureErrNullPrereq,
-        FailureErrNullTarget,
-        FailureErrFileNotFound,
-        FailureErrFolderNotFound,
+        // Map files and list
+        HelpNoSet,
+        HelpNoInfo,
+        HelpUnpack,
+        HelpNoScene,
+        HelpRepairMap,
+        HelpNoFile,
+        HelpRead,
+        HelpAccess,
+        HelpReadFix,
+        HelpNoData,
+        HelpNotListed,
+        HelpRefreshFix,
+        HelpPreparing,
+        HelpRefreshing,
 
-        // Preparation failure dialog
-        PrepTitleDefault,
-        PrepTitleMissingCore,
-        PrepHeader,
-        PrepCoreUnreadableHeader,
-        PrepCoreMissingHeader,
-        PrepCoreBundleLine,
-        PrepCoreMissingLine,
-        PrepPathLine,
-        PrepFolderLine,
-        PrepCoreFooter,
-        PrepMissingSetFolderBody,
-        PrepMissingInfoBundleBody,
-        PrepMissingSceneBundleBody,
-        PrepMissingDependencyBody,
-        PrepCorruptBundleBody,
-        PrepMissingAssetBody,
-        PrepCatalogOutOfSync,
-        PrepStillRefreshing,
-        PrepStillPreparing,
-        PrepMissingQichiRuntimeBody,
-        PrepQichiFailedHeader,
-        PrepDetailLine,
-        PrepQichiFailedFooter,
-        PrepUnresolvedHeader,
-        PrepUnresolvedFieldsLine,
-        PrepUnresolvedMissingQichi,
-        PrepUnresolvedFailedBundles,
-        PrepUnresolvedWaitTimeout,
-        PrepUnresolvedWaitStall,
-        PrepUnresolvedWaitNotResident,
-        PrepUnresolvedUnloadedBundles,
-        PrepUnresolvedNoDiyCommon,
-        PrepUnresolvedMissingCabs,
-        PrepUnresolvedNoWLoader,
-        PrepUnresolvedInstalledShared,
-        PrepUnresolvedLoadedMismatch,
-        PrepUnresolvedGeneric,
-        PrepSetupConfigHeader,
-        PrepSetupConfigBundleLine,
-        PrepSetupConfigAssetLine,
-        PrepSetupConfigReasonLine,
-        PrepSetupConfigFooter,
-        PrepRawMissingFileWithPath,
-        PrepRawMissingInfo,
-        PrepRawMissingFile,
-        PrepRawMissingFolder,
-        PrepRawUnresolved,
-        PrepRawQichi,
-        PrepRawNullRef,
-        PrepRawDependencyLoad,
-        PrepRawCatalogMissing,
-        PrepRawStillPreparing,
-        PrepRawError,
+        // Required content
+        HelpQichiMissing,
+        HelpQichiVersion,
+        HelpQichiRead,
+        HelpQichiInstall,
+        HelpSlow,
+        HelpStalled,
+        HelpPending,
+        HelpWaitFix,
+        HelpNoCommon,
+        HelpRequired,
+        HelpMatch,
+        HelpPacks,
+        HelpWeb,
+        HelpRecipes,
+        HelpFood,
+        HelpCounts,
+        HelpHorde,
+        HelpSetup,
+        HelpOther,
 
-        // Unresolved reference field names
-        FieldRecipes,
-        FieldIncludeRecipeMatchLists,
-        FieldOptionalRecipes,
-        FieldAllIngredients,
-        FieldAllCookingSteps,
-        FieldRecipeListSOs,
-        FieldPhaseRecipes,
-        FieldPlayerConfigs,
-        FieldScriptedRecipes,
-        FieldHordeWaves,
-        FieldHordeEnemies,
-        FieldHordeRecipes,
+        // Save selection and fallback
+        HelpSave,
+        HelpSaveFix,
+        HelpRetry,
+        HelpUnknown,
+
+        // Menu and loading status
+        HelpInstall,
+        HelpStale,
+        HelpMenu,
+        HelpBusy,
+        HelpListError,
+        HelpSkipped,
+        HelpOptimizing,
+        HelpRecover,
+        HelpPreserve,
+        HelpOff,
+        HelpStartup,
+        HelpUnavailable,
+        HelpLoading,
+        HelpNoPreview,
+        HelpRejoin,
+        HelpFeedback,
 
         Count
     }
@@ -180,6 +164,13 @@ namespace DIYLevelFastInit
                 try { return Localization.GetLanguage(); }
                 catch { return SupportedLanguages.English; }
             }
+        }
+
+        internal static string MapName(string name, string chinese)
+        {
+            SupportedLanguages language = CurrentLanguage;
+            bool useChinese = language == SupportedLanguages.Chinese || language == SupportedLanguages.ChineseTraditional;
+            return (useChinese || string.IsNullOrEmpty(name)) && !string.IsNullOrEmpty(chinese) ? chinese : name;
         }
 
         internal static string Get(TextKey key)
@@ -262,13 +253,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "unknown";
-            t[(int)TextKey.CommonNone] = "none";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} more)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (set: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "More Levels";
             t[(int)TextKey.MenuMoreLevelsLoading] = "More Levels (loading {0}/{1})";
@@ -276,116 +261,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Enjoy extra levels from the community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY level preparing {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY level preparing (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "common asset files {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "common asset files {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Joining the host {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Map files {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Map files {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY info checking {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY info checking {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY levels refreshing";
             t[(int)TextKey.HudLevelsLoading] = "DIY levels loading {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY common optimizing {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY common optimizing {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparing shared maps {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparing shared maps {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY previews caching {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Legacy DIYLevel FastInit detected";
-            t[(int)TextKey.ConflictLegacyMessage] = "An old DIYLevel FastInit cannot coexist with this version.\nOld DLL path:\n{0}\nExit the game, uninstall the old DLL above, then restart.\nThe new version is disabled for this session to avoid duplicate hooks.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Standalone DIYLevel ResourceReadFailureBlocker detected";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker is integrated into DIYLevel FastInit and cannot coexist with the standalone DLL.\nStandalone DLL path:\n{0}\nExit the game, uninstall the standalone DLL above, then restart.\nThe integrated failure handling is disabled for this session to avoid duplicate hooks; the rest of FastInit keeps running.";
+            t[(int)TextKey.HelpLevel] = "Can't open this level";
+            t[(int)TextKey.HelpPlugin] = "Custom levels unavailable";
+            t[(int)TextKey.HelpConflict] = "Duplicate plug-ins";
+            t[(int)TextKey.HelpDuplicate] = "Duplicate files";
+            t[(int)TextKey.HelpList] = "Level list not updated";
+            t[(int)TextKey.HelpWait] = "Still loading";
+            t[(int)TextKey.HelpOpen] = "Open folder";
+            t[(int)TextKey.HelpRefresh] = "Refresh";
+            t[(int)TextKey.HelpInstructions] = "Install guide";
+            t[(int)TextKey.HelpCopied] = "Help details copied. Paste to share.";
+            t[(int)TextKey.HelpCopyFailed] = "Could not copy. Take a screenshot for help.";
+            t[(int)TextKey.HelpOpenFailed] = "Cannot open folder. Check the installation guide.";
+            t[(int)TextKey.HelpHost] = "Host";
+            t[(int)TextKey.HelpGuest] = "Guest";
+            t[(int)TextKey.HelpLocal] = "Local";
+            t[(int)TextKey.HelpPlayers] = "Players • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Check the map version with the host, then rejoin.";
+            t[(int)TextKey.HelpHostCheck] = "Compare map versions with everyone, then select the level again.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Duplicate common asset bundles detected";
-            t[(int)TextKey.DuplicateCommonHeader] = "Duplicate common* asset bundle loads were detected, which may cause missing recipes or assets:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplicates: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Loaded by: another plugin";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Loaded from: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplicate in: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...and {0} more duplicate folder pair(s); see BepInEx log.";
-            t[(int)TextKey.DuplicateCommonFooter] = "Remove the old or redundant duplicate files and restart the game (see BepInEx log for full paths).";
+            t[(int)TextKey.HelpLegacy] = "Two versions of FastInit are installed. The new one is off.";
+            t[(int)TextKey.HelpStandalone] = "FastInit includes the save screen fix. Other speedups still work.";
+            t[(int)TextKey.HelpMoveOld] = "Quit the game. Move only the older plug-in shown below to the desktop, then restart.";
+            t[(int)TextKey.HelpMoveStandalone] = "Quit the game. Move the separate save screen fix shown below to the desktop, then restart.";
+            t[(int)TextKey.HelpDuplicates] = "Two locations contain the same file name. Recipes may be affected.";
+            t[(int)TextKey.HelpUnknownCopy] = "The other copy could not be located.";
+            t[(int)TextKey.HelpCheckCopies] = "Check for two installations. If unsure, send the list to the pack provider before removing anything.";
+            t[(int)TextKey.HelpCoreMissing] = "The main OC2DIYLevel file “common” was not found.";
+            t[(int)TextKey.HelpCoreUnreadable] = "The main OC2DIYLevel file “common” could not be opened.";
+            t[(int)TextKey.HelpCoreContent] = "Some core OC2DIYLevel content is missing.";
+            t[(int)TextKey.HelpRepairCore] = "Quit and reinstall the full OC2DIYLevel package, then restart. Keep your maps and saves.";
+            t[(int)TextKey.HelpCheckCore] = "Compare the OC2DIYLevel folder with the original package. Reinstall only if files are missing.";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel Resource Load Failed";
-            t[(int)TextKey.FailureHeader] = "A required DIYLevel resource could not be loaded or used. Check prerequisites and map conflicts.";
-            t[(int)TextKey.FailureLevelSet] = "Level set: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", level: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Missing/unloaded bundle: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Resource: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Template: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Error: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "unknown resource";
-            t[(int)TextKey.FailureUnknownBundle] = "unknown bundle";
-            t[(int)TextKey.FailureNullRefWithCaller] = "prerequisite resource reference is null (caller {0}; asset path unavailable)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "prerequisite resource reference is null (asset path unavailable)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel Initialization";
-            t[(int)TextKey.FailureErrBundleLoad] = "Could not load bundle \"{0}\" (missing DLC, prerequisite pack, or map conflict)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Referenced prerequisite asset is null (missing dependency pack or version mismatch)";
-            t[(int)TextKey.FailureErrNullTarget] = "Target asset is missing or returned null (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Required file not found ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Required folder not found ({0})";
+            t[(int)TextKey.HelpNoSet] = "The map folder was not found.";
+            t[(int)TextKey.HelpNoInfo] = "The map pack’s level list file was not found.";
+            t[(int)TextKey.HelpUnpack] = "Check for a nested folder. Files starting with “info” should be directly in the map folder. If missing, extract the entire pack again.";
+            t[(int)TextKey.HelpNoScene] = "The map file for this level was not found.";
+            t[(int)TextKey.HelpRepairMap] = "Quit and extract this entire map pack again. Keep the original file names, then restart.";
+            t[(int)TextKey.HelpNoFile] = "A required file was not found.";
+            t[(int)TextKey.HelpRead] = "A required file could not be opened.";
+            t[(int)TextKey.HelpAccess] = "The game cannot access a folder or file.";
+            t[(int)TextKey.HelpReadFix] = "Wait for copying and extraction to finish, then restart. If it persists, check the installation folder and version.";
+            t[(int)TextKey.HelpNoData] = "The map pack has no playable data for this level.";
+            t[(int)TextKey.HelpNotListed] = "This level is not on the current list.";
+            t[(int)TextKey.HelpRefreshFix] = "In “{0}”, choose “{1}” at the top and select again. If missing, check that the whole pack was extracted.";
+            t[(int)TextKey.HelpPreparing] = "Wait for the map to appear, then select it once.";
+            t[(int)TextKey.HelpRefreshing] = "Updating the list. Select again when refresh is available.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Resource Load Failed";
-            t[(int)TextKey.PrepTitleMissingCore] = "Missing DIYLevel Core File";
-            t[(int)TextKey.PrepHeader] = "Preparing custom level \"{0}\"{1} failed; loading was stopped.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Core DIYLevel bundle could not be loaded; custom levels cannot be enabled.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Core DIYLevel resource is missing; custom levels cannot be enabled.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Bundle: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Missing: {0}";
-            t[(int)TextKey.PrepPathLine] = "Path: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Folder: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Reinstall OC2DIYLevel completely and restart the game.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Missing level set folder: {0}\nPath: {1}\nRefresh the level list or reinstall this level set.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Missing level set info file (info*): {0}\nFolder: {1}\nCheck that the level pack was extracted completely, or reinstall it.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Missing level scene file: {0}\nPath: {1}\nReinstall this level set and verify the scene file was not deleted or renamed.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Missing dependency bundle file: {0}\nPath: {1}\nReinstall the required level set or prerequisite bundle.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Could not read bundle file: {0}\nReason: file may be corrupted, incomplete, or locked{1}.\nRe-download and reinstall this level pack (see BepInEx log for full path).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Missing level data in bundle: {0} -> {1}\nRefresh the level list, or reinstall this level set if it persists.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Custom level \"{0}\" is not in the current level catalog; loading was stopped.\nRefresh the level list or wait for startup scanning to finish, then try again.";
-            t[(int)TextKey.PrepStillRefreshing] = "Custom level \"{0}\" is not ready yet: catalog refresh is in progress.\nWait for the corner progress indicator to finish and try again.";
-            t[(int)TextKey.PrepStillPreparing] = "Custom level \"{0}\" is not ready yet: level bundles are still preparing.\nWait for the corner progress indicator to finish and try again.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Missing prerequisite runtime: QichiRuntime (qichi_assets)\nInstall the QichiRuntime plugin required by this map and restart the game.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Failed to load Qichi prerequisite bundle (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Detail: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Verify your QichiRuntime version and qichi_assets file, then restart.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Custom level \"{0}\"{1} is missing prerequisite resources; loading was stopped.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Unresolved fields: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Missing prerequisite runtime: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Shared bundle(s) failed to load: {0} (file may be corrupted; reinstall).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "timed out";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "stalled";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "not resident";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Dependency bundle(s) not loaded: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "No OC2DIYLevel shared packs (common01, etc.) found; check your OC2DIYLevel installation.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} external CAB reference(s) not found in installed packs ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "WLoader shared packs (commonW*) were not detected: install OC2DIYLevelRuntimeWLoader for web-exported levels, or install the missing prerequisite pack/runtime.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Installed shared packs: {0}. You may be missing newer WLoader packs, another level set, or a map-specific runtime (see BepInEx log for full CAB list).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Referenced shared bundle(s) ({0}) are loaded, but required assets inside them are missing. Update/reinstall your dependency packs or OC2DIYLevel and check for stale duplicate files (see BepInEx log).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Could not resolve external level references. Check for missing or outdated prerequisite packs (see BepInEx log).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Building config for custom level \"{0}\"{1} failed; loading was stopped.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Bundle: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Asset: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Reason: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Check prerequisite packs, DLC assets, or map conflicts (see BepInEx log).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Missing file: {0}\nPath: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Missing level set info bundle (info*); check the level set folder.";
-            t[(int)TextKey.PrepRawMissingFile] = "Missing file: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Missing folder: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Unresolved external level references (missing shared packs common*/commonW*, prerequisite set, or version mismatch; see BepInEx log).\nDetail: {0}";
-            t[(int)TextKey.PrepRawQichi] = "Qichi runtime (QichiRuntime / qichi_assets) is missing or failed to load.\nDetail: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "A required level asset or prerequisite returned null (NullReferenceException). Check missing dependency packs, DLC assets, or map conflicts (see BepInEx log).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Failed to load level dependency bundle (file may be missing or corrupted): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Level is not in the current catalog. Refresh the level list or wait for startup loading to finish.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Level bundles are still preparing or refreshing. Wait for the corner progress indicator to finish.";
-            t[(int)TextKey.PrepRawError] = "Error: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "This level needs the Qichi plug-in. The game could not find it.";
+            t[(int)TextKey.HelpQichiVersion] = "The installed Qichi plug-in is incompatible.";
+            t[(int)TextKey.HelpQichiRead] = "The Qichi background could not be loaded.";
+            t[(int)TextKey.HelpQichiInstall] = "Install or enable the required QichiRuntime version with qichi_assets as described by the author, then restart.";
+            t[(int)TextKey.HelpSlow] = "The map took too long to load.";
+            t[(int)TextKey.HelpStalled] = "Map loading stopped progressing.";
+            t[(int)TextKey.HelpPending] = "Some content is still loading.";
+            t[(int)TextKey.HelpWaitFix] = "Return to the list and try once loading finishes. If it stalls again, send a screenshot to the maintainer.";
+            t[(int)TextKey.HelpNoCommon] = "Could not find the maps’ shared OC2DIYLevel files.";
+            t[(int)TextKey.HelpRequired] = "Some content needed by this level could not be found.";
+            t[(int)TextKey.HelpMatch] = "Files opened, but some level content is missing.";
+            t[(int)TextKey.HelpPacks] = "Check the required map packs and plug-in versions in the map instructions. If they match, send the details to the map author.";
+            t[(int)TextKey.HelpWeb] = "Check the map instructions. Install OC2DIYLevelRuntimeWLoader only if required. If unsure, ask the map author.";
+            t[(int)TextKey.HelpRecipes] = "Recipes or the order sequence are incomplete.";
+            t[(int)TextKey.HelpFood] = "Ingredients or cooking steps are incomplete.";
+            t[(int)TextKey.HelpCounts] = "Settings for one or more player counts are missing.";
+            t[(int)TextKey.HelpHorde] = "Horde enemies, waves or recipes are incomplete.";
+            t[(int)TextKey.HelpSetup] = "Could not load this level’s settings.";
+            t[(int)TextKey.HelpOther] = "Try another level in this pack. For one level, ask the map author. For several packs, contact the plug-in maintainer.";
 
-            t[(int)TextKey.FieldRecipes] = "recipes";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "recipe match lists";
-            t[(int)TextKey.FieldOptionalRecipes] = "optional recipes";
-            t[(int)TextKey.FieldAllIngredients] = "ingredients";
-            t[(int)TextKey.FieldAllCookingSteps] = "cooking steps";
-            t[(int)TextKey.FieldRecipeListSOs] = "phase recipe lists";
-            t[(int)TextKey.FieldPhaseRecipes] = "phase recipes";
-            t[(int)TextKey.FieldPlayerConfigs] = "player-count configs";
-            t[(int)TextKey.FieldScriptedRecipes] = "scripted recipes";
-            t[(int)TextKey.FieldHordeWaves] = "horde waves";
-            t[(int)TextKey.FieldHordeEnemies] = "horde enemies";
-            t[(int)TextKey.FieldHordeRecipes] = "horde recipes";
+            t[(int)TextKey.HelpSave] = "Level data could not be read during save selection.";
+            t[(int)TextKey.HelpSaveFix] = "Press OK and try again once the save window closes. Keep your saves. If it persists, contact the map author.";
+            t[(int)TextKey.HelpRetry] = "Try again, then try another level in the same pack. Send the results and details to the author.";
+            t[(int)TextKey.HelpUnknown] = "The level could not open. The cause is unclear.";
+
+            t[(int)TextKey.HelpInstall] = "Quit. Extract each map pack into its own folder under levels. Install the plug-ins and versions listed by the author, then restart.";
+            t[(int)TextKey.HelpStale] = "Still using the previous map list. Check the version after restarting.";
+            t[(int)TextKey.HelpMenu] = "Reopen More Levels to see the updated list.";
+            t[(int)TextKey.HelpBusy] = "Finish the current action, then refresh from the main menu.";
+            t[(int)TextKey.HelpListError] = "List update failed. Finish copying the maps and refresh. If it fails again, restart.";
+            t[(int)TextKey.HelpSkipped] = "These map packs could not be listed.";
+            t[(int)TextKey.HelpOptimizing] = "Preparing map files. Please wait.";
+            t[(int)TextKey.HelpRecover] = "Map recovery not confirmed";
+            t[(int)TextKey.HelpPreserve] = "Keep the map and its backups. Do not overwrite them. Send the details to the maintainer and try another map for now.";
+            t[(int)TextKey.HelpOff] = "FastInit is off. Play as usual and check plug-in versions later.";
+            t[(int)TextKey.HelpStartup] = "Restart once. If “{0}” still won't open, check the OC2DIYLevel installation.";
+            t[(int)TextKey.HelpUnavailable] = "Details unavailable. If the level won't open, take a screenshot for help.";
+            t[(int)TextKey.HelpLoading] = "Still loading. No need to click again.";
+            t[(int)TextKey.HelpNoPreview] = "No preview. You can still select the level.";
+            t[(int)TextKey.HelpRejoin] = "Disconnected. Please rejoin the lobby.";
+            t[(int)TextKey.HelpFeedback] = "If graphics or recipes looked wrong, send the level name and a screenshot to the author.";
             return t;
         }
 
@@ -393,13 +367,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "未知";
-            t[(int)TextKey.CommonNone] = "无";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（另有 {0} 个）";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = " 等";
-            t[(int)TextKey.CommonFieldCount] = "{0}×{1}";
-            t[(int)TextKey.CommonParenthetical] = "（{0}）";
-            t[(int)TextKey.CommonSetSuffix] = "（关卡集：{0}）";
 
             t[(int)TextKey.MenuMoreLevels] = "更多关卡";
             t[(int)TextKey.MenuMoreLevelsLoading] = "更多关卡（加载中 {0}/{1}）";
@@ -407,116 +375,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "游玩来自玩家社区的更多关卡！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 关卡准备中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 关卡准备中（客机）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共享资源包 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共享资源包 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "正在加入房主的关卡 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "地图素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "地图素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 关卡包检查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 关卡包检查中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 关卡列表刷新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 关卡加载中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包优化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包优化中 {0}/{1}：{2}";
+            t[(int)TextKey.HudCommonOptimizing] = "正在准备通用地图素材 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "正在准备通用地图素材 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面缓存中 {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "检测到旧版 DIYLevel 快速载入（启动速度优化）";
-            t[(int)TextKey.ConflictLegacyMessage] = "检测到旧版 DIYLevel 快速载入（启动速度优化），不能与新版共存。\n旧版路径：\n{0}\n请退出游戏，卸载上述旧版 DLL 后重启游戏。\n本次启动已停用新版，避免重复安装补丁。";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "检测到独立版 DIYLevel 选档空白修复（ResourceReadFailureBlocker）";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "选档空白修复（ResourceReadFailureBlocker）已集成进 DIYLevel 快速载入（启动速度优化），独立版不能共存。\n独立版路径：\n{0}\n请退出游戏，卸载上述独立版 DLL 后重启游戏。\n本次启动已停用集成的失败拦截功能，避免重复安装补丁；快速载入等其他功能不受影响。";
+            t[(int)TextKey.HelpLevel] = "无法进入这关";
+            t[(int)TextKey.HelpPlugin] = "自定义关卡暂不可用";
+            t[(int)TextKey.HelpConflict] = "插件装重复了";
+            t[(int)TextKey.HelpDuplicate] = "发现同名文件";
+            t[(int)TextKey.HelpList] = "关卡列表未更新";
+            t[(int)TextKey.HelpWait] = "地图还在准备";
+            t[(int)TextKey.HelpOpen] = "打开文件夹";
+            t[(int)TextKey.HelpRefresh] = "刷新列表";
+            t[(int)TextKey.HelpInstructions] = "安装说明";
+            t[(int)TextKey.HelpCopied] = "求助信息已复制，可直接粘贴。";
+            t[(int)TextKey.HelpCopyFailed] = "复制失败，请截图求助。";
+            t[(int)TextKey.HelpOpenFailed] = "打不开文件夹，请按安装说明查找。";
+            t[(int)TextKey.HelpHost] = "房主";
+            t[(int)TextKey.HelpGuest] = "加入房间的玩家";
+            t[(int)TextKey.HelpLocal] = "本地游玩";
+            t[(int)TextKey.HelpPlayers] = "{0} 人";
+            t[(int)TextKey.HelpGuestCheck] = "请和房主核对地图版本，补齐后重新加入。";
+            t[(int)TextKey.HelpHostCheck] = "请大家核对地图版本，再由你重新选关。";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "检测到重复的 common 资源包";
-            t[(int)TextKey.DuplicateCommonHeader] = "检测到以下 common* 资源包存在重复加载，可能导致关卡缺少菜谱或素材：";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "重复文件：{0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "已加载来源：其他插件";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "已加载目录：{0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "重复目录：{0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "……另有 {0} 组重复目录，完整列表见 BepInEx 日志。";
-            t[(int)TextKey.DuplicateCommonFooter] = "请清理旧版或多余的重复文件后重启游戏（完整路径见 BepInEx 日志）。";
+            t[(int)TextKey.HelpLegacy] = "装了两个版本的快速载入，本次新版未启用。";
+            t[(int)TextKey.HelpStandalone] = "快速载入已包含选档修复，其他加速功能仍可用。";
+            t[(int)TextKey.HelpMoveOld] = "退出游戏，只把下方标出的旧插件移到桌面备份，再重开游戏。";
+            t[(int)TextKey.HelpMoveStandalone] = "退出游戏，把下方的独立选档修复移到桌面备份，再重开游戏。";
+            t[(int)TextKey.HelpDuplicates] = "两处都有同名素材，可能影响菜谱。";
+            t[(int)TextKey.HelpUnknownCopy] = "另一份文件的位置还不确定。";
+            t[(int)TextKey.HelpCheckCopies] = "先核对是否装了两套插件。不确定就把清单发给安装包提供者，别直接删文件。";
+            t[(int)TextKey.HelpCoreMissing] = "找不到 OC2DIYLevel 的基础文件 common。";
+            t[(int)TextKey.HelpCoreUnreadable] = "无法打开 OC2DIYLevel 的基础文件 common。";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel 的基础内容不完整。";
+            t[(int)TextKey.HelpRepairCore] = "退出游戏，完整解压同一版本的 OC2DIYLevel 主插件，再重开游戏。保留地图和存档。";
+            t[(int)TextKey.HelpCheckCore] = "对照原安装包检查 OC2DIYLevel 文件夹。确认少了文件，再退出游戏补装主插件。";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel 资源读取失败";
-            t[(int)TextKey.FailureHeader] = "必需的 DIYLevel 资源加载或使用失败，请检查前置依赖包、DLC 资源或地图冲突。";
-            t[(int)TextKey.FailureLevelSet] = "所属关卡集：{0}（{1}）";
-            t[(int)TextKey.FailureLevelSuffix] = "，关卡：{0}（{1}）";
-            t[(int)TextKey.FailureMissingBundleLine] = "缺失或未加载的资源包：{0}";
-            t[(int)TextKey.FailureResourceLine] = "缺失资源：{0}";
-            t[(int)TextKey.FailureTemplateLine] = "配置模板：{0}";
-            t[(int)TextKey.FailureErrorLine] = "错误原因：{0}";
-            t[(int)TextKey.FailureUnknownResource] = "未知资源";
-            t[(int)TextKey.FailureUnknownBundle] = "未知资源包";
-            t[(int)TextKey.FailureNullRefWithCaller] = "前置资源引用为空（调用方 {0}，无法解析具体资源路径）";
-            t[(int)TextKey.FailureNullRefNoCaller] = "前置资源引用为空（无法解析具体资源路径）";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel 初始化";
-            t[(int)TextKey.FailureErrBundleLoad] = "无法加载资源包 \"{0}\"（可能缺少对应 DLC、前置资源包或存在地图冲突）";
-            t[(int)TextKey.FailureErrNullPrereq] = "关卡引用的前置资源对象为空（可能缺少依赖包或版本不匹配）";
-            t[(int)TextKey.FailureErrNullTarget] = "目标资源缺失或加载返回空值（NullReferenceException）";
-            t[(int)TextKey.FailureErrFileNotFound] = "找不到所需文件（{0}）";
-            t[(int)TextKey.FailureErrFolderNotFound] = "找不到所需目录（{0}）";
+            t[(int)TextKey.HelpNoSet] = "找不到这张地图的文件夹。";
+            t[(int)TextKey.HelpNoInfo] = "找不到地图包的关卡列表文件。";
+            t[(int)TextKey.HelpUnpack] = "检查是否多套了一层文件夹。打开地图包应直接看到以 info 开头的文件。找不到就重新完整解压。";
+            t[(int)TextKey.HelpNoScene] = "找不到这关的地图文件。";
+            t[(int)TextKey.HelpRepairMap] = "退出游戏，重新完整解压这个地图包，保留原文件名，再重开游戏。";
+            t[(int)TextKey.HelpNoFile] = "游戏没有找到需要的文件。";
+            t[(int)TextKey.HelpRead] = "游戏打不开需要的文件。";
+            t[(int)TextKey.HelpAccess] = "游戏无法访问文件夹或文件。";
+            t[(int)TextKey.HelpReadFix] = "等复制和解压结束后再重开游戏。仍失败就核对安装位置和版本。";
+            t[(int)TextKey.HelpNoData] = "地图包里没找到这关的玩法信息。";
+            t[(int)TextKey.HelpNotListed] = "当前列表里找不到这关。";
+            t[(int)TextKey.HelpRefreshFix] = "回到「{0}」，点第一项「{1}」后重选。仍找不到就检查地图是否完整解压。";
+            t[(int)TextKey.HelpPreparing] = "等地图出现在列表后再选，不用重复点击。";
+            t[(int)TextKey.HelpRefreshing] = "正在更新列表，等刷新按钮恢复后再选。";
 
-            t[(int)TextKey.PrepTitleDefault] = "资源加载失败";
-            t[(int)TextKey.PrepTitleMissingCore] = "DIYLevel 核心文件缺失";
-            t[(int)TextKey.PrepHeader] = "自定义关卡 \"{0}\"{1} 资源准备失败，已停止加载。";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "DIYLevel 核心资源包损坏或无法读取，自定义关卡无法启用。";
-            t[(int)TextKey.PrepCoreMissingHeader] = "DIYLevel 核心资源缺失，自定义关卡无法启用。";
-            t[(int)TextKey.PrepCoreBundleLine] = "问题文件：{0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "缺少内容：{0}";
-            t[(int)TextKey.PrepPathLine] = "完整路径：{0}";
-            t[(int)TextKey.PrepFolderLine] = "所在目录：{0}";
-            t[(int)TextKey.PrepCoreFooter] = "请重新完整安装 OC2DIYLevel 插件后重启游戏。";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "缺少关卡集目录：{0}\n完整路径：{1}\n请点击「刷新关卡列表」，或重新安装该关卡集。";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "缺少关卡集信息文件（info*）：{0}\n所在目录：{1}\n请检查地图包是否完整解压，或重新安装该关卡集。";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "缺少关卡场景文件：{0}\n完整路径：{1}\n请重新安装该关卡集，并确认场景文件未被删除或改名。";
-            t[(int)TextKey.PrepMissingDependencyBody] = "缺少依赖资源包文件：{0}\n完整路径：{1}\n请重新安装对应的关卡集或前置资源包。";
-            t[(int)TextKey.PrepCorruptBundleBody] = "无法读取资源包文件：{0}\n原因：文件可能损坏、不完整或被占用{1}。\n请重新下载并安装该地图包（完整路径见 BepInEx 日志）。";
-            t[(int)TextKey.PrepMissingAssetBody] = "资源包内缺少关卡配置：{0} -> {1}\n请点击「刷新关卡列表」；若仍失败，请重新安装该关卡集。";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "自定义关卡 \"{0}\" 不在当前关卡目录中，已停止加载。\n请点击「刷新关卡列表」或等待启动扫描完成后重试。";
-            t[(int)TextKey.PrepStillRefreshing] = "自定义关卡 \"{0}\" 暂时无法进入：关卡列表正在刷新中。\n请等待右上角进度完成后再重新选择关卡。";
-            t[(int)TextKey.PrepStillPreparing] = "自定义关卡 \"{0}\" 暂时无法进入：关卡资源包正在初始化优化中。\n请等待右上角进度完成后再重新选择关卡。";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "缺少前置运行库：七池地图运行库（QichiRuntime / qichi_assets）\n请按地图说明安装 QichiRuntime 插件后重启游戏。";
-            t[(int)TextKey.PrepQichiFailedHeader] = "七池运行库前置资源（qichi_assets）加载失败。";
-            t[(int)TextKey.PrepDetailLine] = "详情：{0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "请检查 QichiRuntime 版本与 qichi_assets 文件是否完整后重启游戏。";
-            t[(int)TextKey.PrepUnresolvedHeader] = "自定义关卡 \"{0}\"{1} 缺少前置资源，已停止加载。";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "缺失配置项：{0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "缺少前置运行库：七池地图运行库（QichiRuntime / qichi_assets）。";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "加载失败的共享包：{0}（文件可能损坏，请重新安装）。";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "等待超时";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "加载停滞";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "未完成加载";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "未加载完成的依赖包：{0}（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "未检测到 OC2DIYLevel 共享包（common01 等），请检查 OC2DIYLevel 是否完整安装。";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "有 {0} 个外部资源依赖未在已安装包中找到（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "未检测到 WLoader 共享包（commonW*）：若为 Web 编辑器导出关卡，请安装 OC2DIYLevelRuntimeWLoader；否则请安装所需前置地图包或专用运行库。";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "当前已安装共享包：{0}。可能缺少新版 WLoader 共享包、其他前置关卡集或地图专用运行库（完整 CAB 列表见 BepInEx 日志）。";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "本关引用的共享包（{0}）已加载，但缺少对应资源项。通常是共享依赖包或 OC2DIYLevel 版本过旧/不匹配，或存在旧版重复文件覆盖（详见 BepInEx 日志）。";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "无法解析关卡引用的外部资源，请检查是否缺少前置依赖包或版本不匹配（详见 BepInEx 日志）。";
-            t[(int)TextKey.PrepSetupConfigHeader] = "自定义关卡 \"{0}\"{1} 生成配置失败，已停止加载。";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "涉及资源包：{0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "涉及资源：{0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "原因：{0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "请检查前置依赖包、DLC 资源或地图冲突（详见 BepInEx 日志）。";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "缺少文件：{0}\n完整路径：{1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "缺少关卡集信息文件（info*），请检查该关卡集目录是否完整。";
-            t[(int)TextKey.PrepRawMissingFile] = "缺少文件：{0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "缺少目录：{0}";
-            t[(int)TextKey.PrepRawUnresolved] = "关卡引用的前置资源未能解析（可能缺少共享依赖包 common*/commonW*、前置关卡集或版本不匹配，详见 BepInEx 日志）。\n详情：{0}";
-            t[(int)TextKey.PrepRawQichi] = "七池地图运行库（QichiRuntime / qichi_assets）缺失或加载失败，请检查运行库安装。\n详情：{0}";
-            t[(int)TextKey.PrepRawNullRef] = "必需的关卡资源或前置依赖返回空值（NullReferenceException），请检查缺少的前置资源包、DLC 资源或地图冲突（详见 BepInEx 日志）。";
-            t[(int)TextKey.PrepRawDependencyLoad] = "无法加载关卡依赖资源包（文件可能缺失或损坏）：{0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "关卡不在当前目录中，请点击「刷新关卡列表」或等待启动扫描完成后重试。";
-            t[(int)TextKey.PrepRawStillPreparing] = "关卡资源包正在初始化或刷新中，请等待右上角进度完成后重试。";
-            t[(int)TextKey.PrepRawError] = "错误原因：{0}";
+            t[(int)TextKey.HelpQichiMissing] = "这关需要七池地图插件，游戏没有找到它。";
+            t[(int)TextKey.HelpQichiVersion] = "已找到七池地图插件，但当前版本无法配合使用。";
+            t[(int)TextKey.HelpQichiRead] = "七池地图的背景文件打不开。";
+            t[(int)TextKey.HelpQichiInstall] = "按地图说明安装或启用指定版本的 QichiRuntime，连同 qichi_assets 一起解压，再重开游戏。";
+            t[(int)TextKey.HelpSlow] = "这次等待时间太长，地图还没准备好。";
+            t[(int)TextKey.HelpStalled] = "地图加载进度一直没有变化。";
+            t[(int)TextKey.HelpPending] = "部分内容还没准备好。";
+            t[(int)TextKey.HelpWaitFix] = "回到列表，等加载完成再选一次。仍卡在同一处请把进度截图发给维护者。";
+            t[(int)TextKey.HelpNoCommon] = "没找到主插件随附的地图素材。";
+            t[(int)TextKey.HelpRequired] = "这关需要的部分内容没找到。";
+            t[(int)TextKey.HelpMatch] = "文件已打开，但这关需要的内容不完整。";
+            t[(int)TextKey.HelpPacks] = "对照地图说明，核对必装地图和插件的版本。都装齐了就把求助信息发给地图作者。";
+            t[(int)TextKey.HelpWeb] = "先看地图说明。只有作者要求时才补装 OC2DIYLevelRuntimeWLoader。无法确认就问地图作者。";
+            t[(int)TextKey.HelpRecipes] = "这关的菜谱或出餐顺序没读全。";
+            t[(int)TextKey.HelpFood] = "这关的食材或做菜步骤没读全。";
+            t[(int)TextKey.HelpCounts] = "这关给不同人数准备的玩法设置不完整。";
+            t[(int)TextKey.HelpHorde] = "这关的敌人、波次或菜谱没读全。";
+            t[(int)TextKey.HelpSetup] = "没能读到这关的玩法设置。";
+            t[(int)TextKey.HelpOther] = "试试同包另一关。只影响这关请联系地图作者，多个地图包都失败请联系插件维护者。";
 
-            t[(int)TextKey.FieldRecipes] = "菜谱";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "菜谱匹配表";
-            t[(int)TextKey.FieldOptionalRecipes] = "可选菜谱";
-            t[(int)TextKey.FieldAllIngredients] = "食材";
-            t[(int)TextKey.FieldAllCookingSteps] = "烹饪步骤";
-            t[(int)TextKey.FieldRecipeListSOs] = "阶段菜谱列表";
-            t[(int)TextKey.FieldPhaseRecipes] = "阶段菜谱";
-            t[(int)TextKey.FieldPlayerConfigs] = "人数配置";
-            t[(int)TextKey.FieldScriptedRecipes] = "固定顺序菜谱";
-            t[(int)TextKey.FieldHordeWaves] = "持久战波次";
-            t[(int)TextKey.FieldHordeEnemies] = "持久战敌人";
-            t[(int)TextKey.FieldHordeRecipes] = "持久战菜谱";
+            t[(int)TextKey.HelpSave] = "选档时没能读全关卡内容。";
+            t[(int)TextKey.HelpSaveFix] = "按确定，等选档窗口关闭后再选一次。无需删除存档。仍失败请联系地图作者。";
+            t[(int)TextKey.HelpRetry] = "重选一次。仍失败时，试同包另一关，把结果和求助信息发给作者。";
+            t[(int)TextKey.HelpUnknown] = "这次没能打开关卡，暂时没查到原因。";
+
+            t[(int)TextKey.HelpInstall] = "退出游戏。把地图包完整解压到 levels 下，每个地图包一个文件夹。插件按作者指定的版本和位置安装，再重开游戏。";
+            t[(int)TextKey.HelpStale] = "仍在用旧列表。请重开游戏后核对地图版本。";
+            t[(int)TextKey.HelpMenu] = "请重新打开「更多关卡」查看更新后的列表。";
+            t[(int)TextKey.HelpBusy] = "当前操作结束后，回到主菜单再刷新。";
+            t[(int)TextKey.HelpListError] = "列表没能更新。等地图复制完成再刷新，仍失败请重开游戏。";
+            t[(int)TextKey.HelpSkipped] = "以下地图包没能加入列表。";
+            t[(int)TextKey.HelpOptimizing] = "正在准备地图文件，请稍等。";
+            t[(int)TextKey.HelpRecover] = "未能确认地图文件已恢复";
+            t[(int)TextKey.HelpPreserve] = "先别覆盖或删除地图和备份。请把求助信息发给插件维护者，暂时换其他地图玩。";
+            t[(int)TextKey.HelpOff] = "快速载入未启用。可先照常玩，稍后核对插件版本。";
+            t[(int)TextKey.HelpStartup] = "重开游戏一次。若仍打不开「{0}」，请核对 OC2DIYLevel 是否安装完整。";
+            t[(int)TextKey.HelpUnavailable] = "详细错误提示暂不可用。若进不了关，请截图求助。";
+            t[(int)TextKey.HelpLoading] = "还在加载，不用重复点击。";
+            t[(int)TextKey.HelpNoPreview] = "暂无预览图，可以直接选关。";
+            t[(int)TextKey.HelpRejoin] = "联机已断开，请重新加入房间。";
+            t[(int)TextKey.HelpFeedback] = "若这局画面或菜谱异常，请把关卡名和截图发给作者。";
             return t;
         }
 
@@ -524,13 +481,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "未知";
-            t[(int)TextKey.CommonNone] = "無";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（另有 {0} 個）";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = " 等";
-            t[(int)TextKey.CommonFieldCount] = "{0}×{1}";
-            t[(int)TextKey.CommonParenthetical] = "（{0}）";
-            t[(int)TextKey.CommonSetSuffix] = "（關卡集：{0}）";
 
             t[(int)TextKey.MenuMoreLevels] = "更多關卡";
             t[(int)TextKey.MenuMoreLevelsLoading] = "更多關卡（載入中 {0}/{1}）";
@@ -538,116 +489,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "遊玩來自玩家社群的更多關卡！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 關卡準備中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 關卡準備中（客機）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共享資源包 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共享資源包 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "正在加入房主的關卡 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "地圖素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "地圖素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 關卡包檢查中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 關卡包檢查中 {0}/{1}：{2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 關卡清單重新整理中";
             t[(int)TextKey.HudLevelsLoading] = "DIY 關卡載入中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共享包最佳化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共享包最佳化中 {0}/{1}：{2}";
+            t[(int)TextKey.HudCommonOptimizing] = "正在準備共用地圖素材 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "正在準備共用地圖素材 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 封面快取中 {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "偵測到舊版 DIYLevel 快速載入";
-            t[(int)TextKey.ConflictLegacyMessage] = "偵測到舊版 DIYLevel 快速載入，無法與新版共存。\n舊版路徑：\n{0}\n請結束遊戲、移除上述舊版 DLL 後重新啟動。\n本次啟動已停用新版，避免重複安裝補丁。";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "偵測到獨立版 DIYLevel ResourceReadFailureBlocker";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker 已整合進 DIYLevel 快速載入，無法與獨立版共存。\n獨立版路徑：\n{0}\n請結束遊戲、移除上述獨立版 DLL 後重新啟動。\n本次啟動已停用內建失敗攔截功能，其餘功能不受影響。";
+            t[(int)TextKey.HelpLevel] = "無法進入這一關";
+            t[(int)TextKey.HelpPlugin] = "自訂關卡暫時無法使用";
+            t[(int)TextKey.HelpConflict] = "重複安裝了插件";
+            t[(int)TextKey.HelpDuplicate] = "發現同名檔案";
+            t[(int)TextKey.HelpList] = "關卡清單未更新";
+            t[(int)TextKey.HelpWait] = "地圖準備中";
+            t[(int)TextKey.HelpOpen] = "開啟資料夾";
+            t[(int)TextKey.HelpRefresh] = "重新整理";
+            t[(int)TextKey.HelpInstructions] = "安裝說明";
+            t[(int)TextKey.HelpCopied] = "已複製求助資訊，可直接貼上。";
+            t[(int)TextKey.HelpCopyFailed] = "複製失敗，請截圖求助。";
+            t[(int)TextKey.HelpOpenFailed] = "無法開啟資料夾，請參閱安裝說明。";
+            t[(int)TextKey.HelpHost] = "房主";
+            t[(int)TextKey.HelpGuest] = "加入房間的玩家";
+            t[(int)TextKey.HelpLocal] = "本機遊玩";
+            t[(int)TextKey.HelpPlayers] = "{0} 人";
+            t[(int)TextKey.HelpGuestCheck] = "請與房主核對地圖版本，補齊後重新加入。";
+            t[(int)TextKey.HelpHostCheck] = "請大家核對地圖版本，再由你重新選關。";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "偵測到重複的 common 資源包";
-            t[(int)TextKey.DuplicateCommonHeader] = "偵測到以下 common* 資源包重複載入，可能導致關卡缺少食譜或素材：";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "重複檔案：{0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "已載入來源：其他外掛";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "已載入目錄：{0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "重複目錄：{0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "……另有 {0} 組重複目錄，完整清單請見 BepInEx 日誌。";
-            t[(int)TextKey.DuplicateCommonFooter] = "請清理舊版或多餘的重複檔案後重新啟動遊戲（完整路徑請見 BepInEx 日誌）。";
+            t[(int)TextKey.HelpLegacy] = "快速載入裝了兩個版本，這次未啟用新版。";
+            t[(int)TextKey.HelpStandalone] = "快速載入已包含選擇存檔修復，其他加速功能仍可用。";
+            t[(int)TextKey.HelpMoveOld] = "退出遊戲，只把下方標示的舊插件移到桌面備份，再重開遊戲。";
+            t[(int)TextKey.HelpMoveStandalone] = "退出遊戲，把下方的獨立存檔選擇修復插件移到桌面備份，再重開遊戲。";
+            t[(int)TextKey.HelpDuplicates] = "兩處都有同名素材，可能影響食譜。";
+            t[(int)TextKey.HelpUnknownCopy] = "另一份檔案的位置還不確定。";
+            t[(int)TextKey.HelpCheckCopies] = "先確認是否裝了兩套插件。不確定就把清單傳給安裝包提供者，別直接刪除檔案。";
+            t[(int)TextKey.HelpCoreMissing] = "找不到 OC2DIYLevel 的基礎檔案 common。";
+            t[(int)TextKey.HelpCoreUnreadable] = "無法開啟 OC2DIYLevel 的基礎檔案 common。";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel 的基礎內容不完整。";
+            t[(int)TextKey.HelpRepairCore] = "退出遊戲，完整解壓縮同一版本的 OC2DIYLevel 主插件，再重開遊戲。保留地圖和存檔。";
+            t[(int)TextKey.HelpCheckCore] = "對照原安裝包檢查 OC2DIYLevel 資料夾。確認缺少檔案後，再退出遊戲補裝主插件。";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel 資源讀取失敗";
-            t[(int)TextKey.FailureHeader] = "必需的 DIYLevel 資源載入或使用失敗，請檢查前置相依套件、DLC 資源或地圖衝突。";
-            t[(int)TextKey.FailureLevelSet] = "所屬關卡集：{0}（{1}）";
-            t[(int)TextKey.FailureLevelSuffix] = "，關卡：{0}（{1}）";
-            t[(int)TextKey.FailureMissingBundleLine] = "缺少或未載入的資源包：{0}";
-            t[(int)TextKey.FailureResourceLine] = "缺少資源：{0}";
-            t[(int)TextKey.FailureTemplateLine] = "設定範本：{0}";
-            t[(int)TextKey.FailureErrorLine] = "錯誤原因：{0}";
-            t[(int)TextKey.FailureUnknownResource] = "未知資源";
-            t[(int)TextKey.FailureUnknownBundle] = "未知資源包";
-            t[(int)TextKey.FailureNullRefWithCaller] = "前置資源參照為空（呼叫端 {0}，無法解析實際資源路徑）";
-            t[(int)TextKey.FailureNullRefNoCaller] = "前置資源參照為空（無法解析實際資源路徑）";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel 初始化";
-            t[(int)TextKey.FailureErrBundleLoad] = "無法載入資源包 \"{0}\"（可能缺少對應 DLC、前置資源包或存在地圖衝突）";
-            t[(int)TextKey.FailureErrNullPrereq] = "關卡參照的前置資源物件為空（可能缺少相依套件或版本不相符）";
-            t[(int)TextKey.FailureErrNullTarget] = "目標資源缺失或載入傳回空值（NullReferenceException）";
-            t[(int)TextKey.FailureErrFileNotFound] = "找不到所需檔案（{0}）";
-            t[(int)TextKey.FailureErrFolderNotFound] = "找不到所需目錄（{0}）";
+            t[(int)TextKey.HelpNoSet] = "找不到這張地圖的資料夾。";
+            t[(int)TextKey.HelpNoInfo] = "找不到地圖包的關卡清單檔案。";
+            t[(int)TextKey.HelpUnpack] = "檢查是否多包了一層資料夾。開啟地圖包應直接看到以 info 開頭的檔案。找不到就重新完整解壓縮。";
+            t[(int)TextKey.HelpNoScene] = "找不到這關的地圖檔案。";
+            t[(int)TextKey.HelpRepairMap] = "退出遊戲，重新完整解壓縮這個地圖包，保留原檔名，再重開遊戲。";
+            t[(int)TextKey.HelpNoFile] = "遊戲找不到需要的檔案。";
+            t[(int)TextKey.HelpRead] = "遊戲無法開啟需要的檔案。";
+            t[(int)TextKey.HelpAccess] = "遊戲無法存取資料夾或檔案。";
+            t[(int)TextKey.HelpReadFix] = "等複製和解壓縮結束後再重開遊戲。仍失敗請核對安裝位置和版本。";
+            t[(int)TextKey.HelpNoData] = "地圖包裡找不到這關的玩法資訊。";
+            t[(int)TextKey.HelpNotListed] = "目前的清單裡找不到這關。";
+            t[(int)TextKey.HelpRefreshFix] = "回到「{0}」，點第一項「{1}」後重選。仍找不到就檢查地圖是否完整解壓縮。";
+            t[(int)TextKey.HelpPreparing] = "等地圖出現在清單後再選，不用重複點擊。";
+            t[(int)TextKey.HelpRefreshing] = "正在更新清單，等重新整理按鈕恢復後再選。";
 
-            t[(int)TextKey.PrepTitleDefault] = "資源載入失敗";
-            t[(int)TextKey.PrepTitleMissingCore] = "DIYLevel 核心檔案缺失";
-            t[(int)TextKey.PrepHeader] = "自訂關卡 \"{0}\"{1} 資源準備失敗，已停止載入。";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "DIYLevel 核心資源包損毀或無法讀取，無法啟用自訂關卡。";
-            t[(int)TextKey.PrepCoreMissingHeader] = "DIYLevel 核心資源缺失，無法啟用自訂關卡。";
-            t[(int)TextKey.PrepCoreBundleLine] = "問題檔案：{0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "缺少項目：{0}";
-            t[(int)TextKey.PrepPathLine] = "完整路徑：{0}";
-            t[(int)TextKey.PrepFolderLine] = "所在目錄：{0}";
-            t[(int)TextKey.PrepCoreFooter] = "請重新完整安裝 OC2DIYLevel 外掛後重新啟動遊戲。";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "缺少關卡集目錄：{0}\n完整路徑：{1}\n請點擊「重新整理關卡清單」，或重新安裝該關卡集。";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "缺少關卡集資訊檔（info*）：{0}\n所在目錄：{1}\n請確認地圖包已完整解壓縮，或重新安裝該關卡集。";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "缺少關卡場景檔：{0}\n完整路徑：{1}\n請重新安裝該關卡集，並確認場景檔未被刪除或改名。";
-            t[(int)TextKey.PrepMissingDependencyBody] = "缺少相依資源包檔案：{0}\n完整路徑：{1}\n請重新安裝對應的關卡集或前置資源包。";
-            t[(int)TextKey.PrepCorruptBundleBody] = "無法讀取資源包檔案：{0}\n原因：檔案可能損毀、不完整或正被佔用{1}。\n請重新下載並安裝該地圖包（完整路徑請見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepMissingAssetBody] = "資源包內缺少關卡設定：{0} -> {1}\n請點擊「重新整理關卡清單」；若仍失敗，請重新安裝該關卡集。";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "自訂關卡 \"{0}\" 不在目前關卡目錄中，已停止載入。\n請點擊「重新整理關卡清單」或等待啟動掃描完成後重試。";
-            t[(int)TextKey.PrepStillRefreshing] = "自訂關卡 \"{0}\" 暫時無法進入：關卡清單正在重新整理中。\n請等待右上角進度完成後再重新選擇關卡。";
-            t[(int)TextKey.PrepStillPreparing] = "自訂關卡 \"{0}\" 暫時無法進入：關卡資源包正在初始化最佳化中。\n請等待右上角進度完成後再重新選擇關卡。";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "缺少前置執行階段：七池地圖執行階段（QichiRuntime / qichi_assets）\n請依地圖說明安裝 QichiRuntime 外掛後重新啟動遊戲。";
-            t[(int)TextKey.PrepQichiFailedHeader] = "七池執行階段前置資源（qichi_assets）載入失敗。";
-            t[(int)TextKey.PrepDetailLine] = "詳情：{0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "請確認 QichiRuntime 版本與 qichi_assets 檔案是否完整後重新啟動。";
-            t[(int)TextKey.PrepUnresolvedHeader] = "自訂關卡 \"{0}\"{1} 缺少前置資源，已停止載入。";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "缺失設定欄位：{0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "缺少前置執行階段：七池地圖執行階段（QichiRuntime / qichi_assets）。";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "載入失敗的共享包：{0}（檔案可能損毀，請重新安裝）。";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "等待逾時";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "載入停滯";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "尚未完成載入";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "未載入完成的相依包：{0}（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "未偵測到 OC2DIYLevel 共享包（common01 等），請確認 OC2DIYLevel 是否完整安裝。";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "有 {0} 個外部資源相依項目未在已安裝套件中找到（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "未偵測到 WLoader 共享包（commonW*）：若為 Web 編輯器匯出關卡，請安裝 OC2DIYLevelRuntimeWLoader；否則請安裝所需前置地圖包或專用執行階段。";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "目前已安裝共享包：{0}。可能缺少新版 WLoader 共享包、其他前置關卡集或地圖專用執行階段（完整 CAB 清單請見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "本關參照的共享包（{0}）已載入，但缺少對應資源項。通常是共享相依包或 OC2DIYLevel 版本過舊／不相符，或存在舊版重複檔案覆蓋（詳見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "無法解析關卡參照的外部資源，請檢查是否缺少前置相依包或版本不相符（詳見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepSetupConfigHeader] = "自訂關卡 \"{0}\"{1} 產生設定失敗，已停止載入。";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "涉及資源包：{0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "涉及資源：{0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "原因：{0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "請檢查前置相依包、DLC 資源或地圖衝突（詳見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "缺少檔案：{0}\n完整路徑：{1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "缺少關卡集資訊檔（info*），請檢查該關卡集目錄是否完整。";
-            t[(int)TextKey.PrepRawMissingFile] = "缺少檔案：{0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "缺少目錄：{0}";
-            t[(int)TextKey.PrepRawUnresolved] = "關卡參照的前置資源無法解析（可能缺少共享相依包 common*/commonW*、前置關卡集或版本不相符，詳見 BepInEx 日誌）。\n詳情：{0}";
-            t[(int)TextKey.PrepRawQichi] = "七池地圖執行階段（QichiRuntime / qichi_assets）缺失或載入失敗，請檢查安裝。\n詳情：{0}";
-            t[(int)TextKey.PrepRawNullRef] = "必需的關卡資源或前置相依傳回空值（NullReferenceException），請檢查缺少的前置資源包、DLC 資源或地圖衝突（詳見 BepInEx 日誌）。";
-            t[(int)TextKey.PrepRawDependencyLoad] = "無法載入關卡相依資源包（檔案可能缺失或損毀）：{0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "關卡不在目前目錄中，請點擊「重新整理關卡清單」或等待啟動掃描完成後重試。";
-            t[(int)TextKey.PrepRawStillPreparing] = "關卡資源包正在初始化或重新整理中，請等待右上角進度完成後重試。";
-            t[(int)TextKey.PrepRawError] = "錯誤原因：{0}";
+            t[(int)TextKey.HelpQichiMissing] = "這關需要七池地圖插件，遊戲沒有找到它。";
+            t[(int)TextKey.HelpQichiVersion] = "已找到七池地圖插件，但目前版本無法配合使用。";
+            t[(int)TextKey.HelpQichiRead] = "無法開啟七池地圖的背景檔案。";
+            t[(int)TextKey.HelpQichiInstall] = "按地圖說明安裝或啟用指定版本的 QichiRuntime，連同 qichi_assets 一起解壓縮，再重開遊戲。";
+            t[(int)TextKey.HelpSlow] = "這次等待時間太長，地圖還沒準備好。";
+            t[(int)TextKey.HelpStalled] = "地圖載入進度一直沒有變化。";
+            t[(int)TextKey.HelpPending] = "部分內容還在準備。";
+            t[(int)TextKey.HelpWaitFix] = "回到清單，等載入完成再選一次。若仍卡在同一處，請把進度截圖傳給維護者。";
+            t[(int)TextKey.HelpNoCommon] = "找不到主插件附帶的地圖素材。";
+            t[(int)TextKey.HelpRequired] = "找不到這關需要的部分內容。";
+            t[(int)TextKey.HelpMatch] = "檔案已開啟，但這關需要的內容不完整。";
+            t[(int)TextKey.HelpPacks] = "對照地圖說明，核對必裝地圖與插件的版本。都已裝齊就把求助資訊傳給地圖作者。";
+            t[(int)TextKey.HelpWeb] = "先看地圖說明。只有作者要求時才補裝 OC2DIYLevelRuntimeWLoader。無法確認就問作者。";
+            t[(int)TextKey.HelpRecipes] = "這關的食譜或出餐順序沒讀取完整。";
+            t[(int)TextKey.HelpFood] = "這關的食材或烹飪步驟沒讀取完整。";
+            t[(int)TextKey.HelpCounts] = "這關為不同人數準備的玩法設定不完整。";
+            t[(int)TextKey.HelpHorde] = "這關的敵人、波次或食譜沒讀取完整。";
+            t[(int)TextKey.HelpSetup] = "無法讀取這關的玩法設定。";
+            t[(int)TextKey.HelpOther] = "試試同一地圖包的另一關。只有這關有問題請找地圖作者，多個地圖包都失敗請找插件維護者。";
 
-            t[(int)TextKey.FieldRecipes] = "食譜";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "食譜配對表";
-            t[(int)TextKey.FieldOptionalRecipes] = "可選食譜";
-            t[(int)TextKey.FieldAllIngredients] = "食材";
-            t[(int)TextKey.FieldAllCookingSteps] = "烹飪步驟";
-            t[(int)TextKey.FieldRecipeListSOs] = "階段食譜清單";
-            t[(int)TextKey.FieldPhaseRecipes] = "階段食譜";
-            t[(int)TextKey.FieldPlayerConfigs] = "人數設定";
-            t[(int)TextKey.FieldScriptedRecipes] = "固定順序食譜";
-            t[(int)TextKey.FieldHordeWaves] = "持久戰波次";
-            t[(int)TextKey.FieldHordeEnemies] = "持久戰敵人";
-            t[(int)TextKey.FieldHordeRecipes] = "持久戰食譜";
+            t[(int)TextKey.HelpSave] = "選擇存檔時沒能讀取完整的關卡內容。";
+            t[(int)TextKey.HelpSaveFix] = "按確定，等選擇存檔的視窗關閉後再選一次。無需刪除存檔。仍失敗請聯絡地圖作者。";
+            t[(int)TextKey.HelpRetry] = "重選一次。仍失敗時，試同一地圖包的另一關，把結果和求助資訊傳給作者。";
+            t[(int)TextKey.HelpUnknown] = "這次沒能開啟關卡，暫時沒查到原因。";
+
+            t[(int)TextKey.HelpInstall] = "退出遊戲。將地圖包完整解壓縮到 levels 下，每包一個資料夾。按作者指定的版本與位置安裝插件，再重開遊戲。";
+            t[(int)TextKey.HelpStale] = "仍在使用舊清單。請重開遊戲後核對地圖版本。";
+            t[(int)TextKey.HelpMenu] = "請重新開啟「更多關卡」查看更新後的清單。";
+            t[(int)TextKey.HelpBusy] = "目前操作結束後，回到主選單再重新整理。";
+            t[(int)TextKey.HelpListError] = "清單更新失敗。等地圖複製完成再重新整理，仍失敗請重開遊戲。";
+            t[(int)TextKey.HelpSkipped] = "以下地圖包未能加入清單。";
+            t[(int)TextKey.HelpOptimizing] = "正在準備地圖檔案，請稍候。";
+            t[(int)TextKey.HelpRecover] = "未能確認地圖檔案已還原";
+            t[(int)TextKey.HelpPreserve] = "請勿覆蓋或刪除地圖與備份。請把求助資訊傳給插件維護者，暫時選其他地圖。";
+            t[(int)TextKey.HelpOff] = "快速載入未啟用。可先照常遊玩，稍後核對插件版本。";
+            t[(int)TextKey.HelpStartup] = "重開遊戲一次。若仍無法開啟「{0}」，請確認 OC2DIYLevel 已完整安裝。";
+            t[(int)TextKey.HelpUnavailable] = "詳細錯誤提示暫時無法使用。若進不了關卡，請截圖求助。";
+            t[(int)TextKey.HelpLoading] = "還在載入，不用重複點擊。";
+            t[(int)TextKey.HelpNoPreview] = "暫無預覽圖，可直接選關。";
+            t[(int)TextKey.HelpRejoin] = "連線已中斷，請重新加入房間。";
+            t[(int)TextKey.HelpFeedback] = "若這局畫面或食譜異常，請把關卡名稱和截圖傳給作者。";
             return t;
         }
 
@@ -655,13 +595,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "不明";
-            t[(int)TextKey.CommonNone] = "なし";
-            t[(int)TextKey.CommonListSeparator] = "、";
             t[(int)TextKey.CommonMoreItemsSuffix] = "（他 {0} 件）";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = " など";
-            t[(int)TextKey.CommonFieldCount] = "{0}×{1}";
-            t[(int)TextKey.CommonParenthetical] = "（{0}）";
-            t[(int)TextKey.CommonSetSuffix] = "（セット: {0}）";
 
             t[(int)TextKey.MenuMoreLevels] = "追加ステージ";
             t[(int)TextKey.MenuMoreLevelsLoading] = "追加ステージ（読み込み中 {0}/{1}）";
@@ -669,116 +603,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "コミュニティ制作の追加ステージを楽しもう！";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY ステージ準備中 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY ステージ準備中（クライアント）{0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "共有アセット {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "共有アセット {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "ホストのステージに参加中 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "マップ素材 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "マップ素材 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY バンドル確認中 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY バンドル確認中 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY ステージ一覧を更新中";
             t[(int)TextKey.HudLevelsLoading] = "DIY ステージ読み込み中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 共有バンドル最適化中 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 共有バンドル最適化中 {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "共通のマップ素材を準備中 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "共通のマップ素材を準備中 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY プレビューキャッシュ中 {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "旧版 DIYLevel FastInit を検出";
-            t[(int)TextKey.ConflictLegacyMessage] = "旧版の DIYLevel FastInit はこのバージョンと共存できません。\n旧版 DLL パス:\n{0}\nゲームを終了し、上記の旧版 DLL を削除してから再起動してください。\n重複パッチを避けるため、今回の起動では新版を無効にしました。";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "単体版 ResourceReadFailureBlocker を検出";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker は DIYLevel FastInit に統合済みのため、単体版 DLL と共存できません。\n単体版 DLL パス:\n{0}\nゲームを終了し、上記の単体版 DLL を削除してから再起動してください。\n今回の起動では統合版のエラー処理のみ無効化し、他の機能は通常どおり動作します。";
+            t[(int)TextKey.HelpLevel] = "このステージを開けません";
+            t[(int)TextKey.HelpPlugin] = "カスタムステージが使えません";
+            t[(int)TextKey.HelpConflict] = "プラグインが重複しています";
+            t[(int)TextKey.HelpDuplicate] = "同じ名前のファイルがあります";
+            t[(int)TextKey.HelpList] = "ステージ一覧を更新できません";
+            t[(int)TextKey.HelpWait] = "準備中";
+            t[(int)TextKey.HelpOpen] = "フォルダーを開く";
+            t[(int)TextKey.HelpRefresh] = "更新";
+            t[(int)TextKey.HelpInstructions] = "導入方法";
+            t[(int)TextKey.HelpCopied] = "相談用の情報をコピーしました。貼り付けて使えます。";
+            t[(int)TextKey.HelpCopyFailed] = "コピーできません。画面を撮影して相談してください。";
+            t[(int)TextKey.HelpOpenFailed] = "フォルダーを開けません。導入手順を確認してください。";
+            t[(int)TextKey.HelpHost] = "ホスト";
+            t[(int)TextKey.HelpGuest] = "ゲスト";
+            t[(int)TextKey.HelpLocal] = "ローカル";
+            t[(int)TextKey.HelpPlayers] = "プレイヤー {0} 人";
+            t[(int)TextKey.HelpGuestCheck] = "ホストとマップのバージョンを合わせて再参加してください。";
+            t[(int)TextKey.HelpHostCheck] = "全員のマップのバージョンを確認してから選び直してください。";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "重複する common バンドルを検出";
-            t[(int)TextKey.DuplicateCommonHeader] = "以下の common* バンドルが重複読み込みされており、レシピやアセットが欠落する可能性があります:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "重複ファイル: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "読み込み元: 他のプラグイン";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "読み込み元フォルダ: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "重複フォルダ: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...他 {0} 組の重複フォルダがあります（詳細は BepInEx ログを参照）。";
-            t[(int)TextKey.DuplicateCommonFooter] = "古いファイルや不要な重複ファイルを削除して再起動してください（完全なパスは BepInEx ログを参照）。";
+            t[(int)TextKey.HelpLegacy] = "FastInit が2つあります。今回は新版が無効です。";
+            t[(int)TextKey.HelpStandalone] = "セーブ選択の修正は FastInit に含まれます。高速化は有効です。";
+            t[(int)TextKey.HelpMoveOld] = "ゲームを終了し、下記の旧版だけをデスクトップに移してから再起動してください。";
+            t[(int)TextKey.HelpMoveStandalone] = "ゲームを終了し、下記の単体のセーブ選択修正をデスクトップに移して再起動してください。";
+            t[(int)TextKey.HelpDuplicates] = "同名の素材が2か所にあり、レシピに影響する場合があります。";
+            t[(int)TextKey.HelpUnknownCopy] = "もう一方の場所は不明です。";
+            t[(int)TextKey.HelpCheckCopies] = "二重に導入していないか確認してください。不明なら削除せず配布元に一覧を送ってください。";
+            t[(int)TextKey.HelpCoreMissing] = "OC2DIYLevel の基本ファイル common が見つかりません。";
+            t[(int)TextKey.HelpCoreUnreadable] = "OC2DIYLevel の基本ファイル common を開けません。";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel の基本データが不足しています。";
+            t[(int)TextKey.HelpRepairCore] = "ゲームを終了し、OC2DIYLevel 一式を入れ直して再起動してください。マップとセーブは残してください。";
+            t[(int)TextKey.HelpCheckCore] = "OC2DIYLevel フォルダーを配布内容と比較してください。足りない場合だけ入れ直してください。";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel リソース読み込み失敗";
-            t[(int)TextKey.FailureHeader] = "必須の DIYLevel リソースを読み込めないか使用できませんでした。前提パックやマップの競合を確認してください。";
-            t[(int)TextKey.FailureLevelSet] = "ステージセット: {0}（{1}）";
-            t[(int)TextKey.FailureLevelSuffix] = "、ステージ: {0}（{1}）";
-            t[(int)TextKey.FailureMissingBundleLine] = "不足・未読み込みバンドル: {0}";
-            t[(int)TextKey.FailureResourceLine] = "リソース: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "テンプレート: {0}";
-            t[(int)TextKey.FailureErrorLine] = "エラー: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "不明なリソース";
-            t[(int)TextKey.FailureUnknownBundle] = "不明なバンドル";
-            t[(int)TextKey.FailureNullRefWithCaller] = "前提リソース参照が null です（呼び出し元 {0}、アセットパス不明）";
-            t[(int)TextKey.FailureNullRefNoCaller] = "前提リソース参照が null です（アセットパス不明）";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel 初期化";
-            t[(int)TextKey.FailureErrBundleLoad] = "バンドル \"{0}\" を読み込めませんでした（DLC 不足、前提パック不足、またはマップ競合の可能性）";
-            t[(int)TextKey.FailureErrNullPrereq] = "参照先の前提アセットが null です（依存パック不足またはバージョン不一致）";
-            t[(int)TextKey.FailureErrNullTarget] = "対象アセットが不足しているか null を返しました（NullReferenceException）";
-            t[(int)TextKey.FailureErrFileNotFound] = "必要なファイルが見つかりません（{0}）";
-            t[(int)TextKey.FailureErrFolderNotFound] = "必要なフォルダが見つかりません（{0}）";
+            t[(int)TextKey.HelpNoSet] = "マップのフォルダーが見つかりません。";
+            t[(int)TextKey.HelpNoInfo] = "マップのステージ一覧が見つかりません。";
+            t[(int)TextKey.HelpUnpack] = "フォルダーが二重になっていないか確認してください。直下に info で始まるファイルがなければ一式を展開し直してください。";
+            t[(int)TextKey.HelpNoScene] = "ステージのマップファイルが見つかりません。";
+            t[(int)TextKey.HelpRepairMap] = "ゲームを終了し、ファイル名を変えずにマップ一式を展開し直して再起動してください。";
+            t[(int)TextKey.HelpNoFile] = "必要なファイルが見つかりません。";
+            t[(int)TextKey.HelpRead] = "必要なファイルを開けません。";
+            t[(int)TextKey.HelpAccess] = "ファイルまたはフォルダーにアクセスできません。";
+            t[(int)TextKey.HelpReadFix] = "コピーと展開が終わったら再起動してください。直らない場合は導入先とバージョンを確認してください。";
+            t[(int)TextKey.HelpNoData] = "マップ内にこのステージの設定がありません。";
+            t[(int)TextKey.HelpNotListed] = "一覧にこのステージがありません。";
+            t[(int)TextKey.HelpRefreshFix] = "「{0}」の先頭の「{1}」で更新し、選び直してください。見つからなければ展開先を確認してください。";
+            t[(int)TextKey.HelpPreparing] = "マップが一覧に出てから一度選択してください。";
+            t[(int)TextKey.HelpRefreshing] = "更新中です。更新ボタンが使えるようになったら選び直してください。";
 
-            t[(int)TextKey.PrepTitleDefault] = "リソース読み込み失敗";
-            t[(int)TextKey.PrepTitleMissingCore] = "DIYLevel コアファイル不足";
-            t[(int)TextKey.PrepHeader] = "カスタムステージ \"{0}\"{1} の準備に失敗し、読み込みを中止しました。";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "DIYLevel コアバンドルを読み込めませんでした。カスタムステージを有効にできません。";
-            t[(int)TextKey.PrepCoreMissingHeader] = "DIYLevel コアリソースが見つかりません。カスタムステージを有効にできません。";
-            t[(int)TextKey.PrepCoreBundleLine] = "バンドル: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "不足項目: {0}";
-            t[(int)TextKey.PrepPathLine] = "パス: {0}";
-            t[(int)TextKey.PrepFolderLine] = "フォルダ: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "OC2DIYLevel を完全に再インストールしてからゲームを再起動してください。";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "ステージセットフォルダが見つかりません: {0}\nパス: {1}\n一覧を再読み込みするか、このセットを再インストールしてください。";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "ステージセット情報ファイル（info*）が見つかりません: {0}\nフォルダ: {1}\nアーカイブが完全に展開されているか確認するか、再インストールしてください。";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "ステージのシーンファイルが見つかりません: {0}\nパス: {1}\nセットを再インストールし、シーンファイルが削除・改名されていないか確認してください。";
-            t[(int)TextKey.PrepMissingDependencyBody] = "依存バンドルファイルが見つかりません: {0}\nパス: {1}\n必要なステージセットまたは前提バンドルを再インストールしてください。";
-            t[(int)TextKey.PrepCorruptBundleBody] = "バンドルファイルを読み込めません: {0}\n理由: ファイルが破損・不完全または使用中の可能性があります{1}。\nこのマップパックを再ダウンロードして再インストールしてください（詳細は BepInEx ログを参照）。";
-            t[(int)TextKey.PrepMissingAssetBody] = "バンドル内にステージデータがありません: {0} -> {1}\n一覧を再読み込みしても解消しない場合は、セットを再インストールしてください。";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "カスタムステージ \"{0}\" は現在のカタログにありません。読み込みを中止しました。\n一覧を再読み込みするか、起動スキャンの完了を待ってから再試行してください。";
-            t[(int)TextKey.PrepStillRefreshing] = "カスタムステージ \"{0}\" はまだ準備中です: カタログを更新しています。\n右上の進捗表示が完了してから再度お試しください。";
-            t[(int)TextKey.PrepStillPreparing] = "カスタムステージ \"{0}\" はまだ準備中です: バンドルを初期化・最適化しています。\n右上の進捗表示が完了してから再度お試しください。";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "前提ランタイム不足: QichiRuntime（qichi_assets）\nこのマップに必要な QichiRuntime プラグインをインストールして再起動してください。";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Qichi 前提バンドル（qichi_assets）の読み込みに失敗しました。";
-            t[(int)TextKey.PrepDetailLine] = "詳細: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "QichiRuntime のバージョンと qichi_assets ファイルを確認して再起動してください。";
-            t[(int)TextKey.PrepUnresolvedHeader] = "カスタムステージ \"{0}\"{1} に前提リソースが不足しているため、読み込みを中止しました。";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "未解決フィールド: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "前提ランタイム不足: QichiRuntime（qichi_assets）。";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "読み込みに失敗した共有バンドル: {0}（破損の可能性があるため再インストールしてください）。";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "タイムアウト";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "読み込み停滞";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "未完了";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "未読み込みの依存バンドル: {0}（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "OC2DIYLevel 共有パック（common01 など）が見つかりません。OC2DIYLevel のインストールを確認してください。";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} 件の外部 CAB 参照が導入済みパックに見つかりません（{1}）。";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "WLoader 共有パック（commonW*）が未検出です。Web 出力ステージには OC2DIYLevelRuntimeWLoader を導入し、その他の場合は前提パック・ランタイムを導入してください。";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "導入済み共有パック: {0}。新しい WLoader パック、別の前提セット、または専用ランタイムが不足している可能性があります（全 CAB 一覧は BepInEx ログを参照）。";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "参照先の共有バンドル（{0}）は読み込み済みですが必要なアセットがありません。依存パックや OC2DIYLevel の更新・再インストール、古い重複ファイルの有無を確認してください（BepInEx ログ参照）。";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "外部ステージ参照を解決できませんでした。不足または古い前提パックがないか確認してください（BepInEx ログ参照）。";
-            t[(int)TextKey.PrepSetupConfigHeader] = "カスタムステージ \"{0}\"{1} の設定構築に失敗し、読み込みを中止しました。";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "バンドル: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "アセット: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "理由: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "前提パック、DLC アセット、またはマップ競合を確認してください（BepInEx ログ参照）。";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "不足ファイル: {0}\nパス: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "ステージセット情報バンドル（info*）が不足しています。セットフォルダを確認してください。";
-            t[(int)TextKey.PrepRawMissingFile] = "不足ファイル: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "不足フォルダ: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "外部ステージ参照を解決できませんでした（common*/commonW*・前提セット不足またはバージョン不一致。BepInEx ログ参照）。\n詳細: {0}";
-            t[(int)TextKey.PrepRawQichi] = "Qichi ランタイム（QichiRuntime / qichi_assets）が不足しているか読み込みに失敗しました。\n詳細: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "必須のステージアセットまたは前提リソースが null を返しました（NullReferenceException）。依存パック、DLC、マップ競合を確認してください（BepInEx ログ参照）。";
-            t[(int)TextKey.PrepRawDependencyLoad] = "依存バンドルの読み込みに失敗しました（不足または破損の可能性）: {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "現在のカタログにステージがありません。一覧を再読み込みするか起動完了をお待ちください。";
-            t[(int)TextKey.PrepRawStillPreparing] = "バンドルを準備中または更新中です。右上の進捗完了後にお試しください。";
-            t[(int)TextKey.PrepRawError] = "エラー: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "必要な七池マップ用プラグインが見つかりません。";
+            t[(int)TextKey.HelpQichiVersion] = "七池プラグインのバージョンが合いません。";
+            t[(int)TextKey.HelpQichiRead] = "七池の背景を読み込めません。";
+            t[(int)TextKey.HelpQichiInstall] = "作者指定の QichiRuntime を qichi_assets と一緒に展開し、有効にしてから再起動してください。";
+            t[(int)TextKey.HelpSlow] = "マップの読み込みに時間がかかりすぎています。";
+            t[(int)TextKey.HelpStalled] = "マップの読み込みが進んでいません。";
+            t[(int)TextKey.HelpPending] = "一部のデータを読み込み中です。";
+            t[(int)TextKey.HelpWaitFix] = "一覧に戻り、読み込み後に選び直してください。また止まったら画面の写真を開発者に送ってください。";
+            t[(int)TextKey.HelpNoCommon] = "OC2DIYLevel 付属のマップ素材が見つかりません。";
+            t[(int)TextKey.HelpRequired] = "必要なデータの一部が見つかりません。";
+            t[(int)TextKey.HelpMatch] = "ファイルは開きましたが、ステージのデータが不足しています。";
+            t[(int)TextKey.HelpPacks] = "マップの説明で必要なパックとプラグインのバージョンを確認してください。一致していたら作者に情報を送ってください。";
+            t[(int)TextKey.HelpWeb] = "マップの説明に指定がある場合のみ OC2DIYLevelRuntimeWLoader を導入してください。不明なら作者に確認してください。";
+            t[(int)TextKey.HelpRecipes] = "レシピや注文順のデータが不足しています。";
+            t[(int)TextKey.HelpFood] = "食材や調理手順のデータが不足しています。";
+            t[(int)TextKey.HelpCounts] = "人数別の設定が不足しています。";
+            t[(int)TextKey.HelpHorde] = "敵やウェーブ、レシピのデータが不足しています。";
+            t[(int)TextKey.HelpSetup] = "ステージ設定を読み込めません。";
+            t[(int)TextKey.HelpOther] = "同じパックの別のステージを試してください。このステージだけなら作者に、複数のパックならプラグイン開発者に相談してください。";
 
-            t[(int)TextKey.FieldRecipes] = "レシピ";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "レシピ照合リスト";
-            t[(int)TextKey.FieldOptionalRecipes] = "追加レシピ";
-            t[(int)TextKey.FieldAllIngredients] = "食材";
-            t[(int)TextKey.FieldAllCookingSteps] = "調理手順";
-            t[(int)TextKey.FieldRecipeListSOs] = "フェーズレシピ一覧";
-            t[(int)TextKey.FieldPhaseRecipes] = "フェーズレシピ";
-            t[(int)TextKey.FieldPlayerConfigs] = "人数別設定";
-            t[(int)TextKey.FieldScriptedRecipes] = "固定順レシピ";
-            t[(int)TextKey.FieldHordeWaves] = "ホードウェーブ";
-            t[(int)TextKey.FieldHordeEnemies] = "ホードの敵";
-            t[(int)TextKey.FieldHordeRecipes] = "ホードレシピ";
+            t[(int)TextKey.HelpSave] = "セーブ選択時にステージを読み込めませんでした。";
+            t[(int)TextKey.HelpSaveFix] = "OK を押し、選択画面が閉じたら再度お試しください。セーブは消さず、直らなければ作者に相談してください。";
+            t[(int)TextKey.HelpRetry] = "再度試し、失敗したら同じパックの別のステージも試して結果と情報を作者に送ってください。";
+            t[(int)TextKey.HelpUnknown] = "ステージを開けません。原因は不明です。";
+
+            t[(int)TextKey.HelpInstall] = "ゲームを終了し、levels 内にパックごとにフォルダーを作って展開してください。作者指定のプラグインを指定の場所に入れ、再起動します。";
+            t[(int)TextKey.HelpStale] = "以前の一覧を使用中です。再起動後にマップのバージョンを確認してください。";
+            t[(int)TextKey.HelpMenu] = "ステージ一覧を開き直して確認してください。";
+            t[(int)TextKey.HelpBusy] = "操作を終えてメインメニューから更新してください。";
+            t[(int)TextKey.HelpListError] = "更新できません。マップのコピー後に更新し、直らなければ再起動してください。";
+            t[(int)TextKey.HelpSkipped] = "次のマップパックを一覧に追加できませんでした。";
+            t[(int)TextKey.HelpOptimizing] = "マップファイルを準備中です。";
+            t[(int)TextKey.HelpRecover] = "マップの復元を確認できません";
+            t[(int)TextKey.HelpPreserve] = "マップとバックアップを上書き・削除せず、開発者に情報を送ってください。それまでは別のマップをお試しください。";
+            t[(int)TextKey.HelpOff] = "FastInit が無効です。通常通り遊べます。後でバージョンをご確認ください。";
+            t[(int)TextKey.HelpStartup] = "再起動しても「{0}」が開かない場合は OC2DIYLevel の導入状況を確認してください。";
+            t[(int)TextKey.HelpUnavailable] = "詳細を表示できません。遊べない場合は画面を撮影して相談してください。";
+            t[(int)TextKey.HelpLoading] = "読み込み中です。連打は不要です。";
+            t[(int)TextKey.HelpNoPreview] = "画像がなくても選択できます。";
+            t[(int)TextKey.HelpRejoin] = "切断されました。再参加してください。";
+            t[(int)TextKey.HelpFeedback] = "表示やレシピに問題があればステージ名と画面の写真を作者に送ってください。";
             return t;
         }
 
@@ -786,13 +709,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "알 수 없음";
-            t[(int)TextKey.CommonNone] = "없음";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (외 {0}개)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = " 등";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (세트: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "추가 레벨";
             t[(int)TextKey.MenuMoreLevelsLoading] = "추가 레벨 (로딩 중 {0}/{1})";
@@ -800,116 +717,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "커뮤니티가 만든 추가 레벨을 즐겨보세요!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY 레벨 준비 중 {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY 레벨 준비 중 (클라이언트) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "공유 에셋 {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "공유 에셋 {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "방장 스테이지에 참가 중 {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "맵 파일 {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "맵 파일 {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY 번들 확인 중 {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY 번들 확인 중 {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY 레벨 새로고침 중";
             t[(int)TextKey.HudLevelsLoading] = "DIY 레벨 로딩 중 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY 공유 번들 최적화 중 {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY 공유 번들 최적화 중 {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "공용 맵 파일 준비 중 {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "공용 맵 파일 준비 중 {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY 미리보기 캐시 중 {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "구버전 DIYLevel FastInit 감지됨";
-            t[(int)TextKey.ConflictLegacyMessage] = "구버전 DIYLevel FastInit은 현재 버전과 함께 사용할 수 없습니다.\n구버전 DLL 경로:\n{0}\n게임을 종료하고 위 구버전 DLL을 제거한 뒤 다시 시작하세요.\n중복 후킹을 막기 위해 이번 실행에서는 신버전이 비활성화되었습니다.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "독립형 ResourceReadFailureBlocker 감지됨";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker는 DIYLevel FastInit에 통합되어 독립형 DLL과 함께 사용할 수 없습니다.\n독립형 DLL 경로:\n{0}\n게임을 종료하고 위 독립형 DLL을 제거한 뒤 다시 시작하세요.\n이번 실행에서는 내장 오류 차단만 비활성화되며 나머지 기능은 정상 동작합니다.";
+            t[(int)TextKey.HelpLevel] = "이 스테이지를 열 수 없습니다";
+            t[(int)TextKey.HelpPlugin] = "사용자 스테이지를 사용할 수 없습니다";
+            t[(int)TextKey.HelpConflict] = "플러그인 중복 설치";
+            t[(int)TextKey.HelpDuplicate] = "이름이 같은 파일 발견";
+            t[(int)TextKey.HelpList] = "스테이지 목록 갱신 실패";
+            t[(int)TextKey.HelpWait] = "준비 중";
+            t[(int)TextKey.HelpOpen] = "폴더 열기";
+            t[(int)TextKey.HelpRefresh] = "새로 고침";
+            t[(int)TextKey.HelpInstructions] = "설치 안내";
+            t[(int)TextKey.HelpCopied] = "도움 요청 정보가 복사되었습니다. 붙여넣어 공유하세요.";
+            t[(int)TextKey.HelpCopyFailed] = "복사하지 못했습니다. 화면을 캡처해 문의하세요.";
+            t[(int)TextKey.HelpOpenFailed] = "폴더를 열 수 없습니다. 설치 안내를 확인하세요.";
+            t[(int)TextKey.HelpHost] = "방장";
+            t[(int)TextKey.HelpGuest] = "참가자";
+            t[(int)TextKey.HelpLocal] = "로컬";
+            t[(int)TextKey.HelpPlayers] = "{0}명";
+            t[(int)TextKey.HelpGuestCheck] = "방장과 맵 버전을 맞춘 뒤 다시 참가하세요.";
+            t[(int)TextKey.HelpHostCheck] = "모두 같은 맵 버전인지 확인한 뒤 다시 선택하세요.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "중복된 common 번들 감지됨";
-            t[(int)TextKey.DuplicateCommonHeader] = "다음 common* 번들이 중복 로드되어 레시피나 에셋이 누락될 수 있습니다:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "중복 파일: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "로드 출처: 다른 플러그인";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "로드된 폴더: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "중복 폴더: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...외 {0}개 중복 폴더 쌍이 더 있습니다(BepInEx 로그 참조).";
-            t[(int)TextKey.DuplicateCommonFooter] = "오래되거나 불필요한 중복 파일을 제거하고 게임을 재시작하세요(전체 경로는 BepInEx 로그 참조).";
+            t[(int)TextKey.HelpLegacy] = "FastInit이 두 개 설치되어 새 버전이 비활성화됐습니다.";
+            t[(int)TextKey.HelpStandalone] = "저장 선택 화면 수정 기능은 FastInit에 포함되어 있습니다. 로딩 가속은 계속 작동합니다.";
+            t[(int)TextKey.HelpMoveOld] = "게임을 끄고 아래 표시된 구버전만 바탕 화면으로 옮긴 뒤 게임을 다시 시작하세요.";
+            t[(int)TextKey.HelpMoveStandalone] = "게임을 끄고 아래의 별도 저장 선택 수정 플러그인을 바탕 화면으로 옮긴 뒤 다시 시작하세요.";
+            t[(int)TextKey.HelpDuplicates] = "두 곳에 이름이 같은 파일이 있어 레시피에 영향을 줄 수 있습니다.";
+            t[(int)TextKey.HelpUnknownCopy] = "다른 파일의 위치를 찾지 못했습니다.";
+            t[(int)TextKey.HelpCheckCopies] = "두 번 설치했는지 확인하세요. 확실하지 않으면 삭제하지 말고 배포자에게 목록을 보내세요.";
+            t[(int)TextKey.HelpCoreMissing] = "OC2DIYLevel의 기본 파일 common을 찾지 못했습니다.";
+            t[(int)TextKey.HelpCoreUnreadable] = "OC2DIYLevel의 기본 파일 common을 열 수 없습니다.";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel의 기본 데이터가 부족합니다.";
+            t[(int)TextKey.HelpRepairCore] = "맵과 저장 파일을 보존하세요. 게임을 끄고 OC2DIYLevel 전체를 다시 설치한 뒤 시작하세요.";
+            t[(int)TextKey.HelpCheckCore] = "OC2DIYLevel 폴더를 원본 패키지와 비교하고 빠진 파일이 있을 때만 다시 설치하세요.";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel 리소스 로드 실패";
-            t[(int)TextKey.FailureHeader] = "필수 DIYLevel 리소스를 로드하거나 사용할 수 없습니다. 사전 요구 팩과 맵 충돌을 확인하세요.";
-            t[(int)TextKey.FailureLevelSet] = "레벨 세트: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", 레벨: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "누락/미로드 번들: {0}";
-            t[(int)TextKey.FailureResourceLine] = "리소스: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "템플릿: {0}";
-            t[(int)TextKey.FailureErrorLine] = "오류: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "알 수 없는 리소스";
-            t[(int)TextKey.FailureUnknownBundle] = "알 수 없는 번들";
-            t[(int)TextKey.FailureNullRefWithCaller] = "사전 요구 리소스 참조가 null입니다(호출자 {0}, 에셋 경로 확인 불가)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "사전 요구 리소스 참조가 null입니다(에셋 경로 확인 불가)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel 초기화";
-            t[(int)TextKey.FailureErrBundleLoad] = "번들 \"{0}\"을(를) 로드할 수 없습니다(DLC/필수 팩 누락 또는 맵 충돌 가능)";
-            t[(int)TextKey.FailureErrNullPrereq] = "참조된 사전 요구 에셋이 null입니다(의존 팩 누락 또는 버전 불일치)";
-            t[(int)TextKey.FailureErrNullTarget] = "대상 에셋이 누락되었거나 null을 반환했습니다(NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "필수 파일을 찾을 수 없습니다({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "필수 폴더를 찾을 수 없습니다({0})";
+            t[(int)TextKey.HelpNoSet] = "맵 폴더를 찾지 못했습니다.";
+            t[(int)TextKey.HelpNoInfo] = "맵 팩의 스테이지 목록 파일을 찾지 못했습니다.";
+            t[(int)TextKey.HelpUnpack] = "폴더가 이중으로 생겼는지 확인하세요. 맵 폴더 바로 아래 info로 시작하는 파일이 없다면 전체를 다시 압축 해제하세요.";
+            t[(int)TextKey.HelpNoScene] = "스테이지 맵 파일을 찾지 못했습니다.";
+            t[(int)TextKey.HelpRepairMap] = "게임을 끄고 파일명을 바꾸지 말고 맵 팩 전체를 다시 압축 해제한 뒤 게임을 시작하세요.";
+            t[(int)TextKey.HelpNoFile] = "필요한 파일을 찾지 못했습니다.";
+            t[(int)TextKey.HelpRead] = "필요한 파일을 열 수 없습니다.";
+            t[(int)TextKey.HelpAccess] = "폴더나 파일에 접근할 수 없습니다.";
+            t[(int)TextKey.HelpReadFix] = "복사와 압축 해제가 끝나면 게임을 다시 시작하세요. 계속 실패하면 설치 위치와 버전을 확인하세요.";
+            t[(int)TextKey.HelpNoData] = "맵 팩에 이 스테이지의 설정이 없습니다.";
+            t[(int)TextKey.HelpNotListed] = "목록에 이 스테이지가 없습니다.";
+            t[(int)TextKey.HelpRefreshFix] = "‘{0}’ 맨 위에서 ‘{1}’을 누르고 다시 선택하세요. 여전히 없다면 압축을 모두 풀었는지 확인하세요.";
+            t[(int)TextKey.HelpPreparing] = "목록에 맵이 나타나면 한 번 선택하세요.";
+            t[(int)TextKey.HelpRefreshing] = "목록 갱신 중입니다. 새로 고침이 가능할 때 다시 선택하세요.";
 
-            t[(int)TextKey.PrepTitleDefault] = "리소스 로드 실패";
-            t[(int)TextKey.PrepTitleMissingCore] = "DIYLevel 핵심 파일 누락";
-            t[(int)TextKey.PrepHeader] = "커스텀 레벨 \"{0}\"{1} 준비에 실패하여 로드가 중단되었습니다.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "DIYLevel 핵심 번들을 읽을 수 없어 커스텀 레벨을 활성화할 수 없습니다.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "DIYLevel 핵심 리소스가 누락되어 커스텀 레벨을 활성화할 수 없습니다.";
-            t[(int)TextKey.PrepCoreBundleLine] = "번들: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "누락 항목: {0}";
-            t[(int)TextKey.PrepPathLine] = "경로: {0}";
-            t[(int)TextKey.PrepFolderLine] = "폴더: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "OC2DIYLevel 플러그인을 완전히 재설치한 뒤 게임을 재시작하세요.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "레벨 세트 폴더가 없습니다: {0}\n경로: {1}\n레벨 목록을 새로고침하거나 해당 세트를 재설치하세요.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "레벨 세트 정보 파일(info*)이 없습니다: {0}\n폴더: {1}\n압축이 완전히 풀렸는지 확인하거나 세트를 재설치하세요.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "레벨 씬 파일이 없습니다: {0}\n경로: {1}\n세트를 재설치하고 씬 파일이 삭제되거나 변경되지 않았는지 확인하세요.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "의존 번들 파일이 없습니다: {0}\n경로: {1}\n필요한 레벨 세트나 사전 요구 번들을 재설치하세요.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "번들 파일을 읽을 수 없습니다: {0}\n원인: 파일이 손상되었거나 불완전하거나 사용 중일 수 있습니다{1}.\n이 맵 팩을 다시 다운로드해 재설치하세요(전체 경로는 BepInEx 로그 참조).";
-            t[(int)TextKey.PrepMissingAssetBody] = "번들에 레벨 데이터가 없습니다: {0} -> {1}\n목록을 새로고침하고 문제가 계속되면 세트를 재설치하세요.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "커스텀 레벨 \"{0}\"이(가) 현재 목록에 없어 로드가 중단되었습니다.\n레벨 목록을 새로고침하거나 시작 스캔이 끝난 뒤 다시 시도하세요.";
-            t[(int)TextKey.PrepStillRefreshing] = "커스텀 레벨 \"{0}\"에 아직 입장할 수 없습니다: 목록을 새로고침하는 중입니다.\n우측 상단 진행 표시가 끝난 뒤 다시 시도하세요.";
-            t[(int)TextKey.PrepStillPreparing] = "커스텀 레벨 \"{0}\"에 아직 입장할 수 없습니다: 번들을 준비·최적화하는 중입니다.\n우측 상단 진행 표시가 끝난 뒤 다시 시도하세요.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "필수 런타임 누락: QichiRuntime (qichi_assets)\n이 맵에 필요한 QichiRuntime 플러그인을 설치하고 게임을 재시작하세요.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Qichi 필수 번들(qichi_assets) 로드에 실패했습니다.";
-            t[(int)TextKey.PrepDetailLine] = "세부 정보: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "QichiRuntime 버전과 qichi_assets 파일을 확인한 뒤 재시작하세요.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "커스텀 레벨 \"{0}\"{1}에 필수 리소스가 부족하여 로드가 중단되었습니다.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "미해결 필드: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "필수 런타임 누락: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "로드 실패한 공유 번들: {0} (파일 손상 가능, 재설치 필요).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "시간 초과";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "진행 정체";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "미로드";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "로드되지 않은 의존 번들: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "OC2DIYLevel 공유 팩(common01 등)을 찾을 수 없습니다. OC2DIYLevel 설치를 확인하세요.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "설치된 팩에서 {0}개의 외부 CAB 참조를 찾을 수 없습니다({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "WLoader 공유 팩(commonW*)이 감지되지 않았습니다. 웹 내보내기 레벨은 OC2DIYLevelRuntimeWLoader를 설치하고, 그 외에는 필요한 선행 팩이나 런타임을 설치하세요.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "설치된 공유 팩: {0}. 최신 WLoader 팩, 다른 선행 레벨 세트 또는 전용 런타임이 누락되었을 수 있습니다(전체 CAB 목록은 BepInEx 로그 참조).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "참조된 공유 번들({0})은 로드되었지만 필요한 에셋이 없습니다. 의존 팩이나 OC2DIYLevel을 업데이트/재설치하고 오래된 중복 파일이 없는지 확인하세요(BepInEx 로그 참조).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "외부 레벨 참조를 확인할 수 없습니다. 누락되거나 오래된 사전 요구 팩이 있는지 확인하세요(BepInEx 로그 참조).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "커스텀 레벨 \"{0}\"{1} 설정 생성에 실패하여 로드가 중단되었습니다.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "번들: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "에셋: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "원인: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "사전 요구 팩, DLC 에셋 또는 맵 충돌을 확인하세요(BepInEx 로그 참조).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "누락된 파일: {0}\n경로: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "레벨 세트 정보 번들(info*)이 누락되었습니다. 세트 폴더를 확인하세요.";
-            t[(int)TextKey.PrepRawMissingFile] = "누락된 파일: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "누락된 폴더: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "외부 레벨 참조를 해결하지 못했습니다(common*/commonW*·선행 세트 누락 또는 버전 불일치, BepInEx 로그 참조).\n세부 정보: {0}";
-            t[(int)TextKey.PrepRawQichi] = "Qichi 런타임(QichiRuntime / qichi_assets)이 누락되었거나 로드에 실패했습니다.\n세부 정보: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "필수 레벨 에셋 또는 사전 요구 항목이 null을 반환했습니다(NullReferenceException). 의존 팩, DLC 또는 맵 충돌을 확인하세요(BepInEx 로그 참조).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "레벨 의존 번들을 로드하지 못했습니다(누락 또는 손상 가능): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "현재 카탈로그에 레벨이 없습니다. 목록을 새로고침하거나 시작 로딩 완료 후 다시 시도하세요.";
-            t[(int)TextKey.PrepRawStillPreparing] = "레벨 번들을 준비하거나 새로고침하는 중입니다. 우측 상단 진행 완료 후 다시 시도하세요.";
-            t[(int)TextKey.PrepRawError] = "오류: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "필요한 Qichi 맵 플러그인을 찾지 못했습니다.";
+            t[(int)TextKey.HelpQichiVersion] = "현재 Qichi 플러그인 버전과 호환되지 않습니다.";
+            t[(int)TextKey.HelpQichiRead] = "Qichi 배경 파일을 열 수 없습니다.";
+            t[(int)TextKey.HelpQichiInstall] = "제작자가 지정한 QichiRuntime과 qichi_assets를 함께 압축 해제하고 활성화한 뒤 다시 시작하세요.";
+            t[(int)TextKey.HelpSlow] = "맵 로딩이 너무 오래 걸렸습니다.";
+            t[(int)TextKey.HelpStalled] = "맵 로딩이 진행되지 않습니다.";
+            t[(int)TextKey.HelpPending] = "일부 콘텐츠를 불러오는 중입니다.";
+            t[(int)TextKey.HelpWaitFix] = "목록에서 로딩 완료 후 다시 선택하세요. 또 멈추면 진행 화면을 캡처해 개발자에게 보내세요.";
+            t[(int)TextKey.HelpNoCommon] = "OC2DIYLevel에 포함된 맵 파일을 찾지 못했습니다.";
+            t[(int)TextKey.HelpRequired] = "이 스테이지에 필요한 일부 콘텐츠가 없습니다.";
+            t[(int)TextKey.HelpMatch] = "파일은 열렸지만 스테이지 콘텐츠가 불완전합니다.";
+            t[(int)TextKey.HelpPacks] = "맵 설명에서 필수 맵 팩과 플러그인 버전을 확인하세요. 일치하면 제작자에게 정보를 보내세요.";
+            t[(int)TextKey.HelpWeb] = "제작자가 요구한 경우에만 OC2DIYLevelRuntimeWLoader를 설치하세요. 확실하지 않으면 제작자에게 문의하세요.";
+            t[(int)TextKey.HelpRecipes] = "레시피 또는 주문 순서가 불완전합니다.";
+            t[(int)TextKey.HelpFood] = "재료 또는 조리 단계가 불완전합니다.";
+            t[(int)TextKey.HelpCounts] = "인원수별 설정이 불완전합니다.";
+            t[(int)TextKey.HelpHorde] = "적, 웨이브 또는 레시피가 불완전합니다.";
+            t[(int)TextKey.HelpSetup] = "스테이지 설정을 불러올 수 없습니다.";
+            t[(int)TextKey.HelpOther] = "같은 팩의 다른 스테이지를 시도하세요. 한 곳만 실패하면 제작자에게, 여러 팩이면 플러그인 개발자에게 문의하세요.";
 
-            t[(int)TextKey.FieldRecipes] = "레시피";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "레시피 매칭 목록";
-            t[(int)TextKey.FieldOptionalRecipes] = "선택 레시피";
-            t[(int)TextKey.FieldAllIngredients] = "재료";
-            t[(int)TextKey.FieldAllCookingSteps] = "조리 단계";
-            t[(int)TextKey.FieldRecipeListSOs] = "단계별 레시피 목록";
-            t[(int)TextKey.FieldPhaseRecipes] = "단계 레시피";
-            t[(int)TextKey.FieldPlayerConfigs] = "인원별 설정";
-            t[(int)TextKey.FieldScriptedRecipes] = "고정 순서 레시피";
-            t[(int)TextKey.FieldHordeWaves] = "호드 웨이브";
-            t[(int)TextKey.FieldHordeEnemies] = "호드 적";
-            t[(int)TextKey.FieldHordeRecipes] = "호드 레시피";
+            t[(int)TextKey.HelpSave] = "저장 선택 중 스테이지를 불러오지 못했습니다.";
+            t[(int)TextKey.HelpSaveFix] = "확인을 누르고 창이 닫히면 다시 선택하세요. 저장 파일은 지우지 마세요. 계속 실패하면 제작자에게 문의하세요.";
+            t[(int)TextKey.HelpRetry] = "다시 시도한 뒤 같은 팩의 다른 스테이지를 확인하고 결과와 정보를 제작자에게 보내세요.";
+            t[(int)TextKey.HelpUnknown] = "스테이지를 열 수 없습니다. 원인은 아직 알 수 없습니다.";
+
+            t[(int)TextKey.HelpInstall] = "게임을 끄고 levels 아래 팩별로 폴더를 만들어 압축을 푸세요. 안내된 버전과 위치에 플러그인을 설치하고 다시 시작하세요.";
+            t[(int)TextKey.HelpStale] = "이전 목록을 사용 중입니다. 다시 시작하고 맵 버전을 확인하세요.";
+            t[(int)TextKey.HelpMenu] = "스테이지 목록을 다시 열어 확인하세요.";
+            t[(int)TextKey.HelpBusy] = "현재 작업을 마친 뒤 메인 메뉴에서 새로 고치세요.";
+            t[(int)TextKey.HelpListError] = "갱신 실패. 맵 복사가 끝나면 새로 고치세요. 계속 실패하면 게임을 다시 시작하세요.";
+            t[(int)TextKey.HelpSkipped] = "목록에 추가하지 못한 맵 팩입니다.";
+            t[(int)TextKey.HelpOptimizing] = "맵 파일을 준비 중입니다.";
+            t[(int)TextKey.HelpRecover] = "맵 복원을 확인하지 못했습니다";
+            t[(int)TextKey.HelpPreserve] = "맵과 백업을 덮어쓰거나 지우지 마세요. 개발자에게 정보를 보내고 당분간 다른 맵을 이용하세요.";
+            t[(int)TextKey.HelpOff] = "FastInit이 꺼져 있습니다. 그대로 플레이하고 나중에 버전을 확인하세요.";
+            t[(int)TextKey.HelpStartup] = "게임을 다시 시작하세요. ‘{0}’이 열리지 않으면 OC2DIYLevel 설치를 확인하세요.";
+            t[(int)TextKey.HelpUnavailable] = "자세한 오류 표시가 꺼져 있습니다. 입장할 수 없다면 화면을 캡처해 문의하세요.";
+            t[(int)TextKey.HelpLoading] = "로딩 중입니다. 다시 누르지 마세요.";
+            t[(int)TextKey.HelpNoPreview] = "이미지가 없어도 선택할 수 있습니다.";
+            t[(int)TextKey.HelpRejoin] = "연결이 끊겼습니다. 방에 다시 참가하세요.";
+            t[(int)TextKey.HelpFeedback] = "화면이나 레시피에 문제가 있었다면 스테이지 이름과 화면 캡처를 제작자에게 보내세요.";
             return t;
         }
 
@@ -917,13 +823,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "inconnu";
-            t[(int)TextKey.CommonNone] = "aucun";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} autres)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (pack : {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Plus de niveaux";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Plus de niveaux (chargement {0}/{1})";
@@ -931,116 +831,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Profitez de niveaux créés par la communauté !";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY préparation du niveau {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY préparation (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "packs communs {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "packs communs {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Connexion à l’hôte {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Fichiers de carte {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Fichiers de carte {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY vérification {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY vérification {0}/{1} : {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualisation des niveaux";
             t[(int)TextKey.HudLevelsLoading] = "DIY chargement des niveaux {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optimisation common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimisation common {0}/{1} : {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Préparation des cartes {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Préparation des cartes {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache des aperçus {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Ancienne version de DIYLevel FastInit détectée";
-            t[(int)TextKey.ConflictLegacyMessage] = "Une ancienne version de DIYLevel FastInit ne peut pas coexister avec celle-ci.\nChemin de l'ancienne DLL :\n{0}\nQuittez le jeu, supprimez cette ancienne DLL, puis redémarrez.\nLa nouvelle version est désactivée pour cette session afin d'éviter des patchs en double.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "ResourceReadFailureBlocker autonome détecté";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker est intégré dans DIYLevel FastInit et ne peut pas coexister avec la DLL autonome.\nChemin de la DLL autonome :\n{0}\nQuittez le jeu, supprimez cette DLL, puis redémarrez.\nLa gestion intégrée des erreurs est désactivée pour cette session ; le reste de FastInit continue de fonctionner.";
+            t[(int)TextKey.HelpLevel] = "Niveau inaccessible";
+            t[(int)TextKey.HelpPlugin] = "Niveaux personnalisés indisponibles";
+            t[(int)TextKey.HelpConflict] = "Extensions en double";
+            t[(int)TextKey.HelpDuplicate] = "Fichiers de même nom";
+            t[(int)TextKey.HelpList] = "Liste non actualisée";
+            t[(int)TextKey.HelpWait] = "Chargement en cours";
+            t[(int)TextKey.HelpOpen] = "Ouvrir le dossier";
+            t[(int)TextKey.HelpRefresh] = "Actualiser";
+            t[(int)TextKey.HelpInstructions] = "Installation";
+            t[(int)TextKey.HelpCopied] = "Infos copiées. Collez-les pour demander de l’aide.";
+            t[(int)TextKey.HelpCopyFailed] = "Copie impossible. Faites une capture d’écran.";
+            t[(int)TextKey.HelpOpenFailed] = "Dossier inaccessible. Consultez les instructions.";
+            t[(int)TextKey.HelpHost] = "Hôte";
+            t[(int)TextKey.HelpGuest] = "Invité";
+            t[(int)TextKey.HelpLocal] = "Partie locale";
+            t[(int)TextKey.HelpPlayers] = "Joueurs • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Vérifiez la version de la carte avec l’hôte puis rejoignez la partie.";
+            t[(int)TextKey.HelpHostCheck] = "Comparez les versions de la carte puis resélectionnez le niveau.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Packs common en double détectés";
-            t[(int)TextKey.DuplicateCommonHeader] = "Des chargements en double de packs common* ont été détectés, ce qui peut causer des recettes ou ressources manquantes :";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Doublons : {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Chargé par : un autre plugin";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Chargé depuis : {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Doublon dans : {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...et {0} autre(s) paire(s) de dossiers en double (voir le journal BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Supprimez les fichiers anciens ou en double et redémarrez le jeu (chemins complets dans le journal BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Deux versions de FastInit sont installées. La nouvelle est inactive.";
+            t[(int)TextKey.HelpStandalone] = "FastInit inclut déjà le correctif de sélection de sauvegarde. L’accélération reste active.";
+            t[(int)TextKey.HelpMoveOld] = "Quittez le jeu. Déplacez uniquement l’ancienne extension indiquée sur le bureau puis relancez le jeu.";
+            t[(int)TextKey.HelpMoveStandalone] = "Quittez le jeu. Déplacez le correctif de sauvegarde séparé indiqué sur le bureau puis relancez le jeu.";
+            t[(int)TextKey.HelpDuplicates] = "Deux fichiers portent le même nom. Des recettes peuvent manquer.";
+            t[(int)TextKey.HelpUnknownCopy] = "L’autre exemplaire n’a pas pu être localisé.";
+            t[(int)TextKey.HelpCheckCopies] = "Vérifiez si le pack est installé deux fois. En cas de doute, envoyez la liste au distributeur avant toute suppression.";
+            t[(int)TextKey.HelpCoreMissing] = "Le fichier de base common d’OC2DIYLevel est introuvable.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Impossible d’ouvrir le fichier common d’OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "L’installation d’OC2DIYLevel est incomplète.";
+            t[(int)TextKey.HelpRepairCore] = "Quittez le jeu, réinstallez tout le pack OC2DIYLevel et relancez. Gardez les cartes et sauvegardes.";
+            t[(int)TextKey.HelpCheckCore] = "Comparez le dossier OC2DIYLevel au pack d’origine. Réinstallez seulement s’il manque des fichiers.";
 
-            t[(int)TextKey.FailureTitle] = "Échec du chargement d'une ressource DIYLevel";
-            t[(int)TextKey.FailureHeader] = "Une ressource DIYLevel requise n'a pas pu être chargée ou utilisée. Vérifiez les prérequis et les conflits de cartes.";
-            t[(int)TextKey.FailureLevelSet] = "Pack : {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", niveau : {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Pack manquant/non chargé : {0}";
-            t[(int)TextKey.FailureResourceLine] = "Ressource : {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Modèle : {0}";
-            t[(int)TextKey.FailureErrorLine] = "Erreur : {0}";
-            t[(int)TextKey.FailureUnknownResource] = "ressource inconnue";
-            t[(int)TextKey.FailureUnknownBundle] = "pack inconnu";
-            t[(int)TextKey.FailureNullRefWithCaller] = "référence de ressource prérequise nulle (appelant {0} ; chemin indisponible)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "référence de ressource prérequise nulle (chemin indisponible)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Initialisation DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "Impossible de charger le pack \"{0}\" (DLC manquant, pack prérequis absent ou conflit)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Une ressource prérequise référencée est nulle (dépendance manquante ou version incompatible)";
-            t[(int)TextKey.FailureErrNullTarget] = "La ressource cible est absente ou nulle (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Fichier requis introuvable ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Dossier requis introuvable ({0})";
+            t[(int)TextKey.HelpNoSet] = "Dossier de la carte introuvable.";
+            t[(int)TextKey.HelpNoInfo] = "Fichier de liste du pack introuvable.";
+            t[(int)TextKey.HelpUnpack] = "Vérifiez si un dossier supplémentaire a été créé. Les fichiers commençant par info doivent être à la racine du pack. Sinon, décompressez tout le pack à nouveau.";
+            t[(int)TextKey.HelpNoScene] = "Fichier de la carte introuvable.";
+            t[(int)TextKey.HelpRepairMap] = "Quittez, décompressez à nouveau le pack entier sans renommer les fichiers puis relancez.";
+            t[(int)TextKey.HelpNoFile] = "Un fichier requis est introuvable.";
+            t[(int)TextKey.HelpRead] = "Impossible d’ouvrir un fichier requis.";
+            t[(int)TextKey.HelpAccess] = "Accès au fichier ou au dossier impossible.";
+            t[(int)TextKey.HelpReadFix] = "Attendez la fin de la copie et de l’extraction puis relancez. Si besoin, vérifiez le dossier et la version.";
+            t[(int)TextKey.HelpNoData] = "Les données de ce niveau manquent dans le pack.";
+            t[(int)TextKey.HelpNotListed] = "Ce niveau ne figure pas dans la liste.";
+            t[(int)TextKey.HelpRefreshFix] = "Dans « {0} », choisissez « {1} » en haut et réessayez. Si le niveau manque, vérifiez l’extraction du pack.";
+            t[(int)TextKey.HelpPreparing] = "Sélectionnez la carte une fois quand elle apparaît.";
+            t[(int)TextKey.HelpRefreshing] = "Actualisation en cours. Réessayez quand le bouton redevient disponible.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Échec du chargement des ressources";
-            t[(int)TextKey.PrepTitleMissingCore] = "Fichier principal DIYLevel manquant";
-            t[(int)TextKey.PrepHeader] = "Échec de la préparation du niveau \"{0}\"{1} ; le chargement a été arrêté.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Le pack principal DIYLevel n'a pas pu être chargé ; les niveaux personnalisés sont désactivés.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Une ressource principale DIYLevel est manquante ; les niveaux personnalisés sont désactivés.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Pack : {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Manquant : {0}";
-            t[(int)TextKey.PrepPathLine] = "Chemin : {0}";
-            t[(int)TextKey.PrepFolderLine] = "Dossier : {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Réinstallez complètement OC2DIYLevel et redémarrez le jeu.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Dossier du pack manquant : {0}\nChemin : {1}\nRechargez la liste des niveaux ou réinstallez ce pack.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Fichier d'info du pack (info*) manquant : {0}\nDossier : {1}\nVérifiez l'extraction complète ou réinstallez ce pack.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Fichier de scène du niveau manquant : {0}\nChemin : {1}\nRéinstallez ce pack et vérifiez que le fichier n'a pas été supprimé ou renommé.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Fichier de dépendance manquant : {0}\nChemin : {1}\nRéinstallez le pack requis ou la dépendance.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Impossible de lire le pack : {0}\nRaison : fichier corrompu, incomplet ou verrouillé{1}.\nRetéléchargez et réinstallez ce pack (chemin complet dans le journal BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Données de niveau manquantes dans le pack : {0} -> {1}\nRechargez la liste ou réinstallez ce pack si le problème persiste.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Le niveau \"{0}\" ne figure pas dans le catalogue actuel ; chargement arrêté.\nRechargez la liste ou attendez la fin de l'analyse initiale.";
-            t[(int)TextKey.PrepStillRefreshing] = "Le niveau \"{0}\" n'est pas encore prêt : actualisation du catalogue en cours.\nAttendez la fin de la progression dans le coin et réessayez.";
-            t[(int)TextKey.PrepStillPreparing] = "Le niveau \"{0}\" n'est pas encore prêt : préparation des packs en cours.\nAttendez la fin de la progression dans le coin et réessayez.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Runtime requis manquant : QichiRuntime (qichi_assets)\nInstallez le plugin QichiRuntime requis par cette carte et redémarrez.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Échec du chargement du pack Qichi requis (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Détail : {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Vérifiez la version de QichiRuntime et le fichier qichi_assets, puis redémarrez.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Il manque des ressources prérequises au niveau \"{0}\"{1} ; chargement arrêté.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Champs non résolus : {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Runtime requis manquant : QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Échec de chargement de pack(s) partagé(s) : {0} (fichier peut-être corrompu ; réinstallez).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "délai dépassé";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "bloqué";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "non chargé";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Pack(s) de dépendance non chargé(s) : {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Aucun pack partagé OC2DIYLevel (common01, etc.) détecté ; vérifiez l'installation d'OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} référence(s) CAB externe(s) introuvable(s) dans les packs installés ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Packs partagés WLoader (commonW*) non détectés : installez OC2DIYLevelRuntimeWLoader pour les niveaux web, ou le pack/runtime requis.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Packs partagés installés : {0}. Il manque peut-être des packs WLoader plus récents, un autre pack ou un runtime dédié (voir le journal BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Les packs partagés ({0}) sont chargés mais des ressources requises manquent. Mettez à jour/réinstallez vos packs ou OC2DIYLevel et supprimez les doublons (voir BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Impossible de résoudre les références externes du niveau. Vérifiez les packs prérequis manquants ou obsolètes (voir BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Échec de la configuration du niveau \"{0}\"{1} ; chargement arrêté.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Pack : {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Ressource : {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Raison : {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Vérifiez les packs prérequis, les DLC ou les conflits de cartes (voir le journal BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Fichier manquant : {0}\nChemin : {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Fichier info* du pack manquant ; vérifiez le dossier du pack.";
-            t[(int)TextKey.PrepRawMissingFile] = "Fichier manquant : {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Dossier manquant : {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Références externes non résolues (packs common*/commonW*, pack prérequis ou version incompatible ; voir BepInEx).\nDétail : {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets manquant ou impossible à charger.\nDétail : {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Une ressource requise est nulle (NullReferenceException). Vérifiez les dépendances, DLC ou conflits (voir BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Échec du chargement d'une dépendance (fichier manquant ou corrompu) : {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Niveau absent du catalogue actuel. Rechargez la liste ou attendez la fin du chargement initial.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Les packs sont encore en préparation ou actualisation. Attendez la fin de l'indicateur dans le coin.";
-            t[(int)TextKey.PrepRawError] = "Erreur : {0}";
+            t[(int)TextKey.HelpQichiMissing] = "L’extension Qichi requise est introuvable.";
+            t[(int)TextKey.HelpQichiVersion] = "La version de Qichi installée est incompatible.";
+            t[(int)TextKey.HelpQichiRead] = "Le décor de Qichi n’a pas pu être chargé.";
+            t[(int)TextKey.HelpQichiInstall] = "Installez ou activez la version de QichiRuntime recommandée avec qichi_assets puis relancez.";
+            t[(int)TextKey.HelpSlow] = "La carte a mis trop de temps à charger.";
+            t[(int)TextKey.HelpStalled] = "Le chargement de la carte ne progresse plus.";
+            t[(int)TextKey.HelpPending] = "Des éléments sont encore en cours de chargement.";
+            t[(int)TextKey.HelpWaitFix] = "Revenez à la liste et réessayez après le chargement. Si le blocage persiste, envoyez une capture au développeur.";
+            t[(int)TextKey.HelpNoCommon] = "Les fichiers partagés d’OC2DIYLevel sont introuvables.";
+            t[(int)TextKey.HelpRequired] = "Des éléments nécessaires au niveau sont introuvables.";
+            t[(int)TextKey.HelpMatch] = "Fichiers ouverts, mais données du niveau incomplètes.";
+            t[(int)TextKey.HelpPacks] = "Vérifiez les packs requis et les versions des extensions dans les instructions. Si tout concorde, envoyez les infos à l’auteur.";
+            t[(int)TextKey.HelpWeb] = "N’installez OC2DIYLevelRuntimeWLoader que si la carte le demande. En cas de doute, demandez à l’auteur.";
+            t[(int)TextKey.HelpRecipes] = "Recettes ou ordre des commandes incomplets.";
+            t[(int)TextKey.HelpFood] = "Ingrédients ou étapes de cuisine incomplets.";
+            t[(int)TextKey.HelpCounts] = "Certains réglages selon le nombre de joueurs manquent.";
+            t[(int)TextKey.HelpHorde] = "Ennemis, vagues ou recettes de la horde incomplets.";
+            t[(int)TextKey.HelpSetup] = "Impossible de lire les réglages du niveau.";
+            t[(int)TextKey.HelpOther] = "Essayez un autre niveau du pack. Si un seul échoue, contactez l’auteur. Si plusieurs packs échouent, contactez le développeur.";
 
-            t[(int)TextKey.FieldRecipes] = "recettes";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "listes de recettes";
-            t[(int)TextKey.FieldOptionalRecipes] = "recettes optionnelles";
-            t[(int)TextKey.FieldAllIngredients] = "ingrédients";
-            t[(int)TextKey.FieldAllCookingSteps] = "étapes de cuisson";
-            t[(int)TextKey.FieldRecipeListSOs] = "listes de phases";
-            t[(int)TextKey.FieldPhaseRecipes] = "recettes de phase";
-            t[(int)TextKey.FieldPlayerConfigs] = "configs joueurs";
-            t[(int)TextKey.FieldScriptedRecipes] = "recettes scriptées";
-            t[(int)TextKey.FieldHordeWaves] = "vagues Horde";
-            t[(int)TextKey.FieldHordeEnemies] = "ennemis Horde";
-            t[(int)TextKey.FieldHordeRecipes] = "recettes Horde";
+            t[(int)TextKey.HelpSave] = "Lecture du niveau impossible lors du choix de sauvegarde.";
+            t[(int)TextKey.HelpSaveFix] = "Appuyez sur OK, attendez la fermeture et réessayez. Gardez vos sauvegardes. Si besoin, contactez l’auteur.";
+            t[(int)TextKey.HelpRetry] = "Réessayez puis testez un autre niveau du pack. Envoyez les résultats et les infos à l’auteur.";
+            t[(int)TextKey.HelpUnknown] = "Impossible d’ouvrir le niveau. Cause inconnue.";
+
+            t[(int)TextKey.HelpInstall] = "Quittez. Décompressez chaque pack dans son propre dossier sous levels. Installez les versions et extensions aux emplacements indiqués puis relancez.";
+            t[(int)TextKey.HelpStale] = "Ancienne liste conservée. Vérifiez la version de la carte après le redémarrage.";
+            t[(int)TextKey.HelpMenu] = "Rouvrez la liste des niveaux pour voir les changements.";
+            t[(int)TextKey.HelpBusy] = "Terminez l’action puis actualisez depuis le menu principal.";
+            t[(int)TextKey.HelpListError] = "Échec de l’actualisation. Réessayez après la copie des cartes. Si besoin, relancez.";
+            t[(int)TextKey.HelpSkipped] = "Packs absents de la liste";
+            t[(int)TextKey.HelpOptimizing] = "Préparation des cartes. Veuillez patienter.";
+            t[(int)TextKey.HelpRecover] = "Restauration non confirmée";
+            t[(int)TextKey.HelpPreserve] = "Gardez la carte et ses sauvegardes sans les écraser. Envoyez les infos au développeur et jouez sur une autre carte.";
+            t[(int)TextKey.HelpOff] = "FastInit est inactif. Vous pouvez jouer et vérifier les versions plus tard.";
+            t[(int)TextKey.HelpStartup] = "Relancez. Si « {0} » reste inaccessible, vérifiez l’installation d’OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Détails indisponibles. En cas de blocage, faites une capture d’écran.";
+            t[(int)TextKey.HelpLoading] = "Chargement en cours. Inutile de recliquer.";
+            t[(int)TextKey.HelpNoPreview] = "Sans aperçu. Sélection possible.";
+            t[(int)TextKey.HelpRejoin] = "Connexion perdue. Rejoignez le salon.";
+            t[(int)TextKey.HelpFeedback] = "Si l’affichage ou les recettes posent problème, envoyez le nom du niveau et une capture à l’auteur.";
             return t;
         }
 
@@ -1048,13 +937,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "sconosciuto";
-            t[(int)TextKey.CommonNone] = "nessuno";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} altri)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (set: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Altri livelli";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Altri livelli (caricamento {0}/{1})";
@@ -1062,116 +945,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Divertiti con livelli extra creati dalla community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparazione livello {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparazione (client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "pacchetti comuni {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "pacchetti comuni {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Connessione all’host {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "File della mappa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "File della mappa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY controllo {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY controllo {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY aggiornamento livelli";
             t[(int)TextKey.HudLevelsLoading] = "DIY caricamento livelli {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY ottimizzazione common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY ottimizzazione common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparazione delle mappe {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparazione delle mappe {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache anteprime {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Rilevata vecchia versione di DIYLevel FastInit";
-            t[(int)TextKey.ConflictLegacyMessage] = "Una vecchia versione di DIYLevel FastInit non può coesistere con questa.\nPercorso vecchia DLL:\n{0}\nChiudi il gioco, rimuovi la vecchia DLL e riavvia.\nLa nuova versione è disattivata per questa sessione per evitare patch duplicate.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Rilevato ResourceReadFailureBlocker autonomo";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker è integrato in DIYLevel FastInit e non può coesistere con la DLL autonoma.\nPercorso DLL autonoma:\n{0}\nChiudi il gioco, rimuovi questa DLL e riavvia.\nLa gestione errori integrata è disattivata per questa sessione; il resto di FastInit resta attivo.";
+            t[(int)TextKey.HelpLevel] = "Livello non disponibile";
+            t[(int)TextKey.HelpPlugin] = "Livelli personalizzati non disponibili";
+            t[(int)TextKey.HelpConflict] = "Plugin duplicati";
+            t[(int)TextKey.HelpDuplicate] = "File con lo stesso nome";
+            t[(int)TextKey.HelpList] = "Elenco non aggiornato";
+            t[(int)TextKey.HelpWait] = "Caricamento";
+            t[(int)TextKey.HelpOpen] = "Apri cartella";
+            t[(int)TextKey.HelpRefresh] = "Aggiorna";
+            t[(int)TextKey.HelpInstructions] = "Installazione";
+            t[(int)TextKey.HelpCopied] = "Dati copiati. Incollali per chiedere aiuto.";
+            t[(int)TextKey.HelpCopyFailed] = "Copia non riuscita. Fai uno screenshot.";
+            t[(int)TextKey.HelpOpenFailed] = "Impossibile aprire la cartella. Controlla le istruzioni.";
+            t[(int)TextKey.HelpHost] = "Host";
+            t[(int)TextKey.HelpGuest] = "Ospite";
+            t[(int)TextKey.HelpLocal] = "Partita locale";
+            t[(int)TextKey.HelpPlayers] = "Giocatori • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Confronta la versione della mappa con l’host e rientra.";
+            t[(int)TextKey.HelpHostCheck] = "Controllate le versioni della mappa, poi seleziona di nuovo il livello.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Rilevati pacchetti common duplicati";
-            t[(int)TextKey.DuplicateCommonHeader] = "Sono stati rilevati pacchetti common* caricati due volte, il che può causare ricette o risorse mancanti:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplicati: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Caricato da: un altro plugin";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Caricato da: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplicato in: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...e altre {0} coppie di cartelle duplicate (vedi log BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Rimuovi i file vecchi o duplicati e riavvia il gioco (percorsi completi nel log BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Ci sono due versioni di FastInit. La nuova è disattivata.";
+            t[(int)TextKey.HelpStandalone] = "FastInit include già la correzione della selezione salvataggi. Il caricamento rapido è attivo.";
+            t[(int)TextKey.HelpMoveOld] = "Esci dal gioco, sposta sul desktop solo il vecchio plugin indicato e riavvia.";
+            t[(int)TextKey.HelpMoveStandalone] = "Esci dal gioco, sposta sul desktop la correzione salvataggi separata indicata e riavvia.";
+            t[(int)TextKey.HelpDuplicates] = "Due file hanno lo stesso nome. Potrebbero mancare ricette.";
+            t[(int)TextKey.HelpUnknownCopy] = "Impossibile individuare l’altra copia.";
+            t[(int)TextKey.HelpCheckCopies] = "Controlla se hai due installazioni. In caso di dubbi invia l’elenco al distributore prima di eliminare file.";
+            t[(int)TextKey.HelpCoreMissing] = "File di base common di OC2DIYLevel non trovato.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Impossibile aprire il file common di OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel è incompleto.";
+            t[(int)TextKey.HelpRepairCore] = "Esci, reinstalla l’intero pacchetto OC2DIYLevel e riavvia. Conserva mappe e salvataggi.";
+            t[(int)TextKey.HelpCheckCore] = "Confronta la cartella OC2DIYLevel con il pacchetto originale. Reinstalla solo se mancano file.";
 
-            t[(int)TextKey.FailureTitle] = "Errore di caricamento risorsa DIYLevel";
-            t[(int)TextKey.FailureHeader] = "Impossibile caricare o usare una risorsa DIYLevel richiesta. Controlla prerequisiti e conflitti di mappe.";
-            t[(int)TextKey.FailureLevelSet] = "Set: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", livello: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Pacchetto mancante/non caricato: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Risorsa: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Modello: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Errore: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "risorsa sconosciuta";
-            t[(int)TextKey.FailureUnknownBundle] = "pacchetto sconosciuto";
-            t[(int)TextKey.FailureNullRefWithCaller] = "riferimento a risorsa prerequisita nullo (chiamante {0}; percorso non disponibile)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "riferimento a risorsa prerequisita nullo (percorso non disponibile)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Inizializzazione DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "Impossibile caricare il pacchetto \"{0}\" (DLC mancante, prerequisito assente o conflitto)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Risorsa prerequisita referenziata nulla (dipendenza mancante o versione incompatibile)";
-            t[(int)TextKey.FailureErrNullTarget] = "Risorsa di destinazione mancante o nulla (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "File richiesto non trovato ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Cartella richiesta non trovata ({0})";
+            t[(int)TextKey.HelpNoSet] = "Cartella della mappa non trovata.";
+            t[(int)TextKey.HelpNoInfo] = "File con l’elenco dei livelli non trovato.";
+            t[(int)TextKey.HelpUnpack] = "Controlla che non ci sia una sottocartella in più. I file che iniziano con info devono trovarsi nella cartella principale della mappa. Se mancano, estrai tutto di nuovo.";
+            t[(int)TextKey.HelpNoScene] = "File della mappa non trovato.";
+            t[(int)TextKey.HelpRepairMap] = "Esci, estrai di nuovo tutto il pacchetto senza rinominare i file e riavvia.";
+            t[(int)TextKey.HelpNoFile] = "File necessario non trovato.";
+            t[(int)TextKey.HelpRead] = "Impossibile aprire un file necessario.";
+            t[(int)TextKey.HelpAccess] = "Impossibile accedere a un file o una cartella.";
+            t[(int)TextKey.HelpReadFix] = "Attendi la fine della copia e dell’estrazione e riavvia. Se il problema persiste, controlla cartella e versione.";
+            t[(int)TextKey.HelpNoData] = "Il pacchetto non contiene i dati di questo livello.";
+            t[(int)TextKey.HelpNotListed] = "Questo livello non è in elenco.";
+            t[(int)TextKey.HelpRefreshFix] = "In «{0}» scegli «{1}» in alto e riprova. Se il livello manca, controlla l’estrazione.";
+            t[(int)TextKey.HelpPreparing] = "Seleziona la mappa una volta quando appare nell’elenco.";
+            t[(int)TextKey.HelpRefreshing] = "Aggiornamento in corso. Riprova quando il pulsante torna disponibile.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Errore di caricamento risorse";
-            t[(int)TextKey.PrepTitleMissingCore] = "File principale DIYLevel mancante";
-            t[(int)TextKey.PrepHeader] = "Preparazione del livello \"{0}\"{1} non riuscita; caricamento interrotto.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Impossibile leggere il pacchetto principale DIYLevel; i livelli personalizzati non possono essere attivati.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Risorsa principale DIYLevel mancante; i livelli personalizzati non possono essere attivati.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Pacchetto: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Mancante: {0}";
-            t[(int)TextKey.PrepPathLine] = "Percorso: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Cartella: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Reinstalla completamente OC2DIYLevel e riavvia il gioco.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Cartella del set mancante: {0}\nPercorso: {1}\nRicarica l'elenco dei livelli o reinstalla questo set.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "File info del set (info*) mancante: {0}\nCartella: {1}\nVerifica l'estrazione completa o reinstalla questo set.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "File scena del livello mancante: {0}\nPercorso: {1}\nReinstalla il set e verifica che il file non sia stato eliminato o rinominato.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "File di dipendenza mancante: {0}\nPercorso: {1}\nReinstalla il set richiesto o il pacchetto prerequisito.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Impossibile leggere il pacchetto: {0}\nMotivo: file danneggiato, incompleto o bloccato{1}.\nScarica e reinstalla il pacchetto (percorso completo nel log BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Dati del livello mancanti nel pacchetto: {0} -> {1}\nRicarica l'elenco o reinstalla il set se il problema persiste.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Il livello \"{0}\" non è presente nel catalogo attuale; caricamento interrotto.\nRicarica l'elenco o attendi la fine della scansione iniziale.";
-            t[(int)TextKey.PrepStillRefreshing] = "Il livello \"{0}\" non è ancora pronto: aggiornamento catalogo in corso.\nAttendi il completamento dell'indicatore nell'angolo e riprova.";
-            t[(int)TextKey.PrepStillPreparing] = "Il livello \"{0}\" non è ancora pronto: preparazione dei pacchetti in corso.\nAttendi il completamento dell'indicatore nell'angolo e riprova.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Runtime richiesto mancante: QichiRuntime (qichi_assets)\nInstalla il plugin QichiRuntime richiesto da questa mappa e riavvia.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Caricamento del pacchetto Qichi richiesto (qichi_assets) non riuscito.";
-            t[(int)TextKey.PrepDetailLine] = "Dettaglio: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Verifica la versione di QichiRuntime e il file qichi_assets, poi riavvia.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Al livello \"{0}\"{1} mancano risorse prerequisito; caricamento interrotto.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Campi non risolti: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Runtime richiesto mancante: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Pacchetti condivisi non caricati: {0} (file forse danneggiato; reinstalla).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "timeout";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "bloccato";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "non caricato";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Pacchetti di dipendenza non caricati: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Nessun pacchetto condiviso OC2DIYLevel (common01, ecc.) trovato; verifica l'installazione di OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} riferimenti CAB esterni non trovati nei pacchetti installati ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Pacchetti condivisi WLoader (commonW*) non rilevati: installa OC2DIYLevelRuntimeWLoader per livelli web, oppure il pacchetto/runtime mancante.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Pacchetti condivisi installati: {0}. Potrebbero mancare pacchetti WLoader più recenti, un altro set o un runtime dedicato (vedi log BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "I pacchetti condivisi ({0}) sono caricati ma mancano risorse richieste. Aggiorna/reinstalla i pacchetti o OC2DIYLevel e rimuovi duplicati (vedi BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Impossibile risolvere i riferimenti esterni del livello. Controlla pacchetti prerequisiti mancanti o obsoleti (vedi BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Creazione configurazione per il livello \"{0}\"{1} non riuscita; caricamento interrotto.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Pacchetto: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Risorsa: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Motivo: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Controlla pacchetti prerequisiti, DLC o conflitti di mappe (vedi log BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "File mancante: {0}\nPercorso: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Pacchetto info* del set mancante; controlla la cartella del set.";
-            t[(int)TextKey.PrepRawMissingFile] = "File mancante: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Cartella mancante: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Riferimenti esterni non risolti (pacchetti common*/commonW*, set prerequisito o versione non corrispondente; vedi BepInEx).\nDettaglio: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets mancante o impossibile da caricare.\nDettaglio: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Una risorsa richiesta ha restituito null (NullReferenceException). Controlla dipendenze, DLC o conflitti (vedi BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Impossibile caricare la dipendenza del livello (mancante o danneggiata): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Livello assente dal catalogo attuale. Ricarica l'elenco o attendi la fine del caricamento iniziale.";
-            t[(int)TextKey.PrepRawStillPreparing] = "I pacchetti del livello sono in preparazione o aggiornamento. Attendi l'indicatore nell'angolo.";
-            t[(int)TextKey.PrepRawError] = "Errore: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "Plugin Qichi richiesto non trovato.";
+            t[(int)TextKey.HelpQichiVersion] = "La versione di Qichi installata è incompatibile.";
+            t[(int)TextKey.HelpQichiRead] = "Impossibile caricare lo sfondo di Qichi.";
+            t[(int)TextKey.HelpQichiInstall] = "Installa o attiva la versione richiesta di QichiRuntime con qichi_assets secondo le istruzioni e riavvia.";
+            t[(int)TextKey.HelpSlow] = "Il caricamento della mappa ha richiesto troppo tempo.";
+            t[(int)TextKey.HelpStalled] = "Il caricamento della mappa è bloccato.";
+            t[(int)TextKey.HelpPending] = "Alcuni contenuti sono ancora in caricamento.";
+            t[(int)TextKey.HelpWaitFix] = "Torna all’elenco e riprova a caricamento finito. Se si blocca ancora, invia uno screenshot allo sviluppatore.";
+            t[(int)TextKey.HelpNoCommon] = "File condivisi di OC2DIYLevel non trovati.";
+            t[(int)TextKey.HelpRequired] = "Mancano contenuti richiesti dal livello.";
+            t[(int)TextKey.HelpMatch] = "File aperti, ma dati del livello incompleti.";
+            t[(int)TextKey.HelpPacks] = "Controlla pacchetti e versioni dei plugin nelle istruzioni. Se corrispondono, invia le informazioni all’autore.";
+            t[(int)TextKey.HelpWeb] = "Installa OC2DIYLevelRuntimeWLoader solo se le istruzioni lo richiedono. In caso di dubbi chiedi all’autore.";
+            t[(int)TextKey.HelpRecipes] = "Ricette o sequenza degli ordini incomplete.";
+            t[(int)TextKey.HelpFood] = "Ingredienti o fasi di cottura incompleti.";
+            t[(int)TextKey.HelpCounts] = "Mancano impostazioni per alcuni numeri di giocatori.";
+            t[(int)TextKey.HelpHorde] = "Nemici, ondate o ricette dell’orda incompleti.";
+            t[(int)TextKey.HelpSetup] = "Impossibile leggere le impostazioni del livello.";
+            t[(int)TextKey.HelpOther] = "Prova un altro livello del pacchetto. Per un solo livello contatta l’autore, per più pacchetti lo sviluppatore del plugin.";
 
-            t[(int)TextKey.FieldRecipes] = "ricette";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "liste di ricette";
-            t[(int)TextKey.FieldOptionalRecipes] = "ricette opzionali";
-            t[(int)TextKey.FieldAllIngredients] = "ingredienti";
-            t[(int)TextKey.FieldAllCookingSteps] = "fasi di cottura";
-            t[(int)TextKey.FieldRecipeListSOs] = "liste fasi";
-            t[(int)TextKey.FieldPhaseRecipes] = "ricette di fase";
-            t[(int)TextKey.FieldPlayerConfigs] = "config giocatori";
-            t[(int)TextKey.FieldScriptedRecipes] = "ricette scriptate";
-            t[(int)TextKey.FieldHordeWaves] = "ondate Orda";
-            t[(int)TextKey.FieldHordeEnemies] = "nemici Orda";
-            t[(int)TextKey.FieldHordeRecipes] = "ricette Orda";
+            t[(int)TextKey.HelpSave] = "Impossibile leggere il livello durante la scelta del salvataggio.";
+            t[(int)TextKey.HelpSaveFix] = "Premi OK e riprova dopo la chiusura della finestra. Conserva i salvataggi. Se necessario contatta l’autore.";
+            t[(int)TextKey.HelpRetry] = "Riprova, poi prova un altro livello del pacchetto. Invia risultati e informazioni all’autore.";
+            t[(int)TextKey.HelpUnknown] = "Impossibile aprire il livello. Causa sconosciuta.";
+
+            t[(int)TextKey.HelpInstall] = "Esci. Estrai ogni pacchetto in una cartella separata sotto levels. Installa le versioni dei plugin nei percorsi indicati e riavvia.";
+            t[(int)TextKey.HelpStale] = "È ancora in uso l’elenco precedente. Riavvia e verifica la versione della mappa.";
+            t[(int)TextKey.HelpMenu] = "Riapri l’elenco dei livelli per vedere le modifiche.";
+            t[(int)TextKey.HelpBusy] = "Termina l’operazione e aggiorna dal menu principale.";
+            t[(int)TextKey.HelpListError] = "Elenco non aggiornato. Riprova dopo la copia. Se necessario riavvia.";
+            t[(int)TextKey.HelpSkipped] = "Pacchetti non aggiunti all’elenco";
+            t[(int)TextKey.HelpOptimizing] = "Preparazione delle mappe. Attendi.";
+            t[(int)TextKey.HelpRecover] = "Ripristino non confermato";
+            t[(int)TextKey.HelpPreserve] = "Non sovrascrivere la mappa o le copie di sicurezza. Invia le informazioni allo sviluppatore e scegli un’altra mappa.";
+            t[(int)TextKey.HelpOff] = "FastInit è disattivato. Puoi giocare e controllare le versioni più tardi.";
+            t[(int)TextKey.HelpStartup] = "Riavvia. Se «{0}» non si apre, verifica l’installazione di OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Dettagli non disponibili. Se non riesci a entrare, fai uno screenshot.";
+            t[(int)TextKey.HelpLoading] = "Caricamento in corso. Non occorre premere di nuovo.";
+            t[(int)TextKey.HelpNoPreview] = "Puoi scegliere anche senza anteprima.";
+            t[(int)TextKey.HelpRejoin] = "Disconnessione. Rientra nella stanza.";
+            t[(int)TextKey.HelpFeedback] = "In caso di problemi grafici o di ricette, invia nome del livello e screenshot all’autore.";
             return t;
         }
 
@@ -1179,13 +1051,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "unbekannt";
-            t[(int)TextKey.CommonNone] = "keine";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} weitere)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (Set: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Mehr Level";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Mehr Level (lädt {0}/{1})";
@@ -1193,116 +1059,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Spiele zusätzliche Level aus der Community!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY Level wird vorbereitet {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY Level wird vorbereitet (Client) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "gemeinsame Pakete {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "gemeinsame Pakete {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Beitritt zum Gastgeber {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Kartendateien {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Kartendateien {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY Pakete prüfen {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY Pakete prüfen {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY Level aktualisieren";
             t[(int)TextKey.HudLevelsLoading] = "DIY Level laden {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY Common optimieren {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY Common optimieren {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Kartendaten vorbereiten {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Kartendaten vorbereiten {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY Vorschauen cachen {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Alte Version von DIYLevel FastInit erkannt";
-            t[(int)TextKey.ConflictLegacyMessage] = "Eine alte DIYLevel-FastInit-Version kann nicht neben dieser laufen.\nPfad der alten DLL:\n{0}\nBeende das Spiel, entferne diese alte DLL und starte neu.\nDie neue Version bleibt für diese Sitzung deaktiviert, um doppelte Hooks zu vermeiden.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Eigenständiges ResourceReadFailureBlocker erkannt";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker ist in DIYLevel FastInit integriert und nicht mit der eigenständigen DLL kompatibel.\nPfad der eigenständigen DLL:\n{0}\nBeende das Spiel, entferne diese DLL und starte neu.\nDie integrierte Fehlerbehandlung ist für diese Sitzung deaktiviert; der Rest von FastInit läuft weiter.";
+            t[(int)TextKey.HelpLevel] = "Level nicht verfügbar";
+            t[(int)TextKey.HelpPlugin] = "Eigene Level nicht verfügbar";
+            t[(int)TextKey.HelpConflict] = "Doppelte Plug-ins";
+            t[(int)TextKey.HelpDuplicate] = "Gleiche Dateinamen";
+            t[(int)TextKey.HelpList] = "Liste nicht aktualisiert";
+            t[(int)TextKey.HelpWait] = "Wird geladen";
+            t[(int)TextKey.HelpOpen] = "Ordner öffnen";
+            t[(int)TextKey.HelpRefresh] = "Aktualisieren";
+            t[(int)TextKey.HelpInstructions] = "Anleitung";
+            t[(int)TextKey.HelpCopied] = "Hilfeinfos kopiert. Zum Teilen einfügen.";
+            t[(int)TextKey.HelpCopyFailed] = "Kopieren fehlgeschlagen. Mach bitte einen Screenshot.";
+            t[(int)TextKey.HelpOpenFailed] = "Ordner lässt sich nicht öffnen. Sieh in der Anleitung nach.";
+            t[(int)TextKey.HelpHost] = "Gastgeber";
+            t[(int)TextKey.HelpGuest] = "Gast";
+            t[(int)TextKey.HelpLocal] = "Lokales Spiel";
+            t[(int)TextKey.HelpPlayers] = "Spieler • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Vergleiche die Kartenversion mit dem Gastgeber und tritt erneut bei.";
+            t[(int)TextKey.HelpHostCheck] = "Vergleicht alle Kartenversionen und wähle dann das Level erneut.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Doppelte common-Pakete erkannt";
-            t[(int)TextKey.DuplicateCommonHeader] = "Folgende common*-Pakete wurden doppelt geladen, was zu fehlenden Rezepten oder Assets führen kann:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplikate: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Geladen von: anderem Plugin";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Geladen aus: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplikat in: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...und {0} weitere doppelte Ordnerpaare (siehe BepInEx-Log).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Entferne alte oder doppelte Dateien und starte das Spiel neu (vollständige Pfade im BepInEx-Log).";
+            t[(int)TextKey.HelpLegacy] = "FastInit ist doppelt installiert. Die neue Version ist aus.";
+            t[(int)TextKey.HelpStandalone] = "FastInit enthält die Korrektur für die Spielstandauswahl. Das schnelle Laden bleibt aktiv.";
+            t[(int)TextKey.HelpMoveOld] = "Beende das Spiel. Verschiebe nur das unten genannte alte Plug-in auf den Desktop und starte neu.";
+            t[(int)TextKey.HelpMoveStandalone] = "Beende das Spiel. Verschiebe die separate Korrektur für die Spielstandauswahl auf den Desktop und starte neu.";
+            t[(int)TextKey.HelpDuplicates] = "Gleichnamige Dateien an zwei Orten können Rezepte beeinträchtigen.";
+            t[(int)TextKey.HelpUnknownCopy] = "Der Ort der anderen Kopie ist unbekannt.";
+            t[(int)TextKey.HelpCheckCopies] = "Prüfe, ob du das Paket doppelt installiert hast. Im Zweifel schicke die Liste an den Anbieter, bevor du Dateien löschst.";
+            t[(int)TextKey.HelpCoreMissing] = "Die Basisdatei common von OC2DIYLevel fehlt.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Die Datei common von OC2DIYLevel lässt sich nicht öffnen.";
+            t[(int)TextKey.HelpCoreContent] = "OC2DIYLevel ist unvollständig.";
+            t[(int)TextKey.HelpRepairCore] = "Beende das Spiel, installiere das ganze OC2DIYLevel-Paket neu und starte erneut. Behalte Karten und Spielstände.";
+            t[(int)TextKey.HelpCheckCore] = "Vergleiche den OC2DIYLevel-Ordner mit dem Originalpaket. Installiere es nur neu, falls Dateien fehlen.";
 
-            t[(int)TextKey.FailureTitle] = "DIYLevel-Ressourcenfehler";
-            t[(int)TextKey.FailureHeader] = "Eine erforderliche DIYLevel-Ressource konnte nicht geladen oder verwendet werden. Prüfe Abhängigkeiten und Kartenkonflikte.";
-            t[(int)TextKey.FailureLevelSet] = "Level-Set: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", Level: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Fehlendes/ungeladenes Paket: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Ressource: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Vorlage: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Fehler: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "unbekannte Ressource";
-            t[(int)TextKey.FailureUnknownBundle] = "unbekanntes Paket";
-            t[(int)TextKey.FailureNullRefWithCaller] = "erforderliche Ressourcenreferenz ist null (Aufrufer {0}; Pfad nicht verfügbar)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "erforderliche Ressourcenreferenz ist null (Pfad nicht verfügbar)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "DIYLevel-Initialisierung";
-            t[(int)TextKey.FailureErrBundleLoad] = "Paket \"{0}\" konnte nicht geladen werden (fehlendes DLC, Abhängigkeit oder Konflikt)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Referenzierte Abhängigkeit ist null (fehlendes Paket oder Versionskonflikt)";
-            t[(int)TextKey.FailureErrNullTarget] = "Ziel-Asset fehlt oder ist null (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Erforderliche Datei nicht gefunden ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Erforderlicher Ordner nicht gefunden ({0})";
+            t[(int)TextKey.HelpNoSet] = "Kartenordner nicht gefunden.";
+            t[(int)TextKey.HelpNoInfo] = "Die Levelliste des Kartenpakets fehlt.";
+            t[(int)TextKey.HelpUnpack] = "Prüfe, ob es einen Unterordner zu viel gibt. Dateien mit info am Anfang gehören direkt in den Kartenordner. Fehlen sie, entpacke das ganze Paket erneut.";
+            t[(int)TextKey.HelpNoScene] = "Die Kartendatei des Levels fehlt.";
+            t[(int)TextKey.HelpRepairMap] = "Beende das Spiel und entpacke das ganze Paket erneut. Behalte die Dateinamen und starte neu.";
+            t[(int)TextKey.HelpNoFile] = "Eine benötigte Datei wurde nicht gefunden.";
+            t[(int)TextKey.HelpRead] = "Eine benötigte Datei lässt sich nicht öffnen.";
+            t[(int)TextKey.HelpAccess] = "Kein Zugriff auf eine Datei oder einen Ordner.";
+            t[(int)TextKey.HelpReadFix] = "Starte nach dem Kopieren und Entpacken neu. Prüfe bei weiteren Fehlern Ordner und Version.";
+            t[(int)TextKey.HelpNoData] = "Die Einstellungen für dieses Level fehlen im Paket.";
+            t[(int)TextKey.HelpNotListed] = "Dieses Level fehlt in der Liste.";
+            t[(int)TextKey.HelpRefreshFix] = "Wähle unter „{0}“ oben „{1}“ und versuche es erneut. Fehlt das Level noch, prüfe das entpackte Paket.";
+            t[(int)TextKey.HelpPreparing] = "Wähle die Karte einmal aus, sobald sie erscheint.";
+            t[(int)TextKey.HelpRefreshing] = "Liste wird aktualisiert. Warte, bis die Schaltfläche wieder verfügbar ist.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Ressourcenladefehler";
-            t[(int)TextKey.PrepTitleMissingCore] = "DIYLevel-Kerndatei fehlt";
-            t[(int)TextKey.PrepHeader] = "Vorbereitung von Level \"{0}\"{1} fehlgeschlagen; Laden gestoppt.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "DIYLevel-Kernpaket konnte nicht geladen werden; benutzerdefinierte Level sind nicht verfügbar.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "DIYLevel-Kernressource fehlt; benutzerdefinierte Level sind nicht verfügbar.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Paket: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Fehlend: {0}";
-            t[(int)TextKey.PrepPathLine] = "Pfad: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Ordner: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Installiere OC2DIYLevel vollständig neu und starte das Spiel neu.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Level-Set-Ordner fehlt: {0}\nPfad: {1}\nLade die Levelliste neu oder installiere dieses Set neu.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Level-Set-Infodatei (info*) fehlt: {0}\nOrdner: {1}\nPrüfe, ob das Paket vollständig entpackt wurde, oder installiere es neu.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Level-Szenendatei fehlt: {0}\nPfad: {1}\nInstalliere das Set neu und prüfe, ob die Szenendatei gelöscht oder umbenannt wurde.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Abhängigkeitspaket fehlt: {0}\nPfad: {1}\nInstalliere das benötigte Level-Set oder Abhängigkeitspaket neu.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Paketdatei nicht lesbar: {0}\nGrund: Datei beschädigt, unvollständig oder gesperrt{1}.\nLade das Paket erneut herunter und installiere es neu (Pfad im BepInEx-Log).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Leveldaten im Paket fehlen: {0} -> {1}\nLade die Liste neu oder installiere das Set bei anhaltendem Fehler neu.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Level \"{0}\" ist nicht im aktuellen Katalog; Laden gestoppt.\nLade die Liste neu oder warte das Ende des Start-Scans ab.";
-            t[(int)TextKey.PrepStillRefreshing] = "Level \"{0}\" ist noch nicht bereit: Katalog wird aktualisiert.\nWarte, bis die Fortschrittsanzeige in der Ecke fertig ist.";
-            t[(int)TextKey.PrepStillPreparing] = "Level \"{0}\" ist noch nicht bereit: Pakete werden noch vorbereitet.\nWarte, bis die Fortschrittsanzeige in der Ecke fertig ist.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Erforderliche Runtime fehlt: QichiRuntime (qichi_assets)\nInstalliere das von dieser Karte benötigte QichiRuntime-Plugin und starte neu.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Laden des Qichi-Pakets (qichi_assets) fehlgeschlagen.";
-            t[(int)TextKey.PrepDetailLine] = "Detail: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Prüfe QichiRuntime-Version und qichi_assets-Datei und starte neu.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Level \"{0}\"{1} fehlen erforderliche Ressourcen; Laden gestoppt.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Ungelöste Felder: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Erforderliche Runtime fehlt: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Fehlgeschlagene gemeinsame Pakete: {0} (Datei evtl. beschädigt; neu installieren).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "Zeitüberschreitung";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "Stillstand";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "nicht geladen";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Nicht geladene Abhängigkeitspakete: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Keine OC2DIYLevel-Common-Pakete (common01 usw.) gefunden; prüfe die OC2DIYLevel-Installation.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} externe CAB-Referenz(en) in installierten Paketen nicht gefunden ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Keine WLoader-Pakete (commonW*) erkannt: Installiere OC2DIYLevelRuntimeWLoader für Web-Level oder das fehlende Paket/Runtime.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Installierte gemeinsame Pakete: {0}. Evtl. fehlen neuere WLoader-Pakete, ein anderes Set oder eine Karten-Runtime (CAB-Liste im BepInEx-Log).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Referenzierte Pakete ({0}) sind geladen, aber benötigte Assets fehlen. Aktualisiere/reinstalliere Pakete oder OC2DIYLevel und entferne Duplikate (siehe BepInEx-Log).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Externe Level-Referenzen konnten nicht aufgelöst werden. Prüfe fehlende oder veraltete Pakete (siehe BepInEx-Log).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Konfiguration für Level \"{0}\"{1} fehlgeschlagen; Laden gestoppt.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Paket: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Asset: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Grund: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Prüfe Abhängigkeitspakete, DLC-Assets oder Kartenkonflikte (siehe BepInEx-Log).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Fehlende Datei: {0}\nPfad: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Level-Set-Infopaket (info*) fehlt; prüfe den Set-Ordner.";
-            t[(int)TextKey.PrepRawMissingFile] = "Fehlende Datei: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Fehlender Ordner: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Ungelöste externe Referenzen (common*/commonW*, fehlendes Set oder Versionskonflikt; siehe BepInEx-Log).\nDetail: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets fehlt oder konnte nicht geladen werden.\nDetail: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Erforderliches Asset war null (NullReferenceException). Prüfe Abhängigkeiten, DLCs oder Konflikte (siehe BepInEx-Log).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Abhängigkeitspaket konnte nicht geladen werden (fehlend oder beschädigt): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Level ist nicht im aktuellen Katalog. Lade die Liste neu oder warte auf das Startladen.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Pakete werden noch vorbereitet oder aktualisiert. Warte auf die Fortschrittsanzeige.";
-            t[(int)TextKey.PrepRawError] = "Fehler: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "Das benötigte Qichi-Plug-in wurde nicht gefunden.";
+            t[(int)TextKey.HelpQichiVersion] = "Die installierte Qichi-Version ist inkompatibel.";
+            t[(int)TextKey.HelpQichiRead] = "Der Qichi-Hintergrund konnte nicht geladen werden.";
+            t[(int)TextKey.HelpQichiInstall] = "Installiere oder aktiviere QichiRuntime in der angegebenen Version mit qichi_assets und starte neu.";
+            t[(int)TextKey.HelpSlow] = "Das Laden der Karte dauerte zu lange.";
+            t[(int)TextKey.HelpStalled] = "Das Laden der Karte stockt.";
+            t[(int)TextKey.HelpPending] = "Einige Inhalte werden noch geladen.";
+            t[(int)TextKey.HelpWaitFix] = "Gehe zur Liste zurück und versuche es nach dem Laden erneut. Bleibt es hängen, sende einen Screenshot an den Entwickler.";
+            t[(int)TextKey.HelpNoCommon] = "Gemeinsame Kartendateien von OC2DIYLevel fehlen.";
+            t[(int)TextKey.HelpRequired] = "Einige benötigte Inhalte fehlen.";
+            t[(int)TextKey.HelpMatch] = "Dateien geöffnet, aber Leveldaten unvollständig.";
+            t[(int)TextKey.HelpPacks] = "Prüfe die benötigten Pakete und Plug-in-Versionen in der Kartenanleitung. Stimmen sie, sende die Infos an den Autor.";
+            t[(int)TextKey.HelpWeb] = "Installiere OC2DIYLevelRuntimeWLoader nur, wenn die Anleitung es verlangt. Frage im Zweifel den Autor.";
+            t[(int)TextKey.HelpRecipes] = "Rezepte oder Bestellfolge sind unvollständig.";
+            t[(int)TextKey.HelpFood] = "Zutaten oder Kochschritte fehlen.";
+            t[(int)TextKey.HelpCounts] = "Einstellungen für bestimmte Spielerzahlen fehlen.";
+            t[(int)TextKey.HelpHorde] = "Gegner, Wellen oder Rezepte im Hordenmodus fehlen.";
+            t[(int)TextKey.HelpSetup] = "Leveleinstellungen konnten nicht gelesen werden.";
+            t[(int)TextKey.HelpOther] = "Probiere ein anderes Level im Paket. Bei einem Level frage den Kartenautor, bei mehreren Paketen den Plug-in-Entwickler.";
 
-            t[(int)TextKey.FieldRecipes] = "Rezepte";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "Rezept-Zuordnungen";
-            t[(int)TextKey.FieldOptionalRecipes] = "optionale Rezepte";
-            t[(int)TextKey.FieldAllIngredients] = "Zutaten";
-            t[(int)TextKey.FieldAllCookingSteps] = "Kochschritte";
-            t[(int)TextKey.FieldRecipeListSOs] = "Phasen-Rezeptlisten";
-            t[(int)TextKey.FieldPhaseRecipes] = "Phasen-Rezepte";
-            t[(int)TextKey.FieldPlayerConfigs] = "Spieler-Konfigs";
-            t[(int)TextKey.FieldScriptedRecipes] = "geskriptete Rezepte";
-            t[(int)TextKey.FieldHordeWaves] = "Horde-Wellen";
-            t[(int)TextKey.FieldHordeEnemies] = "Horde-Gegner";
-            t[(int)TextKey.FieldHordeRecipes] = "Horde-Rezepte";
+            t[(int)TextKey.HelpSave] = "Leveldaten bei der Spielstandauswahl nicht lesbar.";
+            t[(int)TextKey.HelpSaveFix] = "Drücke OK und versuche es nach dem Schließen erneut. Behalte deine Spielstände. Bei Bedarf frage den Autor.";
+            t[(int)TextKey.HelpRetry] = "Versuche es erneut und teste ein anderes Level im Paket. Sende Ergebnis und Infos an den Autor.";
+            t[(int)TextKey.HelpUnknown] = "Level lässt sich nicht öffnen. Ursache unklar.";
+
+            t[(int)TextKey.HelpInstall] = "Beende das Spiel. Entpacke jedes Paket in einen eigenen Ordner unter levels. Installiere die angegebenen Plug-in-Versionen am vorgesehenen Ort und starte neu.";
+            t[(int)TextKey.HelpStale] = "Alte Liste weiterhin in Gebrauch. Prüfe die Kartenversion nach dem Neustart.";
+            t[(int)TextKey.HelpMenu] = "Öffne die Levelliste erneut, um Änderungen zu sehen.";
+            t[(int)TextKey.HelpBusy] = "Schließe den Vorgang ab und aktualisiere im Hauptmenü.";
+            t[(int)TextKey.HelpListError] = "Aktualisierung fehlgeschlagen. Nach dem Kopieren erneut versuchen, bei Bedarf neu starten.";
+            t[(int)TextKey.HelpSkipped] = "Diese Kartenpakete fehlen in der Liste";
+            t[(int)TextKey.HelpOptimizing] = "Karten werden vorbereitet. Bitte warten.";
+            t[(int)TextKey.HelpRecover] = "Wiederherstellung unbestätigt";
+            t[(int)TextKey.HelpPreserve] = "Karte und Sicherungen nicht überschreiben oder löschen. Sende die Infos an den Entwickler und spiele vorerst eine andere Karte.";
+            t[(int)TextKey.HelpOff] = "FastInit ist aus. Du kannst weiterspielen und die Versionen später prüfen.";
+            t[(int)TextKey.HelpStartup] = "Starte neu. Lässt sich „{0}“ nicht öffnen, prüfe die Installation von OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Details fehlen. Falls du nicht starten kannst, mache einen Screenshot.";
+            t[(int)TextKey.HelpLoading] = "Lädt noch. Nicht erneut drücken.";
+            t[(int)TextKey.HelpNoPreview] = "Auch ohne Vorschau auswählbar.";
+            t[(int)TextKey.HelpRejoin] = "Verbindung verloren. Tritt der Lobby erneut bei.";
+            t[(int)TextKey.HelpFeedback] = "Bei Grafik- oder Rezeptfehlern sende Levelnamen und Screenshot an den Autor.";
             return t;
         }
 
@@ -1310,13 +1165,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "desconocido";
-            t[(int)TextKey.CommonNone] = "ninguno";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} más)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (paquete: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Más niveles";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Más niveles (cargando {0}/{1})";
@@ -1324,116 +1173,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "¡Disfruta de niveles extra de la comunidad!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparando nivel {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparando (cliente) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "paquetes comunes {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "paquetes comunes {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Uniéndose al anfitrión {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Archivos del mapa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Archivos del mapa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY comprobando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY comprobando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY actualizando niveles";
             t[(int)TextKey.HudLevelsLoading] = "DIY cargando niveles {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optimizando common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optimizando common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparando mapas {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparando mapas {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY caché de vistas previas {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Detectada versión antigua de DIYLevel FastInit";
-            t[(int)TextKey.ConflictLegacyMessage] = "Una versión antigua de DIYLevel FastInit no puede coexistir con esta.\nRuta de la DLL antigua:\n{0}\nCierra el juego, desinstala esa DLL antigua y reinicia.\nLa nueva versión queda desactivada en esta sesión para evitar parches duplicados.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Detectado ResourceReadFailureBlocker independiente";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker ya está integrado en DIYLevel FastInit y no puede coexistir con la DLL independiente.\nRuta de la DLL independiente:\n{0}\nCierra el juego, elimina esa DLL y reinicia.\nEl bloqueo integrado se desactiva en esta sesión; el resto de FastInit sigue funcionando.";
+            t[(int)TextKey.HelpLevel] = "No se puede abrir el nivel";
+            t[(int)TextKey.HelpPlugin] = "Niveles personalizados no disponibles";
+            t[(int)TextKey.HelpConflict] = "Complementos duplicados";
+            t[(int)TextKey.HelpDuplicate] = "Archivos con el mismo nombre";
+            t[(int)TextKey.HelpList] = "Lista sin actualizar";
+            t[(int)TextKey.HelpWait] = "Cargando";
+            t[(int)TextKey.HelpOpen] = "Abrir carpeta";
+            t[(int)TextKey.HelpRefresh] = "Actualizar";
+            t[(int)TextKey.HelpInstructions] = "Instalación";
+            t[(int)TextKey.HelpCopied] = "Datos copiados. Pégalos para pedir ayuda.";
+            t[(int)TextKey.HelpCopyFailed] = "No se pudieron copiar los datos. Haz una captura.";
+            t[(int)TextKey.HelpOpenFailed] = "No se puede abrir la carpeta. Consulta las instrucciones.";
+            t[(int)TextKey.HelpHost] = "Anfitrión";
+            t[(int)TextKey.HelpGuest] = "Invitado";
+            t[(int)TextKey.HelpLocal] = "Partida local";
+            t[(int)TextKey.HelpPlayers] = "Jugadores • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Comprueba la versión del mapa con el anfitrión y vuelve a entrar.";
+            t[(int)TextKey.HelpHostCheck] = "Comparad las versiones del mapa y vuelve a elegir el nivel.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Detectados paquetes common duplicados";
-            t[(int)TextKey.DuplicateCommonHeader] = "Se detectaron cargas duplicadas de paquetes common*, lo que puede causar recetas o recursos faltantes:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplicados: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Cargado por: otro complemento";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Cargado desde: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplicado en: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...y {0} par(es) de carpetas duplicadas más (ver registro de BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Elimina los archivos antiguos o duplicados y reinicia el juego (rutas completas en el registro de BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Hay dos versiones de FastInit. La nueva está desactivada.";
+            t[(int)TextKey.HelpStandalone] = "FastInit ya incluye la corrección de selección de partida. La carga rápida sigue activa.";
+            t[(int)TextKey.HelpMoveOld] = "Cierra el juego. Mueve solo el complemento antiguo indicado al escritorio y reinicia el juego.";
+            t[(int)TextKey.HelpMoveStandalone] = "Cierra el juego. Mueve la corrección independiente de selección de partida al escritorio y reinicia.";
+            t[(int)TextKey.HelpDuplicates] = "Hay dos archivos con el mismo nombre. Puede que falten recetas.";
+            t[(int)TextKey.HelpUnknownCopy] = "No se ha podido localizar la otra copia.";
+            t[(int)TextKey.HelpCheckCopies] = "Comprueba si hay dos instalaciones. Si tienes dudas, envía la lista al distribuidor antes de borrar archivos.";
+            t[(int)TextKey.HelpCoreMissing] = "No se encuentra el archivo básico common de OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreUnreadable] = "No se puede abrir el archivo common de OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "La instalación de OC2DIYLevel está incompleta.";
+            t[(int)TextKey.HelpRepairCore] = "Cierra el juego, reinstala el paquete completo de OC2DIYLevel y vuelve a abrirlo. Conserva mapas y partidas.";
+            t[(int)TextKey.HelpCheckCore] = "Compara la carpeta OC2DIYLevel con el paquete original. Reinstala solo si faltan archivos.";
 
-            t[(int)TextKey.FailureTitle] = "Error al cargar recurso de DIYLevel";
-            t[(int)TextKey.FailureHeader] = "No se pudo cargar o usar un recurso requerido de DIYLevel. Comprueba requisitos y conflictos de mapas.";
-            t[(int)TextKey.FailureLevelSet] = "Paquete: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", nivel: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Paquete faltante/no cargado: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Recurso: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Plantilla: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Error: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "recurso desconocido";
-            t[(int)TextKey.FailureUnknownBundle] = "paquete desconocido";
-            t[(int)TextKey.FailureNullRefWithCaller] = "referencia de recurso requisito nula (llamante {0}; ruta no disponible)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "referencia de recurso requisito nula (ruta no disponible)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Inicialización de DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "No se pudo cargar el paquete \"{0}\" (falta DLC, paquete requisito o conflicto)";
-            t[(int)TextKey.FailureErrNullPrereq] = "El recurso requisito referenciado es nulo (falta dependencia o versión incompatible)";
-            t[(int)TextKey.FailureErrNullTarget] = "Falta el recurso o devolvió nulo (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "No se encontró el archivo requerido ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "No se encontró la carpeta requerida ({0})";
+            t[(int)TextKey.HelpNoSet] = "No se encuentra la carpeta del mapa.";
+            t[(int)TextKey.HelpNoInfo] = "No se encuentra la lista de niveles del paquete.";
+            t[(int)TextKey.HelpUnpack] = "Comprueba si sobra una subcarpeta. Los archivos que empiezan por info deben estar directamente en la carpeta del mapa. Si faltan, extrae todo de nuevo.";
+            t[(int)TextKey.HelpNoScene] = "No se encuentra el archivo del nivel.";
+            t[(int)TextKey.HelpRepairMap] = "Cierra el juego, extrae todo el paquete de nuevo sin cambiar los nombres y reinicia.";
+            t[(int)TextKey.HelpNoFile] = "No se encuentra un archivo necesario.";
+            t[(int)TextKey.HelpRead] = "No se puede abrir un archivo necesario.";
+            t[(int)TextKey.HelpAccess] = "No se puede acceder a un archivo o carpeta.";
+            t[(int)TextKey.HelpReadFix] = "Reinicia cuando termine la copia y extracción. Si persiste, revisa la carpeta y la versión.";
+            t[(int)TextKey.HelpNoData] = "Faltan los datos de este nivel en el paquete.";
+            t[(int)TextKey.HelpNotListed] = "Este nivel no está en la lista.";
+            t[(int)TextKey.HelpRefreshFix] = "En «{0}», pulsa «{1}» arriba y vuelve a elegir. Si no aparece, revisa la extracción del paquete.";
+            t[(int)TextKey.HelpPreparing] = "Elige el mapa una vez cuando aparezca en la lista.";
+            t[(int)TextKey.HelpRefreshing] = "Actualizando. Vuelve a elegir cuando el botón esté disponible.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Error de carga de recursos";
-            t[(int)TextKey.PrepTitleMissingCore] = "Falta archivo principal de DIYLevel";
-            t[(int)TextKey.PrepHeader] = "Error al preparar el nivel \"{0}\"{1}; se detuvo la carga.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "No se pudo cargar el paquete principal de DIYLevel; no se pueden activar los niveles personalizados.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Falta un recurso principal de DIYLevel; no se pueden activar los niveles personalizados.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Paquete: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Faltante: {0}";
-            t[(int)TextKey.PrepPathLine] = "Ruta: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Carpeta: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Reinstala OC2DIYLevel por completo y reinicia el juego.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Falta la carpeta del paquete: {0}\nRuta: {1}\nRecarga la lista de niveles o reinstala este paquete.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Falta el archivo info del paquete (info*): {0}\nCarpeta: {1}\nComprueba que se extrajo por completo o reinstálalo.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Falta el archivo de escena del nivel: {0}\nRuta: {1}\nReinstala este paquete y comprueba que no se borró ni renombró.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Falta un paquete de dependencia: {0}\nRuta: {1}\nReinstala el paquete de niveles o dependencia requerida.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "No se pudo leer el archivo del paquete: {0}\nMotivo: archivo dañado, incompleto o bloqueado{1}.\nVuelve a descargar y reinstalar este paquete (ruta completa en BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Faltan datos del nivel en el paquete: {0} -> {1}\nRecarga la lista o reinstala este paquete si persiste.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "El nivel \"{0}\" no está en el catálogo actual; se detuvo la carga.\nRecarga la lista o espera a que termine el escaneo inicial.";
-            t[(int)TextKey.PrepStillRefreshing] = "El nivel \"{0}\" aún no está listo: el catálogo se está actualizando.\nEspera a que termine el indicador de la esquina y reintenta.";
-            t[(int)TextKey.PrepStillPreparing] = "El nivel \"{0}\" aún no está listo: los paquetes aún se están preparando.\nEspera a que termine el indicador de la esquina y reintenta.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Falta entorno de ejecución requerido: QichiRuntime (qichi_assets)\nInstala el complemento QichiRuntime requerido por este mapa y reinicia.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Error al cargar el paquete requerido de Qichi (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Detalle: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Comprueba la versión de QichiRuntime y el archivo qichi_assets y reinicia.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Al nivel \"{0}\"{1} le faltan recursos requisito; se detuvo la carga.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Campos sin resolver: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Falta entorno de ejecución requerido: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Error al cargar paquete(s) compartido(s): {0} (archivo posiblemente dañado; reinstala).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "tiempo agotado";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "detenido";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "no cargado";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Paquete(s) de dependencia no cargado(s): {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "No se encontraron paquetes compartidos de OC2DIYLevel (common01, etc.); comprueba tu instalación de OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} referencia(s) CAB externa(s) no encontrada(s) en los paquetes instalados ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "No se detectaron paquetes WLoader (commonW*): instala OC2DIYLevelRuntimeWLoader para niveles web, o el paquete/runtime faltante.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Paquetes compartidos instalados: {0}. Pueden faltar paquetes WLoader más recientes, otro paquete o un runtime dedicado (ver registro BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Los paquetes compartidos ({0}) están cargados pero faltan recursos requeridos. Actualiza/reinstala tus paquetes o OC2DIYLevel y revisa duplicados (ver BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "No se pudieron resolver las referencias externas del nivel. Comprueba paquetes requisito faltantes o desactualizados (ver BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Error al crear la configuración del nivel \"{0}\"{1}; se detuvo la carga.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Paquete: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Recurso: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Motivo: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Comprueba paquetes requisito, DLC o conflictos de mapas (ver registro BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Archivo faltante: {0}\nRuta: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Falta el paquete info* del conjunto; comprueba la carpeta del paquete.";
-            t[(int)TextKey.PrepRawMissingFile] = "Archivo faltante: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Carpeta faltante: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Referencias externas sin resolver (paquetes common*/commonW*, paquete requisito o versión incompatible; ver BepInEx).\nDetalle: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets falta o falló al cargar.\nDetalle: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Un recurso requerido devolvió nulo (NullReferenceException). Comprueba dependencias, DLC o conflictos (ver BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "No se pudo cargar el paquete de dependencia (faltante o dañado): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "El nivel no está en el catálogo actual. Recarga la lista o espera a que finalice la carga inicial.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Los paquetes aún se están preparando o actualizando. Espera a que termine el indicador de la esquina.";
-            t[(int)TextKey.PrepRawError] = "Error: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "No se encuentra el complemento Qichi necesario.";
+            t[(int)TextKey.HelpQichiVersion] = "La versión instalada de Qichi es incompatible.";
+            t[(int)TextKey.HelpQichiRead] = "No se puede cargar el fondo de Qichi.";
+            t[(int)TextKey.HelpQichiInstall] = "Instala o activa la versión indicada de QichiRuntime junto con qichi_assets y reinicia.";
+            t[(int)TextKey.HelpSlow] = "La carga del mapa ha tardado demasiado.";
+            t[(int)TextKey.HelpStalled] = "La carga del mapa no avanza.";
+            t[(int)TextKey.HelpPending] = "Aún se están cargando contenidos.";
+            t[(int)TextKey.HelpWaitFix] = "Vuelve a la lista y reintenta tras la carga. Si se bloquea otra vez, envía una captura al desarrollador.";
+            t[(int)TextKey.HelpNoCommon] = "No se han encontrado los archivos compartidos de OC2DIYLevel.";
+            t[(int)TextKey.HelpRequired] = "Falta parte del contenido necesario para el nivel.";
+            t[(int)TextKey.HelpMatch] = "Se abrieron los archivos, pero faltan datos del nivel.";
+            t[(int)TextKey.HelpPacks] = "Revisa los paquetes y las versiones requeridas en las instrucciones del mapa. Si coinciden, envía los datos al autor.";
+            t[(int)TextKey.HelpWeb] = "Instala OC2DIYLevelRuntimeWLoader solo si el autor lo indica. Si tienes dudas, pregúntale.";
+            t[(int)TextKey.HelpRecipes] = "Faltan recetas o datos del orden de pedidos.";
+            t[(int)TextKey.HelpFood] = "Faltan ingredientes o pasos de cocina.";
+            t[(int)TextKey.HelpCounts] = "Faltan ajustes para algunas cantidades de jugadores.";
+            t[(int)TextKey.HelpHorde] = "Faltan enemigos, oleadas o recetas de la horda.";
+            t[(int)TextKey.HelpSetup] = "No se pueden leer los ajustes del nivel.";
+            t[(int)TextKey.HelpOther] = "Prueba otro nivel del paquete. Si falla uno, consulta al autor. Si fallan varios paquetes, consulta al desarrollador.";
 
-            t[(int)TextKey.FieldRecipes] = "recetas";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "listas de recetas";
-            t[(int)TextKey.FieldOptionalRecipes] = "recetas opcionales";
-            t[(int)TextKey.FieldAllIngredients] = "ingredientes";
-            t[(int)TextKey.FieldAllCookingSteps] = "pasos de cocina";
-            t[(int)TextKey.FieldRecipeListSOs] = "listas de fase";
-            t[(int)TextKey.FieldPhaseRecipes] = "recetas de fase";
-            t[(int)TextKey.FieldPlayerConfigs] = "configs de jugadores";
-            t[(int)TextKey.FieldScriptedRecipes] = "recetas con guion";
-            t[(int)TextKey.FieldHordeWaves] = "oleadas Horda";
-            t[(int)TextKey.FieldHordeEnemies] = "enemigos Horda";
-            t[(int)TextKey.FieldHordeRecipes] = "recetas Horda";
+            t[(int)TextKey.HelpSave] = "Error al leer el nivel durante la selección de partida.";
+            t[(int)TextKey.HelpSaveFix] = "Pulsa Aceptar y vuelve a intentarlo cuando se cierre la ventana. Conserva tus partidas. Si persiste, consulta al autor.";
+            t[(int)TextKey.HelpRetry] = "Reintenta y prueba otro nivel del paquete. Envía los resultados y los datos al autor.";
+            t[(int)TextKey.HelpUnknown] = "No se pudo abrir el nivel. Se desconoce la causa.";
+
+            t[(int)TextKey.HelpInstall] = "Cierra el juego. Extrae cada paquete en su propia carpeta dentro de levels. Instala las versiones indicadas en las carpetas del autor y reinicia.";
+            t[(int)TextKey.HelpStale] = "Se mantiene la lista anterior. Reinicia y comprueba la versión del mapa.";
+            t[(int)TextKey.HelpMenu] = "Vuelve a abrir la lista de niveles para ver los cambios.";
+            t[(int)TextKey.HelpBusy] = "Termina la acción y actualiza desde el menú principal.";
+            t[(int)TextKey.HelpListError] = "Error al actualizar. Reintenta tras la copia y reinicia si persiste.";
+            t[(int)TextKey.HelpSkipped] = "Estos paquetes no se añadieron a la lista";
+            t[(int)TextKey.HelpOptimizing] = "Preparando mapas. Espera.";
+            t[(int)TextKey.HelpRecover] = "Restauración sin confirmar";
+            t[(int)TextKey.HelpPreserve] = "No borres ni sobrescribas el mapa ni sus copias. Envía los datos al desarrollador y elige otro mapa por ahora.";
+            t[(int)TextKey.HelpOff] = "FastInit está desactivado. Puedes jugar y revisar las versiones más tarde.";
+            t[(int)TextKey.HelpStartup] = "Reinicia. Si «{0}» no se abre, comprueba la instalación de OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Detalles no disponibles. Si no puedes entrar, haz una captura.";
+            t[(int)TextKey.HelpLoading] = "Cargando. No hace falta volver a pulsar.";
+            t[(int)TextKey.HelpNoPreview] = "Puedes elegir sin vista previa.";
+            t[(int)TextKey.HelpRejoin] = "Conexión perdida. Vuelve a la sala.";
+            t[(int)TextKey.HelpFeedback] = "Si hay errores de imagen o recetas, envía el nombre del nivel y una captura al autor.";
             return t;
         }
 
@@ -1441,13 +1279,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "неизвестно";
-            t[(int)TextKey.CommonNone] = "нет";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (и ещё {0})";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (набор: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Больше уровней";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Больше уровней (загрузка {0}/{1})";
@@ -1455,116 +1287,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Играйте в дополнительные уровни от сообщества!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY подготовка уровня {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY подготовка (клиент) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "общие пакеты {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "общие пакеты {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Вход в игру хозяина {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Файлы карты {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Файлы карты {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY проверка {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY проверка {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY обновление уровней";
             t[(int)TextKey.HudLevelsLoading] = "DIY загрузка уровней {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY оптимизация common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY оптимизация common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Подготовка данных карт {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Подготовка данных карт {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY кэш обложек {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Обнаружена старая версия DIYLevel FastInit";
-            t[(int)TextKey.ConflictLegacyMessage] = "Старая версия DIYLevel FastInit несовместима с текущей.\nПуть к старой DLL:\n{0}\nЗакройте игру, удалите указанную DLL и перезапустите игру.\nНовая версия отключена на этот запуск во избежание дублирования патчей.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Обнаружен отдельный ResourceReadFailureBlocker";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker уже встроен в DIYLevel FastInit и несовместим с отдельной DLL.\nПуть к отдельной DLL:\n{0}\nЗакройте игру, удалите эту DLL и перезапустите игру.\nВстроенная обработка ошибок отключена на этот запуск; остальные функции FastInit работают.";
+            t[(int)TextKey.HelpLevel] = "Не удалось открыть уровень";
+            t[(int)TextKey.HelpPlugin] = "Свои уровни недоступны";
+            t[(int)TextKey.HelpConflict] = "Дубликаты плагинов";
+            t[(int)TextKey.HelpDuplicate] = "Одинаковые имена файлов";
+            t[(int)TextKey.HelpList] = "Список не обновлён";
+            t[(int)TextKey.HelpWait] = "Идёт загрузка";
+            t[(int)TextKey.HelpOpen] = "Открыть папку";
+            t[(int)TextKey.HelpRefresh] = "Обновить";
+            t[(int)TextKey.HelpInstructions] = "Установка";
+            t[(int)TextKey.HelpCopied] = "Сведения скопированы. Вставьте их в сообщение.";
+            t[(int)TextKey.HelpCopyFailed] = "Скопировать не удалось. Сделайте снимок экрана.";
+            t[(int)TextKey.HelpOpenFailed] = "Не удалось открыть папку. Сверьтесь с инструкцией.";
+            t[(int)TextKey.HelpHost] = "Хозяин";
+            t[(int)TextKey.HelpGuest] = "Гость";
+            t[(int)TextKey.HelpLocal] = "Локальная игра";
+            t[(int)TextKey.HelpPlayers] = "Игроков • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Сверьте версию карты с хозяином и войдите снова.";
+            t[(int)TextKey.HelpHostCheck] = "Сравните версии карты у всех игроков и снова выберите уровень.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Обнаружены дубликаты пакетов common";
-            t[(int)TextKey.DuplicateCommonHeader] = "Обнаружена повторная загрузка пакетов common*, что может привести к пропаже рецептов или ресурсов:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Дубликаты: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Загружено: другим плагином";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Загружено из: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Дубликат в: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...и ещё {0} пар(ы) папок с дубликатами (см. лог BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Удалите старые или лишние копии и перезапустите игру (полные пути в логе BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Установлены две версии FastInit. Новая отключена.";
+            t[(int)TextKey.HelpStandalone] = "Исправление выбора сохранений уже входит в FastInit. Ускорение работает.";
+            t[(int)TextKey.HelpMoveOld] = "Выйдите из игры. Перенесите на рабочий стол только старый плагин, указанный ниже, и перезапустите игру.";
+            t[(int)TextKey.HelpMoveStandalone] = "Выйдите из игры. Перенесите отдельное исправление выбора сохранений на рабочий стол и запустите игру снова.";
+            t[(int)TextKey.HelpDuplicates] = "У двух файлов одинаковое имя. Возможны ошибки в рецептах.";
+            t[(int)TextKey.HelpUnknownCopy] = "Местоположение второй копии неизвестно.";
+            t[(int)TextKey.HelpCheckCopies] = "Проверьте, нет ли двух установок. Если сомневаетесь, ничего не удаляйте и отправьте список автору сборки.";
+            t[(int)TextKey.HelpCoreMissing] = "Не найден основной файл common для OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Не удалось открыть файл common для OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "Не хватает части файлов OC2DIYLevel.";
+            t[(int)TextKey.HelpRepairCore] = "Выйдите, переустановите полный пакет OC2DIYLevel и перезапустите игру. Сохраните карты и сохранения.";
+            t[(int)TextKey.HelpCheckCore] = "Сравните папку OC2DIYLevel с исходным пакетом. Переустановите только при нехватке файлов.";
 
-            t[(int)TextKey.FailureTitle] = "Ошибка загрузки ресурса DIYLevel";
-            t[(int)TextKey.FailureHeader] = "Не удалось загрузить или использовать обязательный ресурс DIYLevel. Проверьте зависимости и конфликты карт.";
-            t[(int)TextKey.FailureLevelSet] = "Набор: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", уровень: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Отсутствует/не загружен пакет: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Ресурс: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Шаблон: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Ошибка: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "неизвестный ресурс";
-            t[(int)TextKey.FailureUnknownBundle] = "неизвестный пакет";
-            t[(int)TextKey.FailureNullRefWithCaller] = "ссылка на обязательный ресурс равна null (вызов {0}; путь недоступен)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "ссылка на обязательный ресурс равна null (путь недоступен)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Инициализация DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "Не удалось загрузить пакет \"{0}\" (отсутствует DLC, зависимость или конфликт карт)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Упомянутый ресурс-зависимость равен null (отсутствует пакет или несовпадение версий)";
-            t[(int)TextKey.FailureErrNullTarget] = "Целевой ресурс отсутствует или вернул null (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Не найден необходимый файл ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Не найдена необходимая папка ({0})";
+            t[(int)TextKey.HelpNoSet] = "Папка карты не найдена.";
+            t[(int)TextKey.HelpNoInfo] = "Не найден файл со списком уровней набора.";
+            t[(int)TextKey.HelpUnpack] = "Проверьте, нет ли лишней вложенной папки. Файлы с именами на info должны лежать прямо в папке карты. Если их нет, распакуйте весь набор заново.";
+            t[(int)TextKey.HelpNoScene] = "Не найден файл карты уровня.";
+            t[(int)TextKey.HelpRepairMap] = "Выйдите, распакуйте весь набор заново без переименования файлов и перезапустите игру.";
+            t[(int)TextKey.HelpNoFile] = "Не найден нужный файл.";
+            t[(int)TextKey.HelpRead] = "Не удалось открыть нужный файл.";
+            t[(int)TextKey.HelpAccess] = "Нет доступа к файлу или папке.";
+            t[(int)TextKey.HelpReadFix] = "Дождитесь окончания копирования и распаковки, затем перезапустите игру. Если не помогло, проверьте папку и версию.";
+            t[(int)TextKey.HelpNoData] = "В наборе нет данных этого уровня.";
+            t[(int)TextKey.HelpNotListed] = "Этого уровня нет в списке.";
+            t[(int)TextKey.HelpRefreshFix] = "В меню «{0}» выберите «{1}» вверху и повторите выбор. Если уровень не появился, проверьте распаковку.";
+            t[(int)TextKey.HelpPreparing] = "Выберите карту один раз, когда она появится в списке.";
+            t[(int)TextKey.HelpRefreshing] = "Список обновляется. Повторите выбор, когда кнопка станет доступна.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Ошибка загрузки ресурсов";
-            t[(int)TextKey.PrepTitleMissingCore] = "Отсутствует основной файл DIYLevel";
-            t[(int)TextKey.PrepHeader] = "Не удалось подготовить уровень \"{0}\"{1}; загрузка остановлена.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Не удалось прочитать основной пакет DIYLevel; пользовательские уровни недоступны.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Отсутствует основной ресурс DIYLevel; пользовательские уровни недоступны.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Пакет: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Отсутствует: {0}";
-            t[(int)TextKey.PrepPathLine] = "Путь: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Папка: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Полностью переустановите OC2DIYLevel и перезапустите игру.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Отсутствует папка набора: {0}\nПуть: {1}\nОбновите список уровней или переустановите этот набор.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Отсутствует файл информации набора (info*): {0}\nПапка: {1}\nПроверьте распаковку архива или переустановите набор.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Отсутствует файл сцены уровня: {0}\nПуть: {1}\nПереустановите набор и убедитесь, что файл сцены не удалён и не переименован.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Отсутствует файл пакета зависимостей: {0}\nПуть: {1}\nПереустановите нужный набор или пакет зависимостей.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Не удалось прочитать файл пакета: {0}\nПричина: файл повреждён, неполный или занят{1}.\nСкачайте и переустановите этот набор (полный путь в логе BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "В пакете отсутствуют данные уровня: {0} -> {1}\nОбновите список или переустановите набор, если ошибка повторится.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Уровень \"{0}\" отсутствует в текущем каталоге; загрузка остановлена.\nОбновите список уровней или дождитесь окончания начального сканирования.";
-            t[(int)TextKey.PrepStillRefreshing] = "Уровень \"{0}\" ещё не готов: идёт обновление каталога.\nДождитесь завершения индикатора в углу и повторите попытку.";
-            t[(int)TextKey.PrepStillPreparing] = "Уровень \"{0}\" ещё не готов: идёт подготовка пакетов.\nДождитесь завершения индикатора в углу и повторите попытку.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Отсутствует обязательный модуль: QichiRuntime (qichi_assets)\nУстановите плагин QichiRuntime, требуемый этой картой, и перезапустите игру.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Не удалось загрузить пакет Qichi (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Подробности: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Проверьте версию QichiRuntime и файл qichi_assets, затем перезапустите игру.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Уровню \"{0}\"{1} не хватает обязательных ресурсов; загрузка остановлена.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Неразрешённые поля: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Отсутствует обязательный модуль: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Ошибка загрузки общих пакетов: {0} (файл может быть повреждён; переустановите).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "тайм-аут";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "зависание";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "не загружен";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Не загружены пакеты зависимостей: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Не найдены общие пакеты OC2DIYLevel (common01 и др.); проверьте установку OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} внешних ссылок CAB не найдены в установленных пакетах ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Пакеты WLoader (commonW*) не обнаружены: установите OC2DIYLevelRuntimeWLoader для веб-уровней или недостающий пакет/модуль.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Установленные общие пакеты: {0}. Возможно, не хватает новых пакетов WLoader, другого набора или спецмодуля (список CAB в логе BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Упомянутые общие пакеты ({0}) загружены, но нужных ассетов в них нет. Обновите/переустановите пакеты или OC2DIYLevel и проверьте дубликаты (см. BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Не удалось разрешить внешние ссылки уровня. Проверьте недостающие или устаревшие пакеты (см. BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Не удалось создать конфигурацию уровня \"{0}\"{1}; загрузка остановлена.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Пакет: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Ресурс: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Причина: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Проверьте пакеты зависимостей, DLC или конфликты карт (см. лог BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Отсутствует файл: {0}\nПуть: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Отсутствует пакет info* набора; проверьте папку набора.";
-            t[(int)TextKey.PrepRawMissingFile] = "Отсутствует файл: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Отсутствует папка: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Неразрешённые внешние ссылки уровня (пакеты common*/commonW*, набор зависимостей или несовпадение версий; см. BepInEx).\nПодробности: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets отсутствует или не загрузился.\nПодробности: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Обязательный ресурс уровня вернул null (NullReferenceException). Проверьте зависимости, DLC или конфликты (см. BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Не удалось загрузить пакет зависимостей (отсутствует или повреждён): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Уровень отсутствует в каталоге. Обновите список или дождитесь завершения запуска.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Пакеты уровней ещё подготавливаются или обновляются. Дождитесь индикатора в углу.";
-            t[(int)TextKey.PrepRawError] = "Ошибка: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "Не найден нужный плагин Qichi.";
+            t[(int)TextKey.HelpQichiVersion] = "Установлена несовместимая версия Qichi.";
+            t[(int)TextKey.HelpQichiRead] = "Не удалось загрузить фон Qichi.";
+            t[(int)TextKey.HelpQichiInstall] = "Установите или включите указанную автором версию QichiRuntime вместе с qichi_assets и перезапустите игру.";
+            t[(int)TextKey.HelpSlow] = "Карта загружается слишком долго.";
+            t[(int)TextKey.HelpStalled] = "Загрузка карты остановилась.";
+            t[(int)TextKey.HelpPending] = "Часть данных ещё загружается.";
+            t[(int)TextKey.HelpWaitFix] = "Вернитесь к списку и повторите после загрузки. Если снова зависнет, отправьте снимок экрана разработчику.";
+            t[(int)TextKey.HelpNoCommon] = "Не найдены общие файлы карт OC2DIYLevel.";
+            t[(int)TextKey.HelpRequired] = "Не найдена часть данных уровня.";
+            t[(int)TextKey.HelpMatch] = "Файлы открыты, но данных уровня не хватает.";
+            t[(int)TextKey.HelpPacks] = "Сверьте наборы карт и версии плагинов с инструкцией. Если всё совпадает, отправьте сведения автору карты.";
+            t[(int)TextKey.HelpWeb] = "Установите OC2DIYLevelRuntimeWLoader только по указанию автора. При сомнениях уточните у него.";
+            t[(int)TextKey.HelpRecipes] = "Не хватает рецептов или данных о порядке заказов.";
+            t[(int)TextKey.HelpFood] = "Не хватает ингредиентов или этапов готовки.";
+            t[(int)TextKey.HelpCounts] = "Нет настроек для некоторых составов игроков.";
+            t[(int)TextKey.HelpHorde] = "Не хватает врагов, волн или рецептов орды.";
+            t[(int)TextKey.HelpSetup] = "Не удалось прочитать настройки уровня.";
+            t[(int)TextKey.HelpOther] = "Попробуйте другой уровень набора. Если ошибка в одном уровне, обратитесь к автору, если в нескольких наборах — к разработчику плагина.";
 
-            t[(int)TextKey.FieldRecipes] = "рецепты";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "списки рецептов";
-            t[(int)TextKey.FieldOptionalRecipes] = "доп. рецепты";
-            t[(int)TextKey.FieldAllIngredients] = "ингредиенты";
-            t[(int)TextKey.FieldAllCookingSteps] = "этапы готовки";
-            t[(int)TextKey.FieldRecipeListSOs] = "списки фаз";
-            t[(int)TextKey.FieldPhaseRecipes] = "рецепты фаз";
-            t[(int)TextKey.FieldPlayerConfigs] = "конфиги игроков";
-            t[(int)TextKey.FieldScriptedRecipes] = "скриптовые рецепты";
-            t[(int)TextKey.FieldHordeWaves] = "волны Орды";
-            t[(int)TextKey.FieldHordeEnemies] = "враги Орды";
-            t[(int)TextKey.FieldHordeRecipes] = "рецепты Орды";
+            t[(int)TextKey.HelpSave] = "Не удалось прочитать уровень при выборе сохранения.";
+            t[(int)TextKey.HelpSaveFix] = "Нажмите ОК, дождитесь закрытия окна и повторите выбор. Не удаляйте сохранения. При повторе свяжитесь с автором.";
+            t[(int)TextKey.HelpRetry] = "Повторите попытку и проверьте другой уровень набора. Сообщите автору результат и сведения об ошибке.";
+            t[(int)TextKey.HelpUnknown] = "Уровень не открылся. Причина пока неизвестна.";
+
+            t[(int)TextKey.HelpInstall] = "Выйдите. Распакуйте каждый набор в отдельную папку внутри levels. Установите указанные версии плагинов по инструкции и перезапустите игру.";
+            t[(int)TextKey.HelpStale] = "Используется старый список. После перезапуска проверьте версию карты.";
+            t[(int)TextKey.HelpMenu] = "Откройте список уровней заново, чтобы увидеть изменения.";
+            t[(int)TextKey.HelpBusy] = "Завершите действие и обновите список в главном меню.";
+            t[(int)TextKey.HelpListError] = "Ошибка обновления. Повторите после копирования. Если не помогло, перезапустите игру.";
+            t[(int)TextKey.HelpSkipped] = "Эти наборы не попали в список";
+            t[(int)TextKey.HelpOptimizing] = "Подготовка файлов карт. Подождите.";
+            t[(int)TextKey.HelpRecover] = "Восстановление не подтверждено";
+            t[(int)TextKey.HelpPreserve] = "Не удаляйте и не заменяйте карту и её копии. Отправьте сведения разработчику и пока выберите другую карту.";
+            t[(int)TextKey.HelpOff] = "FastInit отключён. Можно играть и проверить версии позже.";
+            t[(int)TextKey.HelpStartup] = "Перезапустите игру. Если «{0}» не открывается, проверьте установку OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Подробности недоступны. Если не удаётся войти, сделайте снимок экрана.";
+            t[(int)TextKey.HelpLoading] = "Идёт загрузка. Повторно нажимать не нужно.";
+            t[(int)TextKey.HelpNoPreview] = "Можно выбрать без картинки.";
+            t[(int)TextKey.HelpRejoin] = "Связь прервана. Войдите в комнату снова.";
+            t[(int)TextKey.HelpFeedback] = "При ошибках графики или рецептов отправьте автору название уровня и снимок экрана.";
             return t;
         }
 
@@ -1572,13 +1393,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "nieznany";
-            t[(int)TextKey.CommonNone] = "brak";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} więcej)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (zestaw: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Więcej poziomów";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Więcej poziomów (ładowanie {0}/{1})";
@@ -1586,116 +1401,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Graj w dodatkowe poziomy od społeczności!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY przygotowanie poziomu {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY przygotowanie (klient) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "wspólne pakiety {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "wspólne pakiety {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Dołączanie do gospodarza {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Pliki mapy {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Pliki mapy {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY sprawdzanie {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY sprawdzanie {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY odświeżanie poziomów";
             t[(int)TextKey.HudLevelsLoading] = "DIY ładowanie poziomów {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY optymalizacja common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY optymalizacja common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Przygotowywanie map {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Przygotowywanie map {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY buforowanie podglądów {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Wykryto starą wersję DIYLevel FastInit";
-            t[(int)TextKey.ConflictLegacyMessage] = "Stara wersja DIYLevel FastInit nie może współistnieć z obecną.\nŚcieżka starej DLL:\n{0}\nZamknij grę, usuń powyższą DLL i uruchom ponownie.\nNowa wersja została wyłączona w tej sesji, aby uniknąć podwójnych łatek.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "Wykryto samodzielny ResourceReadFailureBlocker";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker jest wbudowany w DIYLevel FastInit i nie może działać z samodzielną DLL.\nŚcieżka samodzielnej DLL:\n{0}\nZamknij grę, usuń tę DLL i uruchom ponownie.\nWbudowana obsługa błędów jest wyłączona w tej sesji; reszta FastInit działa normalnie.";
+            t[(int)TextKey.HelpLevel] = "Nie można otworzyć poziomu";
+            t[(int)TextKey.HelpPlugin] = "Poziomy własne są niedostępne";
+            t[(int)TextKey.HelpConflict] = "Powielone wtyczki";
+            t[(int)TextKey.HelpDuplicate] = "Takie same nazwy plików";
+            t[(int)TextKey.HelpList] = "Lista nie została odświeżona";
+            t[(int)TextKey.HelpWait] = "Wczytywanie";
+            t[(int)TextKey.HelpOpen] = "Otwórz folder";
+            t[(int)TextKey.HelpRefresh] = "Odśwież";
+            t[(int)TextKey.HelpInstructions] = "Instrukcja";
+            t[(int)TextKey.HelpCopied] = "Dane skopiowane. Wklej je, prosząc o pomoc.";
+            t[(int)TextKey.HelpCopyFailed] = "Kopiowanie nie powiodło się. Zrób zrzut ekranu.";
+            t[(int)TextKey.HelpOpenFailed] = "Nie można otworzyć folderu. Sprawdź instrukcję.";
+            t[(int)TextKey.HelpHost] = "Gospodarz";
+            t[(int)TextKey.HelpGuest] = "Gość";
+            t[(int)TextKey.HelpLocal] = "Gra lokalna";
+            t[(int)TextKey.HelpPlayers] = "Gracze • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Porównaj wersję mapy z gospodarzem i dołącz ponownie.";
+            t[(int)TextKey.HelpHostCheck] = "Porównajcie wersje mapy i wybierz poziom ponownie.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Wykryto duplikaty pakietów common";
-            t[(int)TextKey.DuplicateCommonHeader] = "Wykryto podwójne ładowanie pakietów common*, co może powodować brak przepisów lub zasobów:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplikaty: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Załadowane przez: inną wtyczkę";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Załadowane z: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplikat w: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...oraz {0} kolejnych par folderów z duplikatami (zobacz log BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Usuń stare lub zbędne duplikaty i uruchom grę ponownie (pełne ścieżki w logu BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Są dwie wersje FastInit. Nowa jest wyłączona.";
+            t[(int)TextKey.HelpStandalone] = "FastInit zawiera poprawkę wyboru zapisu. Szybkie wczytywanie nadal działa.";
+            t[(int)TextKey.HelpMoveOld] = "Zamknij grę. Przenieś na pulpit tylko wskazaną starą wtyczkę i uruchom grę ponownie.";
+            t[(int)TextKey.HelpMoveStandalone] = "Zamknij grę. Przenieś osobną poprawkę wyboru zapisu na pulpit i uruchom grę ponownie.";
+            t[(int)TextKey.HelpDuplicates] = "Dwa pliki mają tę samą nazwę. Może to wpływać na przepisy.";
+            t[(int)TextKey.HelpUnknownCopy] = "Nie udało się znaleźć drugiej kopii.";
+            t[(int)TextKey.HelpCheckCopies] = "Sprawdź, czy pakiet zainstalowano dwa razy. W razie wątpliwości wyślij listę dostawcy przed usunięciem plików.";
+            t[(int)TextKey.HelpCoreMissing] = "Nie znaleziono pliku podstawowego common w OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Nie można otworzyć pliku common w OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "Brakuje części pakietu OC2DIYLevel.";
+            t[(int)TextKey.HelpRepairCore] = "Zamknij grę, zainstaluj ponownie cały pakiet OC2DIYLevel i uruchom grę. Zachowaj mapy i zapisy.";
+            t[(int)TextKey.HelpCheckCore] = "Porównaj folder OC2DIYLevel z oryginalnym pakietem. Zainstaluj ponownie tylko wtedy, gdy brakuje plików.";
 
-            t[(int)TextKey.FailureTitle] = "Błąd ładowania zasobu DIYLevel";
-            t[(int)TextKey.FailureHeader] = "Nie udało się załadować lub użyć wymaganego zasobu DIYLevel. Sprawdź wymagania i konflikty map.";
-            t[(int)TextKey.FailureLevelSet] = "Zestaw: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", poziom: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Brakujący/niezaładowany pakiet: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Zasób: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Szablon: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Błąd: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "nieznany zasób";
-            t[(int)TextKey.FailureUnknownBundle] = "nieznany pakiet";
-            t[(int)TextKey.FailureNullRefWithCaller] = "referencja wymaganego zasobu ma wartość null (wywołanie {0}; brak ścieżki)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "referencja wymaganego zasobu ma wartość null (brak ścieżki)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Inicjalizacja DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "Nie można załadować pakietu \"{0}\" (brak DLC, zależności lub konflikt map)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Wymagany zasób ma wartość null (brak pakietu zależności lub niezgodność wersji)";
-            t[(int)TextKey.FailureErrNullTarget] = "Docelowy zasób nie istnieje lub zwrócił null (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Nie znaleziono wymaganego pliku ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Nie znaleziono wymaganego folderu ({0})";
+            t[(int)TextKey.HelpNoSet] = "Nie znaleziono folderu mapy.";
+            t[(int)TextKey.HelpNoInfo] = "Brakuje pliku z listą poziomów.";
+            t[(int)TextKey.HelpUnpack] = "Sprawdź, czy nie ma dodatkowego podfolderu. Pliki zaczynające się od info powinny być bezpośrednio w folderze mapy. Jeśli ich brak, wypakuj całość ponownie.";
+            t[(int)TextKey.HelpNoScene] = "Nie znaleziono pliku mapy.";
+            t[(int)TextKey.HelpRepairMap] = "Zamknij grę, wypakuj cały pakiet ponownie bez zmiany nazw plików i uruchom grę.";
+            t[(int)TextKey.HelpNoFile] = "Nie znaleziono potrzebnego pliku.";
+            t[(int)TextKey.HelpRead] = "Nie można otworzyć potrzebnego pliku.";
+            t[(int)TextKey.HelpAccess] = "Brak dostępu do pliku lub folderu.";
+            t[(int)TextKey.HelpReadFix] = "Poczekaj na koniec kopiowania i wypakowywania, potem uruchom grę ponownie. Jeśli to nie pomoże, sprawdź folder i wersję.";
+            t[(int)TextKey.HelpNoData] = "Pakiet nie zawiera danych tego poziomu.";
+            t[(int)TextKey.HelpNotListed] = "Tego poziomu nie ma na liście.";
+            t[(int)TextKey.HelpRefreshFix] = "W „{0}” wybierz u góry „{1}” i spróbuj ponownie. Jeśli brak poziomu, sprawdź, czy wypakowano cały pakiet.";
+            t[(int)TextKey.HelpPreparing] = "Wybierz mapę raz, gdy pojawi się na liście.";
+            t[(int)TextKey.HelpRefreshing] = "Trwa aktualizacja. Wybierz ponownie, gdy przycisk będzie dostępny.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Błąd ładowania zasobów";
-            t[(int)TextKey.PrepTitleMissingCore] = "Brak głównego pliku DIYLevel";
-            t[(int)TextKey.PrepHeader] = "Nie udało się przygotować poziomu \"{0}\"{1}; ładowanie zatrzymane.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Nie udało się załadować głównego pakietu DIYLevel; poziomy niestandardowe są niedostępne.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Brak głównego zasobu DIYLevel; poziomy niestandardowe są niedostępne.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Pakiet: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Brakuje: {0}";
-            t[(int)TextKey.PrepPathLine] = "Ścieżka: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Folder: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Zainstaluj ponownie cały OC2DIYLevel i uruchom grę ponownie.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Brak folderu zestawu: {0}\nŚcieżka: {1}\nOdśwież listę poziomów lub zainstaluj ten zestaw ponownie.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Brak pliku info zestawu (info*): {0}\nFolder: {1}\nSprawdź pełne wypakowanie lub zainstaluj zestaw ponownie.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Brak pliku sceny poziomu: {0}\nŚcieżka: {1}\nZainstaluj zestaw ponownie i sprawdź, czy plik nie został usunięty lub zmieniony.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Brak pliku pakietu zależności: {0}\nŚcieżka: {1}\nZainstaluj ponownie wymagany zestaw lub pakiet zależności.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Nie można odczytać pakietu: {0}\nPowód: plik uszkodzony, niekompletny lub zablokowany{1}.\nPobierz i zainstaluj zestaw ponownie (pełna ścieżka w logu BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Brak danych poziomu w pakiecie: {0} -> {1}\nOdśwież listę lub zainstaluj zestaw ponownie, jeśli problem nie ustąpi.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "Poziom \"{0}\" nie znajduje się w bieżącym katalogu; ładowanie zatrzymane.\nOdśwież listę lub poczekaj na zakończenie skanowania startowego.";
-            t[(int)TextKey.PrepStillRefreshing] = "Poziom \"{0}\" nie jest jeszcze gotowy: trwa odświeżanie katalogu.\nPoczekaj, aż wskaźnik w rogu zakończy pracę, i spróbuj ponownie.";
-            t[(int)TextKey.PrepStillPreparing] = "Poziom \"{0}\" nie jest jeszcze gotowy: trwa przygotowywanie pakietów.\nPoczekaj, aż wskaźnik w rogu zakończy pracę, i spróbuj ponownie.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Brak wymaganego środowiska: QichiRuntime (qichi_assets)\nZainstaluj wtyczkę QichiRuntime wymaganą przez tę mapę i uruchom ponownie.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Nie udało się załadować pakietu Qichi (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Szczegóły: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Sprawdź wersję QichiRuntime oraz plik qichi_assets i uruchom grę ponownie.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "Poziom \"{0}\"{1} nie ma wymaganych zasobów; ładowanie zatrzymane.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Nierozwiązane pola: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Brak wymaganego środowiska: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Błąd ładowania wspólnych pakietów: {0} (plik może być uszkodzony; zainstaluj ponownie).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "przekroczono czas";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "zastój";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "niezaładowany";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Niezaładowane pakiety zależności: {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Nie znaleziono wspólnych pakietów OC2DIYLevel (common01 itd.); sprawdź instalację OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "Nie znaleziono {0} zewnętrznych odwołań CAB w zainstalowanych pakietach ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Nie wykryto pakietów WLoader (commonW*): zainstaluj OC2DIYLevelRuntimeWLoader dla poziomów webowych lub brakujący pakiet/środowisko.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Zainstalowane wspólne pakiety: {0}. Może brakować nowszych pakietów WLoader, innego zestawu lub dedykowanego środowiska (lista CAB w logu BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Wspólne pakiety ({0}) są załadowane, lecz brakuje wymaganych zasobów. Zaktualizuj/reinstaluj pakiety lub OC2DIYLevel i usuń duplikaty (zobacz BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Nie można rozwiązać zewnętrznych odwołań poziomu. Sprawdź brakujące lub nieaktualne pakiety (zobacz BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Tworzenie konfiguracji dla poziomu \"{0}\"{1} nie powiodło się; ładowanie zatrzymane.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Pakiet: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Zasób: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Powód: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Sprawdź pakiety zależności, DLC lub konflikty map (zobacz log BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Brak pliku: {0}\nŚcieżka: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Brak pakietu info* zestawu; sprawdź folder zestawu.";
-            t[(int)TextKey.PrepRawMissingFile] = "Brak pliku: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Brak folderu: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Nierozwiązane zewnętrzne odwołania (common*/commonW*, brak zestawu lub niezgodność wersji; zobacz BepInEx).\nSzczegóły: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets brakuje lub nie udało się załadować.\nSzczegóły: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Wymagany zasób zwrócił null (NullReferenceException). Sprawdź zależności, DLC lub konflikty (zobacz BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Nie udało się załadować pakietu zależności (brak lub uszkodzenie): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "Brak poziomu w bieżącym katalogu. Odśwież listę lub poczekaj na koniec ładowania startowego.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Pakiety poziomów są przygotowywane lub odświeżane. Poczekaj na wskaźnik w rogu.";
-            t[(int)TextKey.PrepRawError] = "Błąd: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "Nie znaleziono wymaganej wtyczki Qichi.";
+            t[(int)TextKey.HelpQichiVersion] = "Zainstalowana wersja Qichi jest niezgodna.";
+            t[(int)TextKey.HelpQichiRead] = "Nie udało się wczytać tła Qichi.";
+            t[(int)TextKey.HelpQichiInstall] = "Zainstaluj lub włącz wskazaną przez autora wersję QichiRuntime wraz z qichi_assets i uruchom grę ponownie.";
+            t[(int)TextKey.HelpSlow] = "Wczytywanie mapy trwało za długo.";
+            t[(int)TextKey.HelpStalled] = "Wczytywanie mapy utknęło.";
+            t[(int)TextKey.HelpPending] = "Część danych jest nadal wczytywana.";
+            t[(int)TextKey.HelpWaitFix] = "Wróć do listy i spróbuj po wczytaniu. Jeśli znów utknie, wyślij zrzut ekranu twórcy wtyczki.";
+            t[(int)TextKey.HelpNoCommon] = "Nie znaleziono wspólnych plików map OC2DIYLevel.";
+            t[(int)TextKey.HelpRequired] = "Brakuje części danych poziomu.";
+            t[(int)TextKey.HelpMatch] = "Pliki otwarto, lecz dane poziomu są niepełne.";
+            t[(int)TextKey.HelpPacks] = "Sprawdź wymagane pakiety i wersje wtyczek w opisie mapy. Jeśli są zgodne, wyślij dane autorowi.";
+            t[(int)TextKey.HelpWeb] = "Zainstaluj OC2DIYLevelRuntimeWLoader tylko wtedy, gdy wymaga tego autor mapy. W razie wątpliwości zapytaj autora.";
+            t[(int)TextKey.HelpRecipes] = "Brakuje przepisów lub kolejności zamówień.";
+            t[(int)TextKey.HelpFood] = "Brakuje składników lub etapów gotowania.";
+            t[(int)TextKey.HelpCounts] = "Brakuje ustawień dla niektórych liczb graczy.";
+            t[(int)TextKey.HelpHorde] = "Brakuje wrogów, fal lub przepisów hordy.";
+            t[(int)TextKey.HelpSetup] = "Nie udało się wczytać ustawień poziomu.";
+            t[(int)TextKey.HelpOther] = "Sprawdź inny poziom w pakiecie. Jeśli problem dotyczy jednego, napisz do autora. Przy kilku pakietach napisz do twórcy wtyczki.";
 
-            t[(int)TextKey.FieldRecipes] = "przepisy";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "listy dopasowań";
-            t[(int)TextKey.FieldOptionalRecipes] = "przepisy opcjonalne";
-            t[(int)TextKey.FieldAllIngredients] = "składniki";
-            t[(int)TextKey.FieldAllCookingSteps] = "etapy gotowania";
-            t[(int)TextKey.FieldRecipeListSOs] = "listy faz";
-            t[(int)TextKey.FieldPhaseRecipes] = "przepisy faz";
-            t[(int)TextKey.FieldPlayerConfigs] = "konfiguracje graczy";
-            t[(int)TextKey.FieldScriptedRecipes] = "przepisy skryptowe";
-            t[(int)TextKey.FieldHordeWaves] = "fale Hordy";
-            t[(int)TextKey.FieldHordeEnemies] = "wrogowie Hordy";
-            t[(int)TextKey.FieldHordeRecipes] = "przepisy Hordy";
+            t[(int)TextKey.HelpSave] = "Nie udało się wczytać poziomu przy wyborze zapisu.";
+            t[(int)TextKey.HelpSaveFix] = "Naciśnij OK i spróbuj po zamknięciu okna. Nie usuwaj zapisów. Jeśli to nie pomoże, napisz do autora.";
+            t[(int)TextKey.HelpRetry] = "Spróbuj ponownie i sprawdź inny poziom z pakietu. Wyślij autorowi wynik i dane.";
+            t[(int)TextKey.HelpUnknown] = "Nie udało się otworzyć poziomu. Przyczyna nieznana.";
+
+            t[(int)TextKey.HelpInstall] = "Zamknij grę. Wypakuj każdy pakiet do osobnego folderu w levels. Zainstaluj wskazane wersje wtyczek zgodnie z instrukcją i uruchom grę.";
+            t[(int)TextKey.HelpStale] = "Nadal używana jest stara lista. Po ponownym uruchomieniu sprawdź wersję mapy.";
+            t[(int)TextKey.HelpMenu] = "Otwórz ponownie listę poziomów, aby zobaczyć zmiany.";
+            t[(int)TextKey.HelpBusy] = "Zakończ bieżącą czynność i odśwież z menu głównego.";
+            t[(int)TextKey.HelpListError] = "Błąd odświeżania. Spróbuj po kopiowaniu. W razie potrzeby uruchom grę ponownie.";
+            t[(int)TextKey.HelpSkipped] = "Tych pakietów nie dodano do listy";
+            t[(int)TextKey.HelpOptimizing] = "Przygotowywanie map. Poczekaj.";
+            t[(int)TextKey.HelpRecover] = "Nie potwierdzono przywrócenia mapy";
+            t[(int)TextKey.HelpPreserve] = "Nie usuwaj ani nie nadpisuj mapy i kopii. Wyślij dane twórcy wtyczki i na razie wybierz inną mapę.";
+            t[(int)TextKey.HelpOff] = "FastInit jest wyłączony. Możesz grać i sprawdzić wersje później.";
+            t[(int)TextKey.HelpStartup] = "Uruchom grę ponownie. Jeśli „{0}” się nie otwiera, sprawdź instalację OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Szczegóły niedostępne. Jeśli nie możesz wejść, zrób zrzut ekranu.";
+            t[(int)TextKey.HelpLoading] = "Wczytywanie trwa. Nie naciskaj ponownie.";
+            t[(int)TextKey.HelpNoPreview] = "Można wybrać bez podglądu.";
+            t[(int)TextKey.HelpRejoin] = "Utracono połączenie. Dołącz do pokoju ponownie.";
+            t[(int)TextKey.HelpFeedback] = "Jeśli wystąpiły błędy obrazu lub przepisów, wyślij autorowi nazwę poziomu i zrzut ekranu.";
             return t;
         }
 
@@ -1703,13 +1507,7 @@ namespace DIYLevelFastInit
         {
             string[] t = NewTable();
             t[(int)TextKey.CommonUnknown] = "desconhecido";
-            t[(int)TextKey.CommonNone] = "nenhum";
-            t[(int)TextKey.CommonListSeparator] = ", ";
             t[(int)TextKey.CommonMoreItemsSuffix] = " (+{0} mais)";
-            t[(int)TextKey.CommonMoreItemsEllipsis] = ", ...";
-            t[(int)TextKey.CommonFieldCount] = "{0} ({1})";
-            t[(int)TextKey.CommonParenthetical] = " ({0})";
-            t[(int)TextKey.CommonSetSuffix] = " (pacote: {0})";
 
             t[(int)TextKey.MenuMoreLevels] = "Mais fases";
             t[(int)TextKey.MenuMoreLevelsLoading] = "Mais fases (carregando {0}/{1})";
@@ -1717,116 +1515,105 @@ namespace DIYLevelFastInit
             t[(int)TextKey.DlcDescription] = "Curta fases extras criadas pela comunidade!";
 
             t[(int)TextKey.HudLevelPreparing] = "DIY preparando fase {0}";
-            t[(int)TextKey.HudLevelPreparingClient] = "DIY preparando (cliente) {0}";
-            t[(int)TextKey.HudSharedAssetsCount] = "pacotes comuns {0}/{1}";
-            t[(int)TextKey.HudSharedAssetsPercent] = "pacotes comuns {0}/{1} {2}%";
+            t[(int)TextKey.HudLevelPreparingClient] = "Entrando na fase do anfitrião {0}";
+            t[(int)TextKey.HudSharedAssetsCount] = "Arquivos do mapa {0}/{1}";
+            t[(int)TextKey.HudSharedAssetsPercent] = "Arquivos do mapa {0}/{1} {2}%";
             t[(int)TextKey.HudInfoChecking] = "DIY verificando {0}/{1}";
             t[(int)TextKey.HudInfoCheckingFile] = "DIY verificando {0}/{1}: {2}";
             t[(int)TextKey.HudLevelsRefreshing] = "DIY atualizando fases";
             t[(int)TextKey.HudLevelsLoading] = "DIY carregando fases {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizing] = "DIY otimizando common {0}/{1}";
-            t[(int)TextKey.HudCommonOptimizingFile] = "DIY otimizando common {0}/{1}: {2}";
+            t[(int)TextKey.HudCommonOptimizing] = "Preparando mapas {0}/{1}";
+            t[(int)TextKey.HudCommonOptimizingFile] = "Preparando mapas {0}/{1} · {2}";
             t[(int)TextKey.HudPreviewsCaching] = "DIY cache de capas {0}/{1}";
 
-            t[(int)TextKey.ConflictLegacyTitle] = "Versão antiga do DIYLevel FastInit detectada";
-            t[(int)TextKey.ConflictLegacyMessage] = "Uma versão antiga do DIYLevel FastInit não pode coexistir com esta.\nCaminho da DLL antiga:\n{0}\nFeche o jogo, remova essa DLL antiga e reinicie.\nA nova versão foi desativada nesta sessão para evitar patches duplicados.";
-            t[(int)TextKey.ConflictStandaloneBlockerTitle] = "ResourceReadFailureBlocker avulso detectado";
-            t[(int)TextKey.ConflictStandaloneBlockerMessage] = "ResourceReadFailureBlocker já está integrado ao DIYLevel FastInit e não pode coexistir com a DLL avulsa.\nCaminho da DLL avulsa:\n{0}\nFeche o jogo, remova essa DLL e reinicie.\nO bloqueio integrado foi desativado nesta sessão; o restante do FastInit segue ativo.";
+            t[(int)TextKey.HelpLevel] = "Não foi possível abrir a fase";
+            t[(int)TextKey.HelpPlugin] = "Fases personalizadas indisponíveis";
+            t[(int)TextKey.HelpConflict] = "Plugins duplicados";
+            t[(int)TextKey.HelpDuplicate] = "Arquivos com o mesmo nome";
+            t[(int)TextKey.HelpList] = "Lista não atualizada";
+            t[(int)TextKey.HelpWait] = "Carregando";
+            t[(int)TextKey.HelpOpen] = "Abrir pasta";
+            t[(int)TextKey.HelpRefresh] = "Atualizar";
+            t[(int)TextKey.HelpInstructions] = "Instalação";
+            t[(int)TextKey.HelpCopied] = "Dados copiados. Cole para pedir ajuda.";
+            t[(int)TextKey.HelpCopyFailed] = "Falha ao copiar. Tire uma captura da tela.";
+            t[(int)TextKey.HelpOpenFailed] = "Não foi possível abrir a pasta. Consulte as instruções.";
+            t[(int)TextKey.HelpHost] = "Anfitrião";
+            t[(int)TextKey.HelpGuest] = "Convidado";
+            t[(int)TextKey.HelpLocal] = "Jogo local";
+            t[(int)TextKey.HelpPlayers] = "Jogadores • {0}";
+            t[(int)TextKey.HelpGuestCheck] = "Confira a versão do mapa com o anfitrião e entre novamente.";
+            t[(int)TextKey.HelpHostCheck] = "Comparem as versões do mapa e selecione a fase de novo.";
 
-            t[(int)TextKey.DuplicateCommonTitle] = "Pacotes common duplicados detectados";
-            t[(int)TextKey.DuplicateCommonHeader] = "Foram detectados pacotes common* carregados em duplicidade, o que pode causar falta de receitas ou recursos:";
-            t[(int)TextKey.DuplicateCommonFilesLine] = "Duplicatas: {0}";
-            t[(int)TextKey.DuplicateCommonLoadedByOther] = "Carregado por: outro plugin";
-            t[(int)TextKey.DuplicateCommonLoadedFromLine] = "Carregado de: {0}";
-            t[(int)TextKey.DuplicateCommonDuplicateInLine] = "Duplicata em: {0}";
-            t[(int)TextKey.DuplicateCommonMoreGroups] = "...e mais {0} par(es) de pastas duplicadas (veja o log do BepInEx).";
-            t[(int)TextKey.DuplicateCommonFooter] = "Remova os arquivos antigos ou duplicados e reinicie o jogo (caminhos completos no log do BepInEx).";
+            t[(int)TextKey.HelpLegacy] = "Há duas versões do FastInit. A nova está desativada.";
+            t[(int)TextKey.HelpStandalone] = "O FastInit já inclui a correção da seleção de jogo salvo. A aceleração continua ativa.";
+            t[(int)TextKey.HelpMoveOld] = "Feche o jogo. Mova só o plugin antigo indicado para a área de trabalho e reinicie o jogo.";
+            t[(int)TextKey.HelpMoveStandalone] = "Feche o jogo. Mova a correção separada da seleção de jogo salvo para a área de trabalho e reinicie.";
+            t[(int)TextKey.HelpDuplicates] = "Há dois arquivos com o mesmo nome. Isso pode afetar as receitas.";
+            t[(int)TextKey.HelpUnknownCopy] = "Não foi possível localizar a outra cópia.";
+            t[(int)TextKey.HelpCheckCopies] = "Verifique se há duas instalações. Na dúvida, envie a lista ao distribuidor antes de apagar qualquer arquivo.";
+            t[(int)TextKey.HelpCoreMissing] = "Arquivo básico common do OC2DIYLevel não encontrado.";
+            t[(int)TextKey.HelpCoreUnreadable] = "Não foi possível abrir o arquivo common do OC2DIYLevel.";
+            t[(int)TextKey.HelpCoreContent] = "O OC2DIYLevel está incompleto.";
+            t[(int)TextKey.HelpRepairCore] = "Feche o jogo, reinstale o pacote completo do OC2DIYLevel e reinicie. Mantenha mapas e jogos salvos.";
+            t[(int)TextKey.HelpCheckCore] = "Compare a pasta OC2DIYLevel com o pacote original. Reinstale somente se faltarem arquivos.";
 
-            t[(int)TextKey.FailureTitle] = "Falha ao carregar recurso do DIYLevel";
-            t[(int)TextKey.FailureHeader] = "Um recurso obrigatório do DIYLevel não pôde ser carregado ou usado. Verifique pré-requisitos e conflitos de mapas.";
-            t[(int)TextKey.FailureLevelSet] = "Pacote: {0} ({1})";
-            t[(int)TextKey.FailureLevelSuffix] = ", fase: {0} ({1})";
-            t[(int)TextKey.FailureMissingBundleLine] = "Pacote ausente/não carregado: {0}";
-            t[(int)TextKey.FailureResourceLine] = "Recurso: {0}";
-            t[(int)TextKey.FailureTemplateLine] = "Modelo: {0}";
-            t[(int)TextKey.FailureErrorLine] = "Erro: {0}";
-            t[(int)TextKey.FailureUnknownResource] = "recurso desconhecido";
-            t[(int)TextKey.FailureUnknownBundle] = "pacote desconhecido";
-            t[(int)TextKey.FailureNullRefWithCaller] = "referência de recurso pré-requisito nula (chamador {0}; caminho indisponível)";
-            t[(int)TextKey.FailureNullRefNoCaller] = "referência de recurso pré-requisito nula (caminho indisponível)";
-            t[(int)TextKey.FailureInitFallbackLevel] = "Inicialização do DIYLevel";
-            t[(int)TextKey.FailureErrBundleLoad] = "Não foi possível carregar o pacote \"{0}\" (DLC ausente, pré-requisito ausente ou conflito)";
-            t[(int)TextKey.FailureErrNullPrereq] = "Recurso pré-requisito referenciado é nulo (dependência ausente ou incompatibilidade de versão)";
-            t[(int)TextKey.FailureErrNullTarget] = "Recurso alvo ausente ou retornou nulo (NullReferenceException)";
-            t[(int)TextKey.FailureErrFileNotFound] = "Arquivo obrigatório não encontrado ({0})";
-            t[(int)TextKey.FailureErrFolderNotFound] = "Pasta obrigatória não encontrada ({0})";
+            t[(int)TextKey.HelpNoSet] = "Pasta do mapa não encontrada.";
+            t[(int)TextKey.HelpNoInfo] = "Arquivo da lista de fases não encontrado.";
+            t[(int)TextKey.HelpUnpack] = "Confira se há uma subpasta a mais. Os arquivos que começam com info devem ficar diretamente na pasta do mapa. Se faltarem, extraia tudo outra vez.";
+            t[(int)TextKey.HelpNoScene] = "Arquivo do mapa da fase não encontrado.";
+            t[(int)TextKey.HelpRepairMap] = "Feche o jogo, extraia o pacote inteiro de novo sem mudar os nomes dos arquivos e reinicie.";
+            t[(int)TextKey.HelpNoFile] = "Um arquivo necessário não foi encontrado.";
+            t[(int)TextKey.HelpRead] = "Não foi possível abrir um arquivo necessário.";
+            t[(int)TextKey.HelpAccess] = "Não foi possível acessar um arquivo ou pasta.";
+            t[(int)TextKey.HelpReadFix] = "Espere a cópia e a extração terminarem e reinicie. Se persistir, confira a pasta e a versão.";
+            t[(int)TextKey.HelpNoData] = "Faltam dados desta fase no pacote.";
+            t[(int)TextKey.HelpNotListed] = "Esta fase não aparece na lista.";
+            t[(int)TextKey.HelpRefreshFix] = "Em “{0}”, escolha “{1}” no topo e selecione de novo. Se não aparecer, confira a extração do pacote.";
+            t[(int)TextKey.HelpPreparing] = "Selecione o mapa uma vez quando aparecer na lista.";
+            t[(int)TextKey.HelpRefreshing] = "Atualizando. Selecione de novo quando o botão estiver disponível.";
 
-            t[(int)TextKey.PrepTitleDefault] = "Falha ao carregar recursos";
-            t[(int)TextKey.PrepTitleMissingCore] = "Arquivo principal do DIYLevel ausente";
-            t[(int)TextKey.PrepHeader] = "Falha ao preparar a fase \"{0}\"{1}; carregamento interrompido.";
-            t[(int)TextKey.PrepCoreUnreadableHeader] = "Não foi possível ler o pacote principal do DIYLevel; as fases personalizadas não podem ser ativadas.";
-            t[(int)TextKey.PrepCoreMissingHeader] = "Recurso principal do DIYLevel ausente; as fases personalizadas não podem ser ativadas.";
-            t[(int)TextKey.PrepCoreBundleLine] = "Pacote: {0}";
-            t[(int)TextKey.PrepCoreMissingLine] = "Ausente: {0}";
-            t[(int)TextKey.PrepPathLine] = "Caminho: {0}";
-            t[(int)TextKey.PrepFolderLine] = "Pasta: {0}";
-            t[(int)TextKey.PrepCoreFooter] = "Reinstale o OC2DIYLevel por completo e reinicie o jogo.";
-            t[(int)TextKey.PrepMissingSetFolderBody] = "Pasta do pacote ausente: {0}\nCaminho: {1}\nRecarregue a lista de fases ou reinstale este pacote.";
-            t[(int)TextKey.PrepMissingInfoBundleBody] = "Arquivo info do pacote (info*) ausente: {0}\nPasta: {1}\nVerifique se foi extraído por completo ou reinstale o pacote.";
-            t[(int)TextKey.PrepMissingSceneBundleBody] = "Arquivo de cena da fase ausente: {0}\nCaminho: {1}\nReinstale o pacote e confirme que o arquivo não foi apagado ou renomeado.";
-            t[(int)TextKey.PrepMissingDependencyBody] = "Arquivo de dependência ausente: {0}\nCaminho: {1}\nReinstale o pacote de fases ou dependência necessária.";
-            t[(int)TextKey.PrepCorruptBundleBody] = "Não foi possível ler o pacote: {0}\nMotivo: arquivo corrompido, incompleto ou em uso{1}.\nBaixe e reinstale este pacote (caminho completo no log do BepInEx).";
-            t[(int)TextKey.PrepMissingAssetBody] = "Dados da fase ausentes no pacote: {0} -> {1}\nRecarregue a lista ou reinstale o pacote se o erro continuar.";
-            t[(int)TextKey.PrepCatalogOutOfSync] = "A fase \"{0}\" não está no catálogo atual; carregamento interrompido.\nRecarregue a lista ou aguarde o fim da varredura inicial.";
-            t[(int)TextKey.PrepStillRefreshing] = "A fase \"{0}\" ainda não está pronta: atualização do catálogo em andamento.\nAguarde o indicador no canto terminar e tente novamente.";
-            t[(int)TextKey.PrepStillPreparing] = "A fase \"{0}\" ainda não está pronta: pacotes ainda estão sendo preparados.\nAguarde o indicador no canto terminar e tente novamente.";
-            t[(int)TextKey.PrepMissingQichiRuntimeBody] = "Runtime obrigatório ausente: QichiRuntime (qichi_assets)\nInstale o plugin QichiRuntime exigido por este mapa e reinicie.";
-            t[(int)TextKey.PrepQichiFailedHeader] = "Falha ao carregar o pacote obrigatório do Qichi (qichi_assets).";
-            t[(int)TextKey.PrepDetailLine] = "Detalhe: {0}";
-            t[(int)TextKey.PrepQichiFailedFooter] = "Verifique a versão do QichiRuntime e o arquivo qichi_assets e reinicie.";
-            t[(int)TextKey.PrepUnresolvedHeader] = "A fase \"{0}\"{1} está sem recursos pré-requisitos; carregamento interrompido.";
-            t[(int)TextKey.PrepUnresolvedFieldsLine] = "Campos não resolvidos: {0}";
-            t[(int)TextKey.PrepUnresolvedMissingQichi] = "Runtime obrigatório ausente: QichiRuntime (qichi_assets).";
-            t[(int)TextKey.PrepUnresolvedFailedBundles] = "Falha ao carregar pacote(s) compartilhado(s): {0} (arquivo pode estar corrompido; reinstale).";
-            t[(int)TextKey.PrepUnresolvedWaitTimeout] = "tempo esgotado";
-            t[(int)TextKey.PrepUnresolvedWaitStall] = "travado";
-            t[(int)TextKey.PrepUnresolvedWaitNotResident] = "não carregado";
-            t[(int)TextKey.PrepUnresolvedUnloadedBundles] = "Pacote(s) de dependência não carregado(s): {0} ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoDiyCommon] = "Nenhum pacote compartilhado do OC2DIYLevel (common01, etc.) encontrado; verifique a instalação do OC2DIYLevel.";
-            t[(int)TextKey.PrepUnresolvedMissingCabs] = "{0} referência(s) CAB externa(s) não encontrada(s) nos pacotes instalados ({1}).";
-            t[(int)TextKey.PrepUnresolvedNoWLoader] = "Pacotes WLoader (commonW*) não detectados: instale o OC2DIYLevelRuntimeWLoader para fases web, ou o pacote/runtime ausente.";
-            t[(int)TextKey.PrepUnresolvedInstalledShared] = "Pacotes compartilhados instalados: {0}. Podem faltar pacotes WLoader mais novos, outro pacote ou runtime dedicado (veja o log do BepInEx).";
-            t[(int)TextKey.PrepUnresolvedLoadedMismatch] = "Os pacotes compartilhados ({0}) estão carregados, mas faltam recursos necessários. Atualize/reinstale seus pacotes ou OC2DIYLevel e remova duplicatas (veja o BepInEx).";
-            t[(int)TextKey.PrepUnresolvedGeneric] = "Não foi possível resolver referências externas da fase. Verifique pacotes pré-requisitos ausentes ou desatualizados (veja o BepInEx).";
-            t[(int)TextKey.PrepSetupConfigHeader] = "Falha ao montar configuração da fase \"{0}\"{1}; carregamento interrompido.";
-            t[(int)TextKey.PrepSetupConfigBundleLine] = "Pacote: {0}";
-            t[(int)TextKey.PrepSetupConfigAssetLine] = "Recurso: {0}";
-            t[(int)TextKey.PrepSetupConfigReasonLine] = "Motivo: {0}";
-            t[(int)TextKey.PrepSetupConfigFooter] = "Verifique pacotes pré-requisitos, DLCs ou conflitos de mapas (veja o log do BepInEx).";
-            t[(int)TextKey.PrepRawMissingFileWithPath] = "Arquivo ausente: {0}\nCaminho: {1}";
-            t[(int)TextKey.PrepRawMissingInfo] = "Pacote info* do conjunto ausente; verifique a pasta do pacote.";
-            t[(int)TextKey.PrepRawMissingFile] = "Arquivo ausente: {0}";
-            t[(int)TextKey.PrepRawMissingFolder] = "Pasta ausente: {0}";
-            t[(int)TextKey.PrepRawUnresolved] = "Referências externas não resolvidas (pacotes common*/commonW*, pacote pré-requisito ou versão incompatível; veja o BepInEx).\nDetalhe: {0}";
-            t[(int)TextKey.PrepRawQichi] = "QichiRuntime / qichi_assets ausente ou falhou ao carregar.\nDetalhe: {0}";
-            t[(int)TextKey.PrepRawNullRef] = "Um recurso obrigatório retornou nulo (NullReferenceException). Verifique dependências, DLCs ou conflitos (veja o BepInEx).";
-            t[(int)TextKey.PrepRawDependencyLoad] = "Falha ao carregar pacote de dependência (ausente ou corrompido): {0}";
-            t[(int)TextKey.PrepRawCatalogMissing] = "A fase não está no catálogo atual. Recarregue a lista ou aguarde o carregamento inicial.";
-            t[(int)TextKey.PrepRawStillPreparing] = "Os pacotes estão sendo preparados ou atualizados. Aguarde o indicador no canto terminar.";
-            t[(int)TextKey.PrepRawError] = "Erro: {0}";
+            t[(int)TextKey.HelpQichiMissing] = "O plugin Qichi necessário não foi encontrado.";
+            t[(int)TextKey.HelpQichiVersion] = "A versão instalada do Qichi é incompatível.";
+            t[(int)TextKey.HelpQichiRead] = "Não foi possível carregar o cenário do Qichi.";
+            t[(int)TextKey.HelpQichiInstall] = "Instale ou ative a versão indicada do QichiRuntime junto com qichi_assets conforme as instruções e reinicie.";
+            t[(int)TextKey.HelpSlow] = "O mapa demorou demais para carregar.";
+            t[(int)TextKey.HelpStalled] = "O carregamento do mapa parou de avançar.";
+            t[(int)TextKey.HelpPending] = "Parte do conteúdo ainda está carregando.";
+            t[(int)TextKey.HelpWaitFix] = "Volte à lista e tente após o carregamento. Se travar de novo, envie uma captura ao desenvolvedor.";
+            t[(int)TextKey.HelpNoCommon] = "Os arquivos compartilhados do OC2DIYLevel não foram encontrados.";
+            t[(int)TextKey.HelpRequired] = "Falta parte do conteúdo necessário para a fase.";
+            t[(int)TextKey.HelpMatch] = "Arquivos abertos, mas faltam dados da fase.";
+            t[(int)TextKey.HelpPacks] = "Confira os pacotes e as versões dos plugins nas instruções do mapa. Se estiver tudo certo, envie os dados ao autor.";
+            t[(int)TextKey.HelpWeb] = "Instale OC2DIYLevelRuntimeWLoader só se as instruções exigirem. Na dúvida, pergunte ao autor.";
+            t[(int)TextKey.HelpRecipes] = "Faltam receitas ou a sequência dos pedidos.";
+            t[(int)TextKey.HelpFood] = "Faltam ingredientes ou etapas de preparo.";
+            t[(int)TextKey.HelpCounts] = "Faltam ajustes para certas quantidades de jogadores.";
+            t[(int)TextKey.HelpHorde] = "Faltam inimigos, ondas ou receitas da horda.";
+            t[(int)TextKey.HelpSetup] = "Não foi possível ler as configurações da fase.";
+            t[(int)TextKey.HelpOther] = "Teste outra fase do pacote. Se só uma falhar, procure o autor. Se vários pacotes falharem, procure o desenvolvedor do plugin.";
 
-            t[(int)TextKey.FieldRecipes] = "receitas";
-            t[(int)TextKey.FieldIncludeRecipeMatchLists] = "listas de receitas";
-            t[(int)TextKey.FieldOptionalRecipes] = "receitas opcionais";
-            t[(int)TextKey.FieldAllIngredients] = "ingredientes";
-            t[(int)TextKey.FieldAllCookingSteps] = "etapas de preparo";
-            t[(int)TextKey.FieldRecipeListSOs] = "listas de fase";
-            t[(int)TextKey.FieldPhaseRecipes] = "receitas de fase";
-            t[(int)TextKey.FieldPlayerConfigs] = "configs de jogadores";
-            t[(int)TextKey.FieldScriptedRecipes] = "receitas roteirizadas";
-            t[(int)TextKey.FieldHordeWaves] = "ondas Horda";
-            t[(int)TextKey.FieldHordeEnemies] = "inimigos Horda";
-            t[(int)TextKey.FieldHordeRecipes] = "receitas Horda";
+            t[(int)TextKey.HelpSave] = "Falha ao ler a fase na seleção de jogo salvo.";
+            t[(int)TextKey.HelpSaveFix] = "Pressione OK e tente após fechar a janela. Não apague jogos salvos. Se persistir, fale com o autor.";
+            t[(int)TextKey.HelpRetry] = "Tente de novo e teste outra fase do pacote. Envie os resultados e os dados ao autor.";
+            t[(int)TextKey.HelpUnknown] = "Não foi possível abrir a fase. A causa ainda é desconhecida.";
+
+            t[(int)TextKey.HelpInstall] = "Feche o jogo. Extraia cada pacote em uma pasta própria dentro de levels. Instale as versões dos plugins nos locais indicados e reinicie.";
+            t[(int)TextKey.HelpStale] = "A lista anterior continua em uso. Reinicie e verifique a versão do mapa.";
+            t[(int)TextKey.HelpMenu] = "Abra a lista de fases de novo para ver as mudanças.";
+            t[(int)TextKey.HelpBusy] = "Termine a ação e atualize pelo menu principal.";
+            t[(int)TextKey.HelpListError] = "Falha ao atualizar. Tente após a cópia. Se necessário, reinicie o jogo.";
+            t[(int)TextKey.HelpSkipped] = "Estes pacotes não entraram na lista";
+            t[(int)TextKey.HelpOptimizing] = "Preparando mapas. Aguarde.";
+            t[(int)TextKey.HelpRecover] = "Restauração não confirmada";
+            t[(int)TextKey.HelpPreserve] = "Não apague nem substitua o mapa e as cópias. Envie os dados ao desenvolvedor e escolha outro mapa por enquanto.";
+            t[(int)TextKey.HelpOff] = "FastInit desativado. Pode jogar e conferir as versões depois.";
+            t[(int)TextKey.HelpStartup] = "Reinicie. Se “{0}” não abrir, confira a instalação do OC2DIYLevel.";
+            t[(int)TextKey.HelpUnavailable] = "Detalhes indisponíveis. Se não conseguir entrar, tire uma captura da tela.";
+            t[(int)TextKey.HelpLoading] = "Carregando. Não precisa clicar de novo.";
+            t[(int)TextKey.HelpNoPreview] = "Pode escolher sem prévia.";
+            t[(int)TextKey.HelpRejoin] = "Conexão perdida. Entre na sala de novo.";
+            t[(int)TextKey.HelpFeedback] = "Se houver problemas visuais ou nas receitas, envie o nome da fase e uma captura ao autor.";
             return t;
         }
     }

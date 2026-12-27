@@ -97,7 +97,7 @@ namespace DIYLevelFastInit
     }
     public partial class FastInitPlugin
     {
-        private bool _patchesReady = true, _destroying, _directoryChanged, _directoryScanFailed, _refreshRetry;
+        private bool _patchesReady = true, _destroying, _directoryChanged, _directoryScanFailed, _scanWarningShown, _refreshRetry;
         private static bool _started = true;
         private static bool OptimizeInfoFilesOnStartup = true;
         private static bool Loading, Syncing, InfoFilesPreparing;
@@ -198,7 +198,22 @@ namespace DIYLevelFastInit
         {
             try
             {
-                FastInitPlugin test = Setup(); test.Poll();
+                FastInitPlugin test = Setup();
+                Loading = true;
+                TrySyncReload();
+                Check(ResourceFailures.HelpDialog.Last == TextKey.HelpRefreshing && Started == 0, "manual refresh explains waiting");
+                Loading = false;
+                OnDemandResources.HasDiySaveSelection = true;
+                TrySyncReload();
+                Check(ResourceFailures.HelpDialog.Last == TextKey.HelpBusy && Started == 0, "manual refresh explains save selection guard");
+                OnDemandResources.HasDiySaveSelection = false;
+                string nested = Directory.CreateDirectory(Path.Combine(Root, "levels/nested/nested")).FullName;
+                File.WriteAllText(Path.Combine(nested, "info_pack"), "map");
+                Directory.CreateDirectory(Path.Combine(Root, "levels/notes"));
+                TrySyncReload();
+                Check(ResourceFailures.BackgroundHelp.Missing == 1, "nested extraction detected without flagging ordinary folder");
+                test.Stop();
+                test = Setup(); test.Poll();
                 Check(Started == 0 && OnDemandResources.Resets == 0 && UnityEngine.Resources.Collections == 0, "unchanged poll has no Unity mutation"); test.Stop();
                 test = Setup(); ChangeScene(); test.Poll();
                 Check(Started == 1 && Swept > 0 && Reloaded == 0 && InfoBundleOptimizationBatch.Starts == 1, "scene-only change swept and converted without info reload");

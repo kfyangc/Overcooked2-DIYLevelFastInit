@@ -156,6 +156,8 @@ namespace DIYLevelFastInit
             }
             if (_blockerConflict != null) _blockerConflict.Tick();
             if (_resourceFailureBlocker != null) _resourceFailureBlocker.Tick();
+            else if (_blockerConflict == null) ResourceFailures.PreparationFailureNotice.Tick();
+            ResourceFailures.BackgroundHelp.Tick();
             DuplicateCommonDialog.Tick(_blockerConflict != null && _blockerConflict.IsActive);
             InfoBundleOptimizationBatch batch = _infoOptimization;
             if (!_patchesReady || batch == null) return;
