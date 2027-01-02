@@ -7,7 +7,7 @@ using DIYLevelFastInit.BundleCodecs;
 
 namespace DIYLevelFastInit
 {
-    /// <summary>Probe layouts on a background thread. Fall back only before dispatch.</summary>
+    /// <summary>Retry unreported work only when the converter cannot still write files.</summary>
     internal sealed class ConversionBatch : IDisposable
     {
         internal sealed class PreparedFile
@@ -94,10 +94,12 @@ namespace DIYLevelFastInit
                 if (pending.Count != 0 && !cancelled)
                 {
                     try { child.Run(CacheDirectory, pending, MemoryBudgetBytes, Log, name => current = name, Settle); }
-                    catch (Exception error) when (!child.Dispatched && !cancelled)
+                    catch (Exception error)
                     {
-                        Log("Converter unavailable, using in-process conversion: " + error.Message);
-                        ConvertLocally(pending.ToArray());
+                        if (!child.SafeToRetry || cancelled) throw;
+                        pending.RemoveAll(settled.Contains);
+                        Log("Converter unavailable, remaining files=" + pending.Count + ": " + error);
+                        if (pending.Count > 0 && !cancelled) ConvertLocally(pending.ToArray());
                     }
                 }
             }

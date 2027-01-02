@@ -266,6 +266,7 @@ namespace CacheProbe
         public static int Main(string[] args)
         {
             _checks = 0;
+            if (args.Length == 2 && args[0] == "--pipe-test") return FaultWorker(args[1]);
             if (args.Length == 2 && args[0] == "--audit") return Audit(args[1]);
             _root = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle-fixtures-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_root);
@@ -273,6 +274,7 @@ namespace CacheProbe
             {
                 CodecRoundTrip();
                 Isolation();
+                ConverterFailures();
                 FastLayoutAndIdempotence();
                 FailedVerificationRollsBack();
                 FailedRecoveryIsReportedOnce();

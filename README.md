@@ -7,7 +7,7 @@ FastInit 1.11.3 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://gi
 ## Loading and compatibility
 
 - Install only `DIYLevelFastInit.dll`. Conversion normally runs in a separate 64-bit process. Windows uses the installed .NET Framework. Native Linux and macOS use the game’s Mono through bundled x86_64 launchers. The Mac launcher has been cross-compiled and inspected, but has not been run on macOS. Apple silicon requires Rosetta for this path.
-- If the converter cannot start or complete its initial handshake, conversion falls back to game threads with at most 800 MiB of scheduling budget. A failed batch after dispatch does not automatically retry in parallel.
+- If the converter cannot start or exits before reporting all results, background threads in the game handle only the unreported files, with a scheduling budget of up to 800 MiB. FastInit waits for the converter to exit before retrying. Cancelling stops the batch.
 - Profile loading can continue while FastInit prepares DIY sets. The corner indicator shows progress. DIYLevel owns metadata, catalog generation, version checks and save selection.
 - Additional shared bundles load asynchronously, with optional WLoader integration and duplicate detection.
 - FastInit converts eligible LZMA bundles to independent LZ4HC blocks in place. **Back up original files first.** Successful verification and replacement discard the originals. Removing the plugin leaves converted files in place. Existing raw and LZ4 variants keep their format.

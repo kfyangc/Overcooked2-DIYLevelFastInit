@@ -5,9 +5,11 @@
 | 日志关键字 | 排查方向 |
 | --- | --- |
 | `DIY sets ready` | 已发布和排除的关卡集数量 |
-| `x64 converter PID` | 独立进程握手成功 |
-| `Converter unavailable` | 查看缓存目录执行权限、Mono 库路径及架构。此批次回退到游戏内转换 |
-| `x64 converter failed` | 任务下发后中断，核对未完成的包和恢复记录 |
+| `x64 converter PID` | 转换器已确认文件清单，主进程已发送开始指令 |
+| `Converter stage=` | 查看最后阶段、退出码、已返回结果数及取消状态。退出码 4 表示协议标识不匹配，5 表示未收到有效开始指令 |
+| `Converter cleanup` | 管道关闭或等待退出时的附加错误，需结合原始异常判断 |
+| `Converter unavailable` | 查看异常和剩余文件数。未收到结果的文件由游戏内后台线程接手 |
+| `x64 converter failed` | 核对是否取消、是否确认子进程退出及游戏内回退是否失败 |
 | `Excluded` | 转换、依赖或文件变动导致的关卡集隔离 |
 | `CAB index skipped` | 无法解析资源引用，依赖判断可能不完整 |
 | `Failed to load CAB dependency` | 进图时无法打开依赖包 |

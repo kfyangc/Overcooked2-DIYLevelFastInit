@@ -8,6 +8,9 @@
   <ItemGroup>
     <Compile Include="BundleOptimization/BundleOptimizationRegression.cs" />
     <Compile Include="BundleOptimization/Isolation.cs" />
+    <Compile Include="BundleOptimization/ConverterFailure.cs" />
+    <Compile Include="../Infrastructure/ConverterProcess.cs" />
+    <Compile Include="../Infrastructure/ConversionBatch.cs" />
     <Compile Include="BundleOptimization/Fixtures.cs" />
     <Compile Include="../Resources/BundlePlan.cs" />
     <Compile Include="../Resources/InfoBundleGraph*.cs" />

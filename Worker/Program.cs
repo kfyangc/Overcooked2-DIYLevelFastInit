@@ -18,7 +18,7 @@ namespace DIYLevelFastInit
             try
             {
                 Console.WriteLine(ConversionProtocol.Hello);
-                if (Console.ReadLine() != ConversionProtocol.Hello) return 2;
+                if (Console.ReadLine() != ConversionProtocol.Hello) return 4;
                 long budget = long.Parse(Console.ReadLine());
                 int count = int.Parse(Console.ReadLine());
                 if (count <= 0 || count > 1000000 || budget < 0 || budget > MemoryBudget.FixedCeiling) return 2;
@@ -29,6 +29,9 @@ namespace DIYLevelFastInit
                     paths[i] = Path.GetFullPath(ConversionProtocol.Decode(Console.ReadLine()));
                     indices.Add(paths[i], i);
                 }
+                // No file work until the parent has disarmed its handshake timeout.
+                Console.WriteLine(ConversionProtocol.Ready + count);
+                if (Console.ReadLine() != ConversionProtocol.Start) return 5;
                 var sample = budget == 0 ? MemoryBudget.CreateSampler() : null;
                 using (var batch = new InfoBundleOptimizationBatch(paths, budget == 0 ? long.MaxValue : budget,
                     Math.Max(1, Environment.ProcessorCount - 1), sample))
