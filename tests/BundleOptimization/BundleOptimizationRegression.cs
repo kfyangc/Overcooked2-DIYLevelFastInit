@@ -228,6 +228,38 @@ namespace CacheProbe
             Check(Same(original, Hash(constrained)), "stale-plan rejection changed original");
         }
 
+        private static void DynamicBudget()
+        {
+            Check(MemoryBudget.Calculate(-1) == 800 * MiB, "fallback on unavailable memory counters");
+            Check(MemoryBudget.Calculate(0) == 128 * MiB, "low memory floor");
+            Check(MemoryBudget.Calculate(2560 * MiB) == 512 * MiB, "leave room for the game");
+            Check(MemoryBudget.Calculate(8192 * MiB) == 4096 * MiB, "use half of available RAM");
+            Check(MemoryBudget.Calculate(65536 * MiB) == 16384 * MiB, "automatic ceiling");
+            var paths = new[] { Lzma("auto", "info_a"), Lzma("auto", "s_b"), Lzma("auto", "s_c"), Lzma("auto", "s_d") };
+            var plan = UnityFsRepacker.Plan(paths[0], MemoryBudget.Ceiling, 2);
+            int samples = 0;
+            using (var batch = new InfoBundleOptimizationBatch(paths, MemoryBudget.Ceiling, 2, () =>
+            {
+                samples++;
+                if (samples == 2) return MiB;
+                if (samples == 3) return plan.SerialBytes;
+                return MemoryBudget.Ceiling;
+            }))
+            {
+                Wait(batch);
+                Check(samples == 4 && batch.MemoryWaits >= 2, "resample at refill, pause under pressure, resume on recovery");
+                Check(batch.Completed == 4 && batch.Failed == 0, "budget dip must not interrupt active files");
+                Check(batch.BlockJobsQueued == 48, "only the third file should run serially");
+            }
+            var low = Lzma("auto-low", "info_low");
+            byte[] before = Hash(low);
+            using (var batch = new InfoBundleOptimizationBatch(new[] { low }, MemoryBudget.Ceiling, 2, () => MiB))
+            {
+                Wait(batch);
+                Check(batch.Completed == 1 && batch.Failed == 1 && Same(before, Hash(low)), "no deadlock or overwrite when serial cannot fit");
+            }
+        }
+
         public static int Main(string[] args)
         {
             _checks = 0;
@@ -242,6 +274,7 @@ namespace CacheProbe
                 FailedVerificationRollsBack();
                 FailedRecoveryIsReportedOnce();
                 BatchBudgetAndFailure();
+                DynamicBudget();
                 Console.WriteLine("PASS " + _checks + " synthetic codec, optimizer and scheduler assertions");
                 return 0;
             }

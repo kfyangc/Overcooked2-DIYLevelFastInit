@@ -54,9 +54,11 @@ namespace DIYLevelFastInit
             {
                 TakeOverWLoaderBundles = Config.Bind("Loading", "TakeOverWLoaderSharedBundles", true, "Schedule WLoader shared bundles.").Value;
                 OptimizeSharedCommonBundlesOnStartup = Config.Bind("Loading", "OptimizeSharedCommonBundlesOnStartup", true, "Repack shared LZMA bundles.").Value;
-                int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Conversion budget in MiB.").Value;
+                int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Fixed budget in MiB when automatic budgeting is disabled (16-16384).").Value;
+                bool automatic = Config.Bind("Loading", "AutoConversionMemoryBudget", budget == 800,
+                    "Adapt the x64 conversion budget to available physical memory. Disable to use ConversionMemoryBudgetMiB.").Value;
                 ConversionBatch.CacheDirectory = Path.Combine(Paths.CachePath, "DIYLevelFastInit");
-                ConversionBatch.MemoryBudgetBytes = Math.Max(16, Math.Min(16384, budget)) * 1048576L;
+                ConversionBatch.MemoryBudgetBytes = automatic ? 0 : Math.Max(16, Math.Min(16384, budget)) * 1048576L;
                 hooks = new Harmony(PluginGuid);
                 NativeLoading.Install(hooks);
                 DuplicateCommonDialog.Install(hooks);

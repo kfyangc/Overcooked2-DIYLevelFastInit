@@ -16,7 +16,7 @@ namespace DIYLevelFastInit
             internal long Length, Modified;
         }
 
-        internal static long MemoryBudgetBytes = 800L * 1024 * 1024;
+        internal static long MemoryBudgetBytes;
         internal static string CacheDirectory;
         private readonly string[] paths;
         private readonly object sync = new object();

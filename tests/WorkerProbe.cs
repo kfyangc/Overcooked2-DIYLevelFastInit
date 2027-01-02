@@ -14,6 +14,7 @@ namespace CacheProbe
         const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         static string _root;
         static Type type;
+        static long budget = 6144L * MiB;
 
         static void Check(bool ok, string message)
         {
@@ -23,7 +24,7 @@ namespace CacheProbe
         static Dictionary<string, string> Run(string cache, bool worker, params string[] files)
         {
             type.GetField("CacheDirectory", Flags).SetValue(null, cache);
-            type.GetField("MemoryBudgetBytes", Flags).SetValue(null, 6144L * MiB);
+            type.GetField("MemoryBudgetBytes", Flags).SetValue(null, budget);
             var logs = new List<string>();
             var results = new Dictionary<string, string>();
             using (var batch = (IDisposable)Activator.CreateInstance(type, Flags, null, new object[] { files }, null))
@@ -37,7 +38,9 @@ namespace CacheProbe
                 }
                 type.GetMethod("Drain", Flags).Invoke(batch, new object[] { new Action<string>(logs.Add) });
                 foreach (var line in logs) Console.WriteLine(line);
-                Check(logs.Exists(line => line.Contains("x64 converter PID") && line.Contains("6442450944")) == worker, "Unexpected worker handshake");
+                Check(logs.Exists(line => line.Contains("x64 converter PID") && line.Contains(budget == 0 ? "budget=auto" : "6442450944")) == worker, "Unexpected worker handshake");
+                if (worker && budget == 0)
+                    Check(logs.Exists(line => line.StartsWith("automatic conversion budget: ")), "Missing worker budget sample");
                 var args = new object[] { null, null };
                 while ((bool)type.GetMethod("TryDequeueSettled", Flags).Invoke(batch, args))
                     results.Add((string)args[0], args[1].ToString());
@@ -110,6 +113,8 @@ namespace CacheProbe
                 var pending = Lzma("pending", "info_new");
                 var failed = Run(raw, false, pending, info);
                 Check(failed[pending] == "Failed" && failed[info] == "AlreadyOptimized", "Launch failure must be isolated");
+                budget = 0;
+                Check(Run(cache, true, pending)[pending] == "Replaced", "Auto budget conversion failed");
                 CheckCancellation(cache);
                 Check(Directory.GetFiles(cache).Length == 0, "Worker file retained");
                 Console.WriteLine("PASS x86 host, embedded x64 converter, warm bypass, unicode, stamps, isolated failure, cleanup");

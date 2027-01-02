@@ -36,6 +36,8 @@ namespace DIYLevelFastInit
         internal static long MemoryBudgetBytes = 800L * 1024 * 1024;
         private readonly string[] _paths;
         private readonly long _memoryBudget;
+        private readonly Func<long> _sampleBudget;
+        private long _lastReported;
         private readonly int _workerCount;
         private readonly object _sync = new object();
         private readonly Queue<LogEntry> _logs = new Queue<LogEntry>();
@@ -55,7 +57,7 @@ namespace DIYLevelFastInit
         internal InfoBundleOptimizationBatch(string[] paths)
             : this(paths, MemoryBudgetBytes, Math.Max(1, Environment.ProcessorCount)) { }
 
-        internal InfoBundleOptimizationBatch(string[] paths, long memoryBudget, int workers)
+        internal InfoBundleOptimizationBatch(string[] paths, long memoryBudget, int workers, Func<long> sampleBudget = null)
         {
             if (paths == null) throw new ArgumentNullException("paths");
             if (memoryBudget < 1 || workers < 1) throw new ArgumentOutOfRangeException("memoryBudget");
@@ -67,6 +69,7 @@ namespace DIYLevelFastInit
                 if (seen.Add(full)) unique.Add(full);
             }
             _paths = unique.ToArray(); _memoryBudget = memoryBudget; _workerCount = workers;
+            _sampleBudget = sampleBudget;
         }
 
         internal bool Done { get { return _done; } }
@@ -189,16 +192,7 @@ namespace DIYLevelFastInit
                     }
                     catch (Exception error)
                     {
-                        Interlocked.Increment(ref _failed); Interlocked.Increment(ref _completed);
-                        lock (_sync)
-                        {
-                            if (_settled.Add(path))
-                            {
-                                _fileProgress[path] = 1f;
-                                _settledQueue.Enqueue(new SettledFile { Path = path, Result = InfoBundleOptimizer.Result.Failed });
-                                Monitor.PulseAll(_sync);
-                            }
-                        }
+                        lock (_sync) Reject(path);
                         Log("level bundle planning failed; original retained [" + path + "]: " + error);
                     }
                 }
@@ -208,8 +202,8 @@ namespace DIYLevelFastInit
                 using (BundleWorkScheduler scheduler = new BundleWorkScheduler(_workerCount))
                 {
                     _scheduler = scheduler;
-                    Log("level bundle scheduling: " + _memoryBudget + " byte estimated memory budget, " + _workerCount
-                        + " shared CPU workers; parallel for multiple " + UnityFsRepacker.ChunkSize + " byte decoded blocks; no level-set limit");
+                    Log("level bundle scheduling: " + _memoryBudget + " byte budget ceiling, " + _workerCount
+                        + " shared CPU workers; parallel for multiple " + UnityFsRepacker.ChunkSize + " byte decoded blocks");
                     lock (_sync)
                     {
                         StartFiles();
@@ -239,16 +233,50 @@ namespace DIYLevelFastInit
             }
         }
 
+        private void Reject(string path)
+        {
+            if (!_settled.Add(path)) return;
+            Interlocked.Increment(ref _failed);
+            Interlocked.Increment(ref _completed);
+            _fileProgress[path] = 1f;
+            _settledQueue.Enqueue(new SettledFile { Path = path, Result = InfoBundleOptimizer.Result.Failed });
+        }
+
         private void StartFiles()
         {
-            while (!_cancelled && _nextFile < _files.Count)
+            if (_cancelled || _nextFile >= _files.Count) return;
+            long budget = _sampleBudget == null ? _memoryBudget : Math.Min(_memoryBudget, _sampleBudget());
+            if (_sampleBudget != null && (_lastReported == 0 || Math.Abs(budget - _lastReported) >= 128L * 1048576))
+            {
+                _lastReported = budget;
+                Log("automatic conversion budget: " + budget / 1048576 + " MiB");
+            }
+            // Keep the queue short so later memory pressure can throttle the next refill.
+            while (!_cancelled && _nextFile < _files.Count && _inFlight < _workerCount)
             {
                 FileWork file = _files[_nextFile];
-                if (file.Plan.ReservationBytes > _memoryBudget - _reserved)
+                if (_inFlight == 0 && file.Plan.ReservationBytes > budget)
+                {
+                    if (file.Plan.SerialBytes > budget)
+                    {
+                        Log("Insufficient conversion memory; original retained: " + file.Path);
+                        Reject(file.Path);
+                        _nextFile++;
+                        continue;
+                    }
+                    if (file.Plan.WorkingBytes > budget)
+                    {
+                        file.Plan.Parallel = false;
+                        file.Plan.WorkingBytes = file.Plan.SerialBytes;
+                    }
+                    file.Plan.Exclusive = file.Plan.SourceLength > budget;
+                    file.Plan.ReservationBytes = Math.Min(budget, Math.Max(file.Plan.SourceLength, file.Plan.WorkingBytes));
+                }
+                if (file.Plan.ReservationBytes > budget - _reserved)
                 {
                     _memoryWaits++;
                     Log("level bundle waiting for conversion memory [" + Path.GetFileName(file.Path) + "]: "
-                        + _reserved + "/" + _memoryBudget + " bytes reserved");
+                        + _reserved + "/" + budget + " bytes reserved");
                     return;
                 }
                 _nextFile++; _inFlight++; _reserved += file.Plan.ReservationBytes;
@@ -259,6 +287,7 @@ namespace DIYLevelFastInit
                     else _scheduler.QueueFile(delegate { ProcessFile(file); });
                 }
                 catch { _inFlight--; _reserved -= file.Plan.ReservationBytes; _cancelled = true; throw; }
+                if (file.Plan.Exclusive) return;
             }
         }
 

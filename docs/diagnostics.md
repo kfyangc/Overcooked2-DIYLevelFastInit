@@ -6,7 +6,8 @@
 | --- | --- |
 | `DIY sets ready` | 已发布和排除的关卡集数量 |
 | `Excluded` | 转换、依赖或文件变动导致的关卡集隔离 |
-| `x64 converter PID` | 转换器已完成握手，日志同时输出待处理文件数与预算字节数。无需转换时不会启动 |
+| `x64 converter PID` | 转换器已完成握手，日志同时输出待处理文件数与 `budget=auto` 或固定预算字节数。无需转换时不会启动 |
+| `automatic conversion budget` | 当前自动预算（MiB），首次采样及相对上次记录变化至少 128 MiB 时输出 |
 | `x64 converter failed` | 检查 Windows 架构、.NET Framework 版本、BepInEx 缓存目录写入和执行权限 |
 | `CAB index skipped` | 无法解析资源引用，依赖判断可能不完整 |
 | `Failed to load CAB dependency` | 进图时无法打开依赖包 |

@@ -15,6 +15,7 @@
     <Compile Include="../BundleCodecs/**/*.cs" />
     <Compile Include="../Resources/InfoBundleOptimizer.cs" />
     <Compile Include="../Resources/ConversionProtocol.cs" />
+    <Compile Include="../Worker/MemoryBudget.cs" />
     <Compile Include="../Resources/InfoBundleOptimizationBatch.cs" />
     <None Update="BundleOptimization/Fixtures/pattern-2mib.lzma.b64" Link="Fixtures/pattern-2mib.lzma.b64" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -21,7 +21,7 @@ namespace DIYLevelFastInit
                 if (Console.ReadLine() != ConversionProtocol.Hello) return 2;
                 long budget = long.Parse(Console.ReadLine());
                 int count = int.Parse(Console.ReadLine());
-                if (count <= 0 || count > 1000000 || budget < 1) return 2;
+                if (count <= 0 || count > 1000000 || budget < 0 || budget > MemoryBudget.Ceiling) return 2;
                 var paths = new string[count];
                 var indices = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
                 for (int i = 0; i < count; i++)
@@ -29,7 +29,9 @@ namespace DIYLevelFastInit
                     paths[i] = Path.GetFullPath(ConversionProtocol.Decode(Console.ReadLine()));
                     indices.Add(paths[i], i);
                 }
-                using (var batch = new InfoBundleOptimizationBatch(paths, budget, Math.Max(1, Environment.ProcessorCount - 1)))
+                Func<long> sample = budget == 0 ? new Func<long>(MemoryBudget.Read) : null;
+                using (var batch = new InfoBundleOptimizationBatch(paths, budget == 0 ? MemoryBudget.Ceiling : budget,
+                    Math.Max(1, Environment.ProcessorCount - 1), sample))
                 {
                     // EOF also covers abrupt game shutdown. Never interrupt an atomic replacement.
                     var watcher = new Thread(() =>

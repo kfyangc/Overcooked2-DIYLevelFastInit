@@ -28,6 +28,9 @@ The `Loading` section of `BepInEx/config/oc2.diylevel.fastinit.cfg` supports the
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `ConversionMemoryBudgetMiB` | 800 | Estimated x64 scheduling budget in MiB, from 16 to 16384. Actual process memory can be higher |
+| `AutoConversionMemoryBudget` | true | Adapt concurrency to available physical memory. Upgrades with a previous value other than 800 MiB keep fixed mode by default |
+| `ConversionMemoryBudgetMiB` | 800 | Fixed scheduling budget in MiB, from 16 to 16384, used when automatic mode is off |
 | `OptimizeSharedCommonBundlesOnStartup` | true | Convert additional shared bundles, excluding the core `common` |
 | `TakeOverWLoaderSharedBundles` | true | Schedule compatible WLoader shared bundles |
+
+Automatic mode normally uses half of available physical memory. Below 4 GiB available, it aims to leave 2 GiB for the game and system. The budget ranges from 128 MiB to 16 GiB, with an 800 MiB fallback if the memory query fails. The worker samples before scheduling more files and lets active conversions finish. Actual memory usage may exceed the estimate.

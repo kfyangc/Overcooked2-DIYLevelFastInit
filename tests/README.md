@@ -2,7 +2,7 @@
 
 Run `./tests/run-tests.ps1` with the .NET 10 SDK. The synthetic fixtures stay in the test output directory. The runner never starts the game.
 
-- BundleOptimization checks codec round trips, replacement recovery, memory scheduling, cached-set failures, incomplete results, dependency propagation and retry order.
+- BundleOptimization checks codec round trips, replacement recovery, automatic budget limits, pressure and recovery during scheduling, cached-set failures, incomplete results, dependency propagation and retry order.
 - DirectoryPolling checks metadata changes, generated metadata exclusion, conversion stamps, cancellation and missing roots.
 - WLoader exercises dormant and active loader states and checks that shared assets wait for conversion.
 

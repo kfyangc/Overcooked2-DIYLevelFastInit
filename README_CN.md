@@ -28,6 +28,9 @@
 
 | 选项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `ConversionMemoryBudgetMiB` | 800 | x64 转换任务调度预算，范围 16–16384 MiB。按任务估算，实际进程内存可能更高 |
+| `AutoConversionMemoryBudget` | true | x64 转换器按当前可用物理内存调整并发。首次升级时，原先设置了非 800 MiB 预算的用户默认继续使用固定值 |
+| `ConversionMemoryBudgetMiB` | 800 | 关闭自动模式后生效，固定预算范围 16–16384 MiB |
 | `OptimizeSharedCommonBundlesOnStartup` | true | 转换额外的共享包，基础包 `common` 除外 |
 | `TakeOverWLoaderSharedBundles` | true | 统一调度兼容的 WLoader 共享包 |
+
+自动模式通常使用可用物理内存的一半，低于 4 GiB 时尽量给系统和游戏留出 2 GiB，预算范围为 128 MiB 至 16 GiB。例如，可用 8 GiB 时预算为 4 GiB。调度器在补充任务时重新采样，不中断已启动的转换。预算按任务估算，实际进程内存可能更高。读取系统内存失败时回退到 800 MiB。

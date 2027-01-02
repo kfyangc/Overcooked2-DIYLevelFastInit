@@ -59,7 +59,7 @@ namespace DIYLevelFastInit
                         var output = process.StandardOutput;
                         var writer = process.StandardInput;
                         if (output.ReadLine() != ConversionProtocol.Hello) throw new IOException("Invalid x64 handshake");
-                        log("x64 converter PID " + process.Id + ", files=" + paths.Count + ", budget=" + budget);
+                        log("x64 converter PID " + process.Id + ", files=" + paths.Count + ", budget=" + (budget == 0 ? "auto" : budget.ToString()));
                         writer.WriteLine(ConversionProtocol.Hello);
                         writer.WriteLine(budget);
                         writer.WriteLine(paths.Count);
