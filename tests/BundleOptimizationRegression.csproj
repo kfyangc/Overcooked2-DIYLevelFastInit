@@ -7,6 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="BundleOptimization/BundleOptimizationRegression.cs" />
+    <Compile Include="BundleOptimization/Isolation.cs" />
+    <Compile Include="../Resources/BundlePlan.cs" />
+    <Compile Include="../Resources/InfoBundleGraph*.cs" />
+    <Compile Include="../Resources/LevelBundleFiles.cs" />
     <Compile Include="../BundleCodecs/**/*.cs" />
     <Compile Include="../Resources/InfoBundleOptimizer.cs" />
     <Compile Include="../Resources/InfoBundleOptimizationBatch.cs" />

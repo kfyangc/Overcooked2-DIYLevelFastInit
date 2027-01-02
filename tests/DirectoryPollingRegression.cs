@@ -5,16 +5,6 @@ using System.Reflection;
 using System.Threading;
 using DIYLevelFastInit;
 
-namespace DIYLevelFastInit
-{
-    internal sealed class SetSnapshot
-    {
-        public string InfoFileName, DirectoryName;
-        public DateTime InfoMtimeUtc;
-        public long InfoLength;
-        public LevelDirectorySnapshot.FileStamp[] Files;
-    }
-}
 
 namespace CacheProbe
 {
@@ -71,6 +61,8 @@ namespace CacheProbe
                 Check(baseline.Sets.Count == 1, "unicode set discovery");
                 Check(baseline.Sets[set].Files.Length == 3, "top-level files enumerated exactly once");
                 Check(baseline.SameAs(Read(root)), "unchanged metadata matches");
+                File.WriteAllText(Path.Combine(set, "metadata.json"), "{}");
+                Check(baseline.SameAs(Read(root)), "native metadata writes do not trigger refresh");
                 using (FileStream locked = new FileStream(info, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                     Check(baseline.SameAs(Read(root)), "locked payload does not require content reads");
                 Directory.CreateDirectory(nested); File.WriteAllText(Path.Combine(nested, "original.bundle"), "backup");
@@ -93,6 +85,8 @@ namespace CacheProbe
                 LevelDirectorySnapshot changedInfo = Read(root);
                 Check(!LevelDirectorySnapshot.SameInfo(baseline.Sets[set], changedInfo.Sets[set]), "same-length info overwrite detected by UTC ticks");
                 Check(!baseline.SameAs(changedInfo), "info overwrite requests refresh");
+                baseline.UpdateBundle(info, new FileInfo(info).Length, File.GetLastWriteTimeUtc(info).Ticks);
+                Check(baseline.SameAs(changedInfo), "normal conversion stamp does not trigger refresh");
                 string empty = Path.Combine(root, "new-empty-set"); Directory.CreateDirectory(empty);
                 Check(Read(root).Sets.Count == 2, "empty added directory detected"); Directory.Delete(empty);
                 string alternate = Path.Combine(root, "renamed-set"); Directory.Move(set, alternate);

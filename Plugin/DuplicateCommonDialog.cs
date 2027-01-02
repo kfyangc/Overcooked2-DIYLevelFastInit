@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text;
-using DIYLevelFastInit.ResourceFailures;
 using HarmonyLib;
 using UnityEngine;
 
@@ -52,9 +51,7 @@ namespace DIYLevelFastInit
             new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static readonly List<DuplicateEntry> PendingEntries = new List<DuplicateEntry>();
 
-        private static T17DialogBox _activeDialog;
         private static float _showAfter;
-        private static bool _errorLogged;
 
         internal static bool IsCommonBundleName(string name)
         {
@@ -210,76 +207,13 @@ namespace DIYLevelFastInit
                 + loadedDesc + ", duplicate=" + duplicateDesc);
         }
 
-        internal static void Tick(bool otherStartupDialogActive)
+        internal static string TakeWarning()
         {
-            try
-            {
-                if (_activeDialog != null)
-                {
-                    if (_activeDialog.gameObject != null && _activeDialog.gameObject.activeInHierarchy)
-                    {
-                        if (!FailureDialogLayout.IsApplied(_activeDialog))
-                            FailureDialogLayout.Apply(_activeDialog);
-                        return;
-                    }
-                    _activeDialog = null;
-                }
-                if (PendingEntries.Count == 0) return;
-                if (Time.unscaledTime < _showAfter) return;
-                if (otherStartupDialogActive || FailureGate.Active || PreparationFailureNotice.DialogActive) return;
-                if (T17DialogBoxManager.Instance == null) return;
-                T17DialogBox dialog = T17DialogBoxManager.GetDialog(false);
-                if (dialog == null) return;
-
-                List<DuplicateEntry> batch = new List<DuplicateEntry>(PendingEntries);
-
-                _activeDialog = dialog;
-                HelpDialog.Show(dialog, BuildHelp(batch), delegate { _activeDialog = null; }, true);
-                PendingEntries.Clear();
-                _errorLogged = false;
-                FastInitPlugin.Log.LogInfo("duplicate common bundle warning dialog shown (" + batch.Count + " duplicate(s))");
-            }
-            catch (Exception error)
-            {
-                if (_errorLogged) return;
-                _errorLogged = true;
-                FastInitPlugin.Log.LogWarning("Duplicate common bundle warning dialog is waiting: " + error);
-            }
-        }
-
-        internal static void ResetForShutdown()
-        {
-            KnownPaths.Clear();
-            PendingLoads.Clear();
-            RecordedKeys.Clear();
+            if (PendingEntries.Count == 0 || Time.unscaledTime < _showAfter) return null;
+            var message = new StringBuilder(I18n.Get(TextKey.HelpDuplicates));
+            foreach (var entry in PendingEntries) message.AppendLine().Append(entry.BundleName);
             PendingEntries.Clear();
-            _activeDialog = null;
-            _showAfter = 0f;
-            _errorLogged = false;
-        }
-
-        private static PlayerHelp BuildHelp(List<DuplicateEntry> entries)
-        {
-            DuplicateEntry first = entries[0];
-            bool known = !string.IsNullOrEmpty(first.LoadedPath);
-            var help = new PlayerHelp(known ? TextKey.HelpDuplicates : TextKey.HelpUnknownCopy,
-                TextKey.HelpCheckCopies, TextKey.HelpDuplicate);
-            help.File = HelpDialog.Relative(first.DuplicatePath);
-            if (known) help.File += "\n" + HelpDialog.Relative(first.LoadedPath);
-            help.Folder = Path.GetDirectoryName(first.DuplicatePath);
-            if (entries.Count > 1)
-            {
-                help.File += I18n.Format(TextKey.CommonMoreItemsSuffix, entries.Count - 1);
-                StringBuilder more = new StringBuilder();
-                for (int i = 1; i < entries.Count; i++)
-                {
-                    DuplicateEntry entry = entries[i];
-                    more.AppendLine(HelpDialog.Relative(entry.DuplicatePath));
-                    if (!string.IsNullOrEmpty(entry.LoadedPath)) more.AppendLine(HelpDialog.Relative(entry.LoadedPath));
-                }
-                help.SupportList = more.ToString().TrimEnd();
-            }
-            return help;
+            return message.ToString();
         }
 
         private static string NormalizePath(string path)

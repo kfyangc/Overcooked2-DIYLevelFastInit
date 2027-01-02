@@ -21,9 +21,6 @@ namespace DIYLevelFastInit
         private enum Mode { Off, Observe, Takeover }
 
         private const string LoaderTypeName = "LevelRuntimeLoader";
-        private const float LoadTimeoutSeconds = 60f;
-        private const float ConversionTimeoutSeconds = 300f;
-        private const float StallSeconds = 20f;
 
         private static Mode _mode = Mode.Off;
         private static Harmony _harmony;
@@ -45,17 +42,12 @@ namespace DIYLevelFastInit
         // Shared bundle names that failed both async and sync loads (bundleName -> full path).
         private static readonly Dictionary<string, string> _failedFiles =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        // Live parallel background requests by bundle name; entry boosts their priority.
-        private static readonly Dictionary<string, AssetBundleCreateRequest> _takeoverLoads =
-            new Dictionary<string, AssetBundleCreateRequest>(StringComparer.OrdinalIgnoreCase);
         // Background LZ4HC conversion batch for shared common* / commonW* bundles; each bundle
         // streams directly into AssetBundle.LoadFromFileAsync as soon as its replacement settles.
         private static InfoBundleOptimizationBatch _conversionBatch;
         private static readonly HashSet<string> _convertingNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static float _conversionStartedRealtime;
-        private static bool _entryWaiting;
         private static bool _shutdown;
-        private static string _lastWaitEndReason;
 
         internal static bool IsConvertingSharedBundles
         {
@@ -324,11 +316,6 @@ namespace DIYLevelFastInit
             List<KeyValuePair<string, AssetBundleCreateRequest>> externalPending =
                 new List<KeyValuePair<string, AssetBundleCreateRequest>>();
             bool optimize = FastInitPlugin.OptimizeSharedCommonBundlesOnStartup;
-            if (optimize)
-            {
-                string indexWarning;
-                CatalogIndexStore.Default.EnsureLoaded(out indexWarning);
-            }
 
             FastInitPlugin.Log.LogInfo("shared dependency bundles: " + batch.Count
                 + " files (parallel: " + diyFiles + " DIYLevel, " + wloaderFiles + " WLoader)");
@@ -363,7 +350,6 @@ namespace DIYLevelFastInit
             List<AssetBundleCreateRequest> requests = new List<AssetBundleCreateRequest>();
             List<bool> reaped = new List<bool>();
             int remaining = 0, loaded = 0, failed = 0;
-            bool anyReplaced = false;
             Dictionary<string, FileInfo> convertingByPath = new Dictionary<string, FileInfo>(StringComparer.OrdinalIgnoreCase);
 
             float started = Time.realtimeSinceStartup;
@@ -409,14 +395,12 @@ namespace DIYLevelFastInit
                             if (!convertingByPath.TryGetValue(settledPath, out convertedFile)) continue;
                             convertingByPath.Remove(settledPath);
                             _convertingNames.Remove(convertedFile.Name);
-                            if (settledResult == InfoBundleOptimizer.Result.Replaced) anyReplaced = true;
                             if (!_shutdown)
                                 DispatchSharedLoad(convertedFile, pending, requests, reaped, externalPending, ref remaining, ref skipped);
                         }
                         if (conversion.Done)
                         {
                             DrainBatchLogs(conversion);
-                            RecordPreparedSharedStamps(conversion);
                             conversion.Dispose();
                             if (ReferenceEquals(_conversionBatch, conversion)) _conversionBatch = null;
                             if (convertingByPath.Count > 0)
@@ -430,11 +414,6 @@ namespace DIYLevelFastInit
                                 convertingByPath.Clear();
                             }
                             _convertingNames.Clear();
-                            if (anyReplaced)
-                            {
-                                ThumbnailCache.Invalidate();
-                                FastInitPlugin.Log.LogInfo("shared dependency bundle optimization updated source files; thumbnail stamp invalidated");
-                            }
                         }
                     }
 
@@ -446,7 +425,6 @@ namespace DIYLevelFastInit
                         reaped[i] = true;
                         remaining--;
                         FileInfo file = pending[i];
-                        _takeoverLoads.Remove(file.Name);
                         AssetBundle bundle = requests[i].assetBundle;
                         if (bundle == null)
                         {
@@ -489,13 +467,11 @@ namespace DIYLevelFastInit
                 if (conversion != null)
                 {
                     DrainBatchLogs(conversion);
-                    if (conversion.Done) RecordPreparedSharedStamps(conversion);
                     conversion.Dispose();
                     if (ReferenceEquals(_conversionBatch, conversion)) _conversionBatch = null;
                 }
                 _convertingNames.Clear();
                 _drained = true;
-                if (CatalogIndexStore.Default.IsDirty) LevelCatalogCache.FlushIndex();
             }
             FastInitPlugin.Log.LogInfo("shared dependency bundles: " + loaded + " loaded, " + skipped + " skipped (dup), "
                 + failed + " failed (" + (int)((Time.realtimeSinceStartup - started) * 1000) + " ms)");
@@ -508,18 +484,6 @@ namespace DIYLevelFastInit
                 delegate(string message) { FastInitPlugin.Log.LogDebug(message); });
         }
 
-        private static void RecordPreparedSharedStamps(InfoBundleOptimizationBatch conversion)
-        {
-            foreach (InfoBundleOptimizationBatch.PreparedFile prepared in conversion.PreparedFiles)
-            {
-                CatalogIndexStore.Default.UpsertFastFile(
-                    Path.GetDirectoryName(prepared.Path),
-                    Path.GetFileName(prepared.Path),
-                    prepared.Length,
-                    prepared.Modified,
-                    FastFileStamp.KindFastBundle);
-            }
-        }
 
         private static void TrackExternalPending(List<KeyValuePair<string, AssetBundleCreateRequest>> externalPending,
             string name, AssetBundleCreateRequest request)
@@ -529,7 +493,6 @@ namespace DIYLevelFastInit
                 MarkSettled(name);
                 return;
             }
-            if (_entryWaiting) request.priority = 100;
             externalPending.Add(new KeyValuePair<string, AssetBundleCreateRequest>(name, request));
         }
 
@@ -540,7 +503,6 @@ namespace DIYLevelFastInit
                 AssetBundleCreateRequest req = externalPending[i].Value;
                 if (req != null && !req.isDone)
                 {
-                    if (_entryWaiting) req.priority = 100;
                     continue;
                 }
                 string name = externalPending[i].Key;
@@ -585,8 +547,6 @@ namespace DIYLevelFastInit
                 MarkSettled(file.Name);
                 return;
             }
-            if (_entryWaiting) request.priority = 100;
-            _takeoverLoads[file.Name] = request;
             requests.Add(request);
             pending.Add(file);
             reaped.Add(false);
@@ -601,15 +561,7 @@ namespace DIYLevelFastInit
                 string dir = Path.GetDirectoryName(path);
                 if (!string.IsNullOrEmpty(dir) && Directory.Exists(Path.Combine(dir, ".diylevel-fastinit")))
                     return true;
-                long length = file.Length;
-                long modified = file.LastWriteTimeUtc.Ticks;
-                byte cachedKind;
-                if (CatalogIndexStore.Default.TryGetFastFile(dir, file.Name, length, modified, out cachedKind)
-                    && cachedKind == FastFileStamp.KindFastBundle)
-                    return false;
-                if (BundleCodecs.UnityFsRepacker.NeedsConversion(path)) return true;
-                CatalogIndexStore.Default.UpsertFastFile(dir, file.Name, length, modified, FastFileStamp.KindFastBundle);
-                return false;
+                return BundleCodecs.UnityFsRepacker.NeedsConversion(path);
             }
             catch { return false; }
         }
@@ -642,174 +594,11 @@ namespace DIYLevelFastInit
                 if (IsCommonWName(file.Name)) _names.Add(file.Name);
         }
 
-        // Waits until every shared bundle has settled (no-op once startup drain completes).
-        // Boosts in-flight requests to high priority and reports progress to the corner label.
-        internal static IEnumerator AwaitAllReady(Action<int, int, float> progress, Func<bool> current)
-        {
-            if (AllReady) { _lastWaitEndReason = null; yield break; }
-            _entryWaiting = true;
-            _lastWaitEndReason = null;
-            try
-            {
-                BoostActiveLoads();
-                float start = Time.realtimeSinceStartup;
-                float nextNotice = start + 5f;
-                int settled, total;
-                float fraction = ReadOverallProgress(out settled, out total);
-                float conversionWork = _conversionBatch != null ? _conversionBatch.OverallWorkUnits : 0f;
-                float lastProgress = start;
-                if (progress != null && total > 0) progress(settled, total, fraction);
-                while (!AllReady)
-                {
-                    if (current != null && !current()) yield break;
-                    int nowSettled, nowTotal;
-                    float nowFraction = ReadOverallProgress(out nowSettled, out nowTotal);
-                    bool converting = IsConvertingSharedBundles;
-                    float nowConversionWork = converting && _conversionBatch != null ? _conversionBatch.OverallWorkUnits : conversionWork;
-                    if (nowSettled != settled || nowTotal != total
-                        || nowFraction > fraction + 0.01f || nowConversionWork > conversionWork + 0.01f)
-                    {
-                        bool uiChanged = nowSettled != settled || nowTotal != total || nowFraction > fraction + 0.01f;
-                        settled = nowSettled;
-                        total = nowTotal;
-                        fraction = nowFraction;
-                        conversionWork = nowConversionWork;
-                        lastProgress = Time.realtimeSinceStartup;
-                        if (uiChanged && progress != null && total > 0) progress(settled, total, fraction);
-                    }
-                    // Allow extra time for first-run conversion while still detecting stalls.
-                    float effectiveTimeout = converting ? ConversionTimeoutSeconds : LoadTimeoutSeconds;
-                    if (Time.realtimeSinceStartup - start >= effectiveTimeout)
-                    {
-                        _lastWaitEndReason = "timeout";
-                        FastInitPlugin.Log.LogWarning("shared dependency wait timed out after " + (int)effectiveTimeout
-                            + "s (" + settled + "/" + total + " ready at " + Percent(fraction) + "); giving way");
-                        yield break;
-                    }
-                    if (Time.realtimeSinceStartup - lastProgress >= StallSeconds)
-                    {
-                        _lastWaitEndReason = "stall";
-                        FastInitPlugin.Log.LogWarning("shared dependency bundles stopped progressing at " + settled + "/"
-                            + total + " ready (" + Percent(fraction) + ") for " + (int)StallSeconds + "s; giving way");
-                        yield break;
-                    }
-                    if (Time.realtimeSinceStartup >= nextNotice)
-                    {
-                        FastInitPlugin.Log.LogInfo("waiting for shared dependency bundles: " + settled + "/" + total
-                            + " ready (" + Percent(fraction) + " of the rest)");
-                        nextNotice += 5f;
-                    }
-                    yield return null;
-                }
-                FastInitPlugin.Log.LogInfo("shared dependency bundles ready after " + (int)((Time.realtimeSinceStartup - start) * 1000) + " ms");
-            }
-            finally { _entryWaiting = false; }
-        }
-
-        // Synchronous fallback entry path: waits for any active shared conversion batch
-        // before joining in-flight async loads or synchronously loading remaining files.
-        internal static void EnsureAllReadySync()
-        {
-            if (AllReady) return;
-            InfoBundleOptimizationBatch conversion = _conversionBatch;
-            if (conversion != null && !conversion.Done) conversion.WaitUntilDone();
-            for (int i = 0; i < _scheduledFiles.Count; i++)
-                EnsureSingleSync(_scheduledFiles[i].Name, _scheduledFiles[i].FullName);
-            if (_mode == Mode.Observe && _loaderDir != null && ReadDepState() != 0)
-            {
-                for (int i = 0; i < _names.Count; i++)
-                    EnsureSingleSync(_names[i], Path.Combine(_loaderDir, _names[i]));
-            }
-        }
-
-        private static void EnsureSingleSync(string name, string path)
-        {
-            if (IsResident(name) || _settled.Contains(name)) return;
-            AssetBundle bundle = null;
-            AssetBundleCreateRequest request;
-            string extPath;
-            if (_takeoverLoads.TryGetValue(name, out request)
-                || DuplicateCommonDialog.TryGetPendingLoad(name, out request, out extPath))
-            {
-                try { bundle = request.assetBundle; }
-                catch (Exception e) { FastInitPlugin.Log.LogWarning("sync join for shared bundle failed [" + name + "]: " + e.Message); }
-            }
-            if (bundle == null && !IsResident(name))
-            {
-                try { bundle = AssetBundle.LoadFromFile(path); }
-                catch (Exception e) { FastInitPlugin.Log.LogWarning("sync load for shared bundle failed [" + name + "]: " + e.Message); }
-            }
-            if (bundle != null)
-            {
-                _failedFiles.Remove(name);
-                DuplicateCommonDialog.RecordLoaded(name, path);
-            }
-            else if (!IsResident(name))
-            {
-                _failedFiles[name] = path;
-            }
-            MarkSettled(name);
-        }
-
-        private static void BoostActiveLoads()
-        {
-            foreach (AssetBundleCreateRequest request in _takeoverLoads.Values)
-                if (request != null && !request.isDone) request.priority = 100;
-            if (_mode == Mode.Observe)
-            {
-                for (int i = 0; i < _names.Count; i++)
-                {
-                    AssetBundleCreateRequest extRequest;
-                    string extPath;
-                    if (DuplicateCommonDialog.TryGetPendingLoad(_names[i], out extRequest, out extPath)
-                        && extRequest != null && !extRequest.isDone)
-                        extRequest.priority = 100;
-                }
-            }
-        }
-
-        private static float ReadOverallProgress(out int settled, out int total)
-        {
-            int observeTotal = (_mode == Mode.Observe && _names.Count > 0 && ReadDepState() != 0) ? _names.Count : 0;
-            int observeSettled = observeTotal > 0 ? ResidentCount() : 0;
-            total = _expectedCount + observeTotal;
-            settled = _settled.Count + observeSettled;
-            if (settled > total) settled = total;
-
-            int remaining = total - settled;
-            if (remaining <= 0) return 1f;
-
-            float work = 0f;
-            InfoBundleOptimizationBatch conversion = _conversionBatch;
-            if (conversion != null && !conversion.Done)
-                work += Math.Max(0f, conversion.OverallWorkUnits - conversion.Completed) * 0.95f;
-            foreach (AssetBundleCreateRequest request in _takeoverLoads.Values)
-                if (request != null && !request.isDone) work += request.progress;
-            if (observeTotal > 0)
-            {
-                for (int i = 0; i < _names.Count; i++)
-                {
-                    AssetBundleCreateRequest extRequest;
-                    string extPath;
-                    if (DuplicateCommonDialog.TryGetPendingLoad(_names[i], out extRequest, out extPath)
-                        && extRequest != null && !extRequest.isDone)
-                        work += extRequest.progress;
-                }
-            }
-            float fraction = work / remaining;
-            return fraction < 0f ? 0f : (fraction > 0.99f ? 0.99f : fraction);
-        }
-
         private static int ObservePendingCount()
         {
             if (_mode != Mode.Observe || _names.Count == 0 || ReadDepState() == 0) return 0;
             int pending = _names.Count - ResidentCount();
             return pending > 0 ? pending : 0;
-        }
-
-        private static string Percent(float fraction)
-        {
-            return (int)(fraction * 100f) + "%";
         }
 
         internal static int ResidentCount()
@@ -823,11 +612,6 @@ namespace DIYLevelFastInit
         internal static bool IsWLoaderInstalled
         {
             get { return _mode != Mode.Off || !string.IsNullOrEmpty(ResolveLoadedLoaderDir()); }
-        }
-
-        internal static string LastWaitEndReason
-        {
-            get { return _lastWaitEndReason; }
         }
 
         internal static bool IsBundleFailed(string name)

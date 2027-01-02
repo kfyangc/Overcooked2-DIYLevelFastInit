@@ -80,20 +80,7 @@ namespace DIYLevelFastInit
 
     enum TextKey { HudCommonOptimizing, HudCommonOptimizingFile }
     static class I18n { public static string Format(params object[] args) => ""; }
-    static class ThumbnailCache { public static void Invalidate() { } }
-    static class LevelCatalogCache { public static void FlushIndex() { } }
-    static class FastFileStamp { public const byte KindFastBundle = 1; }
     namespace BundleCodecs { static class UnityFsRepacker { public static bool NeedsConversion(string path) => false; } }
-    class CatalogIndexStore
-    {
-        public static CatalogIndexStore Default { get; } = new();
-        public bool IsDirty => false;
-        public void EnsureLoaded(out string warning) => throw new NotSupportedException();
-        public void UpsertFastFile(params object[] args) => throw new NotSupportedException();
-        public bool TryGetFastFile(string dir, string name, long length, long modified, out byte kind)
-            => throw new NotSupportedException();
-    }
-
     static class InfoBundleOptimizer { public enum Result { Replaced } }
     class InfoBundleOptimizationBatch
     {

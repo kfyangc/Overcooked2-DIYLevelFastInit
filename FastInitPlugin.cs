@@ -1,179 +1,279 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
+using System.IO;
+using System.Threading;
 using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Logging;
 using HarmonyLib;
 using OC2DIYLevel;
+using OC2DIYLevel.LevelSetBundles;
+using OC2DIYLevel.Networking;
 using UnityEngine;
+using DiyManager = OC2DIYLevel.LevelSetBundles.DIYLevelAssetBundleManager;
 
 namespace DIYLevelFastInit
 {
-    /// <summary>
-    /// Keeps a lightweight DIY level catalog, loading info resources and building
-    /// configurations only for the selected level. Retains async discovery and hot sync.
-    /// </summary>
+    /// <summary>Keep profile completion independent of native DIY catalog readiness.</summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInProcess("Overcooked2.exe")]
     [BepInDependency("dev.gua.overcooked.diylevel")]
-    [BepInDependency(PluginConflictDialog.LegacyGuid, BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency(PluginConflictDialog.StandaloneBlockerGuid, BepInDependency.DependencyFlags.SoftDependency)]
-    public partial class FastInitPlugin : BaseUnityPlugin
+    [BepInDependency("yang.oc2.diylevel.fastinit", BepInDependency.DependencyFlags.SoftDependency)]
+    public sealed class FastInitPlugin : BaseUnityPlugin
     {
         public const string PluginGuid = "oc2.diylevel.fastinit";
         public const string PluginName = "DIYLevel 快速载入 / DIYLevel 启动速度优化 / DIYLevel FastInit";
         public const string PluginVersion = "1.10.3";
-
         internal static ManualLogSource Log;
-
-        private static bool _started;
-        private bool _patchesReady;
-
-        private static readonly FieldInfo FiCommonBundle = AccessTools.Field(typeof(DIYLevelAssetBundleManager), "commonBundle");
-        private static readonly FieldInfo FiCover = AccessTools.Field(typeof(DIYLevelAssetBundleManager), "diyLevelCover");
-        private static readonly FieldInfo FiSessionPrefab = AccessTools.Field(typeof(DIYLevelAssetBundleManager), "diyLevelGameSessionPrefab");
-        internal static readonly FieldInfo FiConfigSo = AccessTools.Field(typeof(DIYLevelAssetBundleManager), "configTemplateSO");
-        private static readonly FieldInfo FiInstance = AccessTools.Field(typeof(DIYLevelAssetBundleManager), "Instance");
-        private static readonly FieldInfo FiSetMenu = AccessTools.Field(typeof(DIYLevelEntryUI), "levelSetSelectionMenu");
-        private static readonly MethodInfo MiAddSetButton = AccessTools.Method(typeof(DIYLevelEntryUI), "AddLevelSetButton");
-
-        private static int _builtCount;
-
-        internal static bool Loading;
-        internal static bool Syncing;
-        internal static bool QuietDirectoryRefresh;
-        internal static int TotalSets;
-
-        internal static FastInitPlugin Instance;
-
-        internal static readonly Dictionary<string, SetSnapshot> Snapshots =
-            new Dictionary<string, SetSnapshot>(StringComparer.OrdinalIgnoreCase);
-
-        private static GUIStyle _progressStyle;
-        internal static bool InfoFilesPreparing;
-        // Directory of the set whose startup conversion batch is running; null between
-        // batches. Refresh batches span several changed sets and keep the global gate.
-        internal static string PreparingSetDirectory;
-        internal static bool OptimizeInfoFilesOnStartup = true;
-        private static InfoBundleOptimizationBatch _infoOptimization;
-        internal static string InfoOptimizationProgress;
-        // realtimeSinceStartup when the active conversion batch started; the corner
-        // label debounces on it so quick per-set checks don't flicker.
-        internal static float InfoOptimizationStartedRealtime;
-        // Files completed before the active batch / files in the whole progress scope.
-        // Startup accumulates across per-set batches; a refresh resets both per batch.
-        internal static int InfoOptimizationDone;
-        internal static int InfoOptimizationTotal;
-        // Web loader shared dependency takeover (WLoaderInterop).
-        internal static bool TakeOverWLoaderBundles = true;
-        private static CatalogMetadataRequest _catalogRead;
-        private LevelDirectoryPoller _directoryPoller;
-        private LevelDirectorySnapshot _notifiedDirectory;
-        private LevelDirectorySnapshot _observedDirectory;
-        private bool _directoryChanged, _directoryScanFailed, _scanWarningShown, _destroying, _refreshRetry;
-        private float _nextAutomaticSync;
-        private ResourceFailures.ResourceFailureBlocker _resourceFailureBlocker;
-        private PluginConflictDialog _legacyConflict;
-        // Standalone blocker present: FastInit core keeps running, only the integrated
-        // failure hooks stay disabled while the uninstall dialog is pending.
-        private PluginConflictDialog _blockerConflict;
-        internal static StartupCatalogScan _startupScan;
-        internal static CatalogMetadataPool _catalogPool;
-        // Convert LZMA-compressed shared common* / commonW* bundles to 128 KiB LZ4HC
-        // in place before loading them so Unity reads only referenced chunks on demand.
-        internal static bool OptimizeSharedCommonBundlesOnStartup = true;
-        private static Font _progressOsFont;
-        private static SupportedLanguages? _progressFontLanguage;
+        internal static bool TakeOverWLoaderBundles, OptimizeSharedCommonBundlesOnStartup;
+        internal static bool Ready, Requested, Initializing;
+        internal static BundlePlan Plan;
+        private Harmony hooks;
+        private string root, levels, warning;
+        private bool busy, stopped, refresh;
+        private float nextCheck;
+        private InfoBundleOptimizationBatch batch;
+        private LevelDirectoryPoller poller;
+        private LevelDirectorySnapshot snapshot;
 
         private void Awake()
         {
             Log = Logger;
-            _legacyConflict = PluginConflictDialog.DetectLegacyFastInit();
-            if (_legacyConflict != null) return;
-            Instance = this;
-            MethodInfo original = AccessTools.Method(typeof(DIYLevelAssetBundleManager), "Initialize");
-            if (original == null)
+            if (Chainloader.PluginInfos.ContainsKey("yang.oc2.diylevel.fastinit"))
             {
-                ResourceFailures.BackgroundHelp.Later(TextKey.HelpOff);
-                Log.LogError("DIYLevelAssetBundleManager.Initialize not found; FastInit inactive (original behavior kept).");
+                Log.LogError("Remove the legacy FastInit plugin before using this build.");
                 return;
             }
-            Harmony harmony = new Harmony(PluginGuid);
+            if (Chainloader.PluginInfos["dev.gua.overcooked.diylevel"].Metadata.Version < new Version(0, 12, 0))
+            {
+                Log.LogWarning("FastInit requires OC2DIYLevel 0.12.0 or later.");
+                return;
+            }
             try
             {
-                LevelConfigFactory.Validate();
-                harmony.Patch(original, prefix: new HarmonyMethod(typeof(FastInitPlugin), nameof(InitializePrefix)));
-                // The original builds the level-set button list only when the menu is first
-                // created (if (menu != null) return), so sets that finish loading later never
-                // show up; re-sync the buttons after every AddUI call.
-                MethodInfo addUi = AccessTools.Method(typeof(DIYLevelEntryUI), "AddUI");
-                if (addUi != null && FiSetMenu != null && MiAddSetButton != null)
-                {
-                    harmony.Patch(addUi, postfix: new HarmonyMethod(typeof(FastInitPlugin), nameof(HealLevelSetButtons)));
-                }
-                else
-                {
-                    Log.LogWarning("AddUI heal patch not applied (member missing): menu may need re-entry to show late-loaded sets");
-                }
-                harmony.Patch(AccessTools.Method(typeof(DIYLevelAssetBundleManager), "SetupSceneDirectoryData"),
-                    prefix: new HarmonyMethod(typeof(FastInitPlugin), nameof(SetupDirectoryPrefix)));
-                OnDemandResources.Install(harmony);
-                DuplicateCommonDialog.Install(harmony);
-                DirtyPlateStackDestroyFix.Install(harmony);
-                WashingStationCountEvents.Install(harmony);
-                Log.LogInfo("dirty stack destruction and sink count events ready: host count preserved; original serializers unchanged.");
-                _patchesReady = true;
-                ResourceFailures.BackgroundHelp.WatchConnection(true);
-                ConfigureBundleCache();
+                TakeOverWLoaderBundles = Config.Bind("Loading", "TakeOverWLoaderSharedBundles", true, "Schedule WLoader shared bundles.").Value;
+                OptimizeSharedCommonBundlesOnStartup = Config.Bind("Loading", "OptimizeSharedCommonBundlesOnStartup", true, "Repack shared LZMA bundles.").Value;
+                int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Conversion budget in MiB.").Value;
+                InfoBundleOptimizationBatch.MemoryBudgetBytes = Math.Max(16, Math.Min(2048, budget)) * 1048576L;
+                hooks = new Harmony(PluginGuid);
+                NativeLoading.Install(hooks);
+                DuplicateCommonDialog.Install(hooks);
+                DirtyPlateStackDestroyFix.Install(hooks);
+                WashingStationCountEvents.Install(hooks);
                 WLoaderInterop.TryInstall();
-                _blockerConflict = PluginConflictDialog.DetectStandaloneBlocker();
-                if (_blockerConflict == null)
-                    _resourceFailureBlocker = ResourceFailures.ResourceFailureBlocker.Create();
-                Log.LogInfo("DIYLevel FastInit ready: lightweight catalog, on-demand level resources.");
             }
-            catch (Exception e)
+            catch (Exception error)
             {
-                harmony.UnpatchSelf();
-                // Without the loading pipeline nobody loads the suppressed bundles.
-                WLoaderInterop.Release("FastInit hooks could not be installed");
-                ResourceFailures.BackgroundHelp.Later(TextKey.HelpOff);
-                Log.LogError("FastInit hooks could not be installed; original DIY loader retained: " + e);
+                Log.LogError(error);
+                OnDestroy();
             }
         }
 
         private void Start()
         {
-            if (!_patchesReady) return;
-            try { OnDemandResources.InstallPreviewHooks(new Harmony(PluginGuid)); }
-            catch (Exception e) { Log.LogWarning("thumbnail adapter unavailable: " + e); }
+            if (hooks != null) NativeLoading.ConnectBrowser(hooks);
+        }
+
+        private static bool Frontend()
+        {
+            return LevelSetLoader.Current == null && DiyManager.selectedLevelSet == null && DiyManager.sessionLevelSet == null
+                && DIYLevelCommunication.levelSetCheck == null && GameObject.Find("/Frontend/FrontendParent/FrontendRootMenu") != null;
+        }
+
+        private void Update()
+        {
+            if (hooks == null || busy || stopped || !Requested) return;
+            if (Ready)
+            {
+                if (Time.unscaledTime < nextCheck) return;
+                nextCheck = Time.unscaledTime + 1;
+                if (!Frontend()) return;
+                if (warning == null) warning = DuplicateCommonDialog.TakeWarning();
+                if (warning != null && T17DialogBoxManager.Instance != null)
+                {
+                    OC2DIYLevel.UIUtils.ShowWarningDialog(warning);
+                    warning = null;
+                }
+                LevelDirectorySnapshot next;
+                string error;
+                if (poller == null && Directory.Exists(levels)) poller = new LevelDirectoryPoller(levels);
+                if (poller == null || !poller.TryTake(out next, out error)) return;
+                if (error != null) { Log.LogWarning(error); return; }
+                if (next.SameAs(snapshot)) return;
+                refresh = true;
+            }
+            busy = true;
+            Ready = false;
+            StartCoroutine(Guard(Prepare()));
+        }
+
+        private IEnumerator Guard(IEnumerator work)
+        {
+            var stack = new Stack<IEnumerator>();
+            stack.Push(work);
+            try
+            {
+                while (stack.Count != 0)
+                {
+                    var step = stack.Peek();
+                    bool more;
+                    try { more = step.MoveNext(); }
+                    catch (Exception e)
+                    {
+                        Log.LogError("DIY preparation failed: " + e);
+                        stopped = true;
+                        yield break;
+                    }
+                    if (!more) { stack.Pop(); continue; }
+                    var nested = step.Current as IEnumerator;
+                    if (nested != null) stack.Push(nested);
+                    else yield return step.Current;
+                }
+            }
+            finally
+            {
+                while (stack.Count != 0) (stack.Pop() as IDisposable)?.Dispose();
+                busy = false;
+            }
+        }
+
+        private IEnumerator Prepare()
+        {
+            root = Path.GetDirectoryName(typeof(DiyManager).Assembly.Location);
+            levels = Path.Combine(root, "levels");
+            if (!refresh)
+            {
+                yield return WLoaderInterop.LoadSharedBundles(root);
+            }
+
+            var plan = new BundlePlan();
+            yield return Background(() =>
+            {
+                if (Directory.Exists(levels)) snapshot = LevelDirectorySnapshot.Read(levels);
+                plan.Discover(levels);
+            });
+            var prepared = new InfoBundleOptimizationBatch.PreparedFile[0];
+            if (plan.Files.Count > 0)
+            {
+                using (batch = new InfoBundleOptimizationBatch(plan.Files.ToArray()))
+                {
+                    batch.Start();
+                    while (!batch.Done) yield return null;
+                    batch.Drain(m => Log.LogInfo(m), m => Log.LogDebug(m));
+                    string path;
+                    InfoBundleOptimizer.Result result;
+                    while (batch.TryDequeueSettled(out path, out result)) plan.Settle(path, result);
+                    prepared = batch.PreparedFiles;
+                }
+                batch = null;
+            }
+            var failedShared = WLoaderInterop.GetFailedBundleNames();
+            int count;
+            var shared = WLoaderInterop.GetKnownSharedBundlePaths(root, out count);
+            yield return Background(() =>
+            {
+                plan.Finish();
+                foreach (var file in shared)
+                    if (failedShared.Exists(n => string.Equals(n, Path.GetFileName(file), StringComparison.OrdinalIgnoreCase)))
+                        Index(plan, file, true);
+                foreach (var file in plan.Files)
+                    Index(plan, file, plan.Failures.ContainsKey(Path.GetDirectoryName(file)));
+                if (snapshot != null)
+                {
+                    foreach (var file in prepared) snapshot.UpdateBundle(file.Path, file.Length, file.Modified);
+                    var current = LevelDirectorySnapshot.Read(levels);
+                    foreach (var dir in plan.Allowed())
+                    {
+                        SetSnapshot before, after;
+                        if (!snapshot.Sets.TryGetValue(dir, out before) || !current.Sets.TryGetValue(dir, out after)
+                            || !LevelDirectorySnapshot.SameSet(before, after))
+                            plan.Failures[dir] = "Changed during preparation";
+                    }
+                }
+                plan.Graph.Propagate(plan.Failures);
+            });
+            Plan = plan;
+            LevelSetCatalog catalog;
+            if (!refresh)
+            {
+                Initializing = true;
+                try { DiyManager.Initialize(); }
+                finally { Initializing = false; }
+                if (DiyManager.Instance == null) throw new IOException("DIYLevel common unavailable");
+                catalog = (LevelSetCatalog)AccessTools.Field(typeof(DiyManager), "catalog").GetValue(null);
+            }
+            else
+            {
+                catalog = new LevelSetCatalog();
+                catalog.Scan(levels);
+            }
+            if (!catalog.Ready) yield return catalog.Generate(delegate { });
+            else catalog.ShowWarnings();
+            if (!catalog.Ready) throw new IOException("Catalog not ready");
+            if (refresh)
+            {
+                var live = (LevelSetCatalog)AccessTools.Field(typeof(DiyManager), "catalog").GetValue(null);
+                live.Entries.Clear();
+                live.Entries.AddRange(catalog.Entries);
+            }
+            Ready = true;
+            Log.LogInfo("DIY sets ready: " + catalog.Entries.Count + ", excluded: " + plan.Failures.Count);
+            if (plan.Failures.Count != 0 || failedShared.Count != 0)
+            {
+                var names = new List<string>(failedShared);
+                foreach (var failed in plan.Failures)
+                {
+                    names.Add(Path.GetFileName(failed.Key));
+                    Log.LogError("Excluded " + failed.Key + ": " + failed.Value);
+                }
+                warning = I18n.Get(TextKey.HelpRead) + "\n" + string.Join(", ", names.ToArray()) + "\n" + I18n.Get(TextKey.HelpReadFix);
+            }
+            if (Directory.Exists(levels))
+            {
+                if (poller == null) poller = new LevelDirectoryPoller(levels);
+                else poller.Rescan();
+            }
+            try { if (Frontend()) NativeLoading.RefreshMenu(); }
+            catch (Exception e) { Log.LogWarning("Deferred DIY menu refresh: " + e); }
+        }
+
+        private static void Index(BundlePlan plan, string file, bool missing)
+        {
+            try { plan.Graph.Index(file, missing); }
+            catch (Exception e) { Log.LogWarning("CAB index skipped " + file + ": " + e.Message); }
+        }
+
+        private static IEnumerator Background(Action action)
+        {
+            Exception error = null;
+            var thread = new Thread(new ThreadStart(delegate
+            {
+                try { action(); }
+                catch (Exception e) { error = e; }
+            })) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal };
+            thread.Start();
+            while (!thread.Join(0)) yield return null;
+            if (error != null) throw error;
+        }
+
+        private void OnGUI()
+        {
+            if (!busy && !stopped) return;
+            string message = stopped ? I18n.Get(TextKey.HelpRead) : WLoaderInterop.OptimizationProgress ??
+                (batch == null ? I18n.Get(TextKey.HudLevelsRefreshing) : I18n.Format(TextKey.HudInfoChecking, batch.Completed, batch.Total));
+            GUI.Box(new Rect(Screen.width - 430, 12, 420, 32), message);
         }
 
         private void OnDestroy()
         {
-            DisposeProgressFont();
-            if (_legacyConflict != null) return;
-            _destroying = true;
-            if (_patchesReady)
-            {
-                ResourceFailures.BackgroundHelp.WatchConnection(false);
-                WashingStationCountEvents.Uninstall();
-                DirtyPlateStackDestroyFix.Uninstall();
-            }
-            if (_directoryPoller != null) _directoryPoller.Dispose();
-            if (_resourceFailureBlocker != null) _resourceFailureBlocker.Dispose();
-            if (_infoOptimization != null) _infoOptimization.Dispose();
+            if (hooks == null) return;
+            poller?.Dispose();
+            batch?.Dispose();
             WLoaderInterop.Shutdown();
-            if (_catalogRead != null) _catalogRead.Dispose();
-            if (_catalogPool != null) _catalogPool.Dispose();
-            if (_startupScan != null) _startupScan.Dispose();
-            OnDemandResources.ShutdownPreviews();
-            OnDemandResources.ResetSaveSelection();
-            ClientLoadGate.Cancel("plugin shutdown");
-            OnDemandResources.CancelServerPreparation("plugin shutdown");
-            OnDemandResources.RestoreEntryPriority("plugin shutdown");
-            ResourceFailures.BackgroundHelp.Reset();
-            DuplicateCommonDialog.ResetForShutdown();
-            BundleFileCache.Shutdown();
+            WLoaderInterop.Release("shutdown");
+            hooks.UnpatchSelf();
+            hooks = null;
         }
     }
 }

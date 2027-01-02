@@ -223,7 +223,7 @@ namespace DIYLevelFastInit
                 Log("level bundle optimization" + (_cancelled ? " cancelled" : " complete")
                     + ": " + _replaced + " replaced, " + _ready + " already HC, " + _fast + " fast (raw/LZ4) kept, "
                     + _skipped + " skipped, " + _failed + " failed (" + _completed + "/"
-                    + _paths.Length + ", " + StartupTimings.Ms(timer.Elapsed.TotalMilliseconds) + " ms)");
+                    + _paths.Length + ", " + timer.ElapsedMilliseconds + " ms)");
                 lock (_sync)
                 {
                     _done = true;
@@ -275,7 +275,7 @@ namespace DIYLevelFastInit
                     || result == InfoBundleOptimizer.Result.FastLayout))
                     lock (_sync) _prepared.Add(new PreparedFile { Path = path, Length = preparedLength, Modified = preparedModified });
                 string timingLine = "level bundle preparation timing [" + Path.GetFileName(path) + "]: "
-                    + StartupTimings.Ms(timer.Elapsed.TotalMilliseconds) + " ms, result=" + result;
+                    + timer.ElapsedMilliseconds + " ms, result=" + result;
                 if (result == InfoBundleOptimizer.Result.Replaced || result == InfoBundleOptimizer.Result.Failed)
                     Log(timingLine);
                 else

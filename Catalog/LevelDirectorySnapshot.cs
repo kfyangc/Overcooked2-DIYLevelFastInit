@@ -5,6 +5,14 @@ using System.IO;
 namespace DIYLevelFastInit
 {
     /// <summary>Compares shallow level-directory metadata without opening bundle payloads.</summary>
+    internal sealed class SetSnapshot
+    {
+        public string InfoFileName, DirectoryName;
+        public DateTime InfoMtimeUtc;
+        public long InfoLength;
+        public LevelDirectorySnapshot.FileStamp[] Files;
+    }
+
     internal sealed class LevelDirectorySnapshot
     {
         internal sealed class FileStamp
@@ -26,13 +34,18 @@ namespace DIYLevelFastInit
         {
             DirectoryInfo[] directories = new DirectoryInfo(path).GetDirectories();
             Dictionary<string, SetSnapshot> sets = new Dictionary<string, SetSnapshot>(StringComparer.OrdinalIgnoreCase);
-            foreach (DirectoryInfo directory in directories) sets.Add(directory.FullName, ReadSet(directory, null));
+            foreach (DirectoryInfo directory in directories)
+            {
+                try { sets.Add(directory.FullName, ReadSet(directory, null)); }
+                catch (Exception) { sets.Add(directory.FullName, null); }
+            }
             return new LevelDirectorySnapshot(directories, sets);
         }
 
         internal static SetSnapshot ReadSet(DirectoryInfo directory, string selectedInfo)
         {
-            FileInfo[] files = directory.GetFiles();
+            FileInfo[] files = Array.FindAll(directory.GetFiles(), file =>
+                !string.Equals(file.Name, "metadata.json", StringComparison.OrdinalIgnoreCase));
             FileStamp[] stamps = new FileStamp[files.Length];
             SetSnapshot result = new SetSnapshot { DirectoryName = directory.Name };
             for (int i = 0; i < files.Length; i++)
@@ -53,22 +66,23 @@ namespace DIYLevelFastInit
             return result;
         }
 
-        // Check only an unlisted folder, never the regular poll or a valid map's contents.
-        internal static bool LooksLikeMap(DirectoryInfo dir, SetSnapshot snapshot)
+        internal void UpdateBundle(string path, long length, long modified)
         {
-            if (snapshot == null || snapshot.Files == null) return false;
-            if (snapshot.InfoFileName != null) return true;
-            foreach (FileStamp file in snapshot.Files)
-                if (file.Name.StartsWith("s_", StringComparison.OrdinalIgnoreCase)
-                    || file.Name.Equals("requires.txt", StringComparison.OrdinalIgnoreCase)
-                    || file.Name.Equals("custom_recipes", StringComparison.OrdinalIgnoreCase)) return true;
-            try
+            SetSnapshot set;
+            if (!Sets.TryGetValue(Path.GetDirectoryName(path), out set) || set == null) return;
+            string name = Path.GetFileName(path);
+            foreach (var stamp in set.Files)
             {
-                foreach (DirectoryInfo child in dir.GetDirectories())
-                    if ((child.Attributes & FileAttributes.ReparsePoint) == 0 && child.GetFiles("info*").Length > 0) return true;
+                if (stamp.Name != name) continue;
+                stamp.Length = length;
+                stamp.Modified = modified;
+                if (set.InfoFileName == name)
+                {
+                    set.InfoLength = length;
+                    set.InfoMtimeUtc = new DateTime(modified, DateTimeKind.Utc);
+                }
+                break;
             }
-            catch (Exception) { }
-            return false;
         }
 
         internal bool SameAs(LevelDirectorySnapshot other)
@@ -88,24 +102,10 @@ namespace DIYLevelFastInit
                 && first.InfoMtimeUtc == second.InfoMtimeUtc;
         }
 
-        internal bool SameEntriesAs(LevelDirectorySnapshot other)
-        {
-            if (other == null || Sets.Count != other.Sets.Count) return false;
-            foreach (KeyValuePair<string, SetSnapshot> pair in Sets)
-            {
-                SetSnapshot previous;
-                if (!other.Sets.TryGetValue(pair.Key, out previous)) return false;
-                SetSnapshot current = pair.Value;
-                if (current.DirectoryName != previous.DirectoryName || current.Files == null || previous.Files == null
-                    || current.Files.Length != previous.Files.Length) return false;
-                for (int i = 0; i < current.Files.Length; i++)
-                    if (current.Files[i].Name != previous.Files[i].Name) return false;
-            }
-            return true;
-        }
 
         internal static bool SameSet(SetSnapshot first, SetSnapshot second)
         {
+            if (ReferenceEquals(first, second)) return true;
             if (first == null || second == null || first.DirectoryName != second.DirectoryName || !SameInfo(first, second)
                 || first.Files == null || second.Files == null || first.Files.Length != second.Files.Length) return false;
             for (int i = 0; i < first.Files.Length; i++)

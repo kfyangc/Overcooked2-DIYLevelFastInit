@@ -8,18 +8,9 @@ using System.Threading;
 using DIYLevelFastInit;
 using DIYLevelFastInit.BundleCodecs;
 
-namespace DIYLevelFastInit
-{
-    // Logging is not part of codec/optimizer behavior under test.
-    internal static class StartupTimings
-    {
-        internal static string Ms(double value) { return value.ToString("F1", System.Globalization.CultureInfo.InvariantCulture); }
-    }
-}
-
 namespace CacheProbe
 {
-    internal static class Entry
+    internal static partial class Entry
     {
         private const long MiB = 1024 * 1024;
         private static string _root;
@@ -54,7 +45,7 @@ namespace CacheProbe
         }
 
         // UnityFS v6 with one storage block and a single synthetic node. No game data.
-        private static string Bundle(string directory, string name, byte[] packed, int plainLength, int compression)
+        private static string Bundle(string directory, string name, byte[] packed, int plainLength, int compression, string node = "payload")
         {
             string parent = Path.Combine(_root, directory);
             Directory.CreateDirectory(parent);
@@ -66,7 +57,7 @@ namespace CacheProbe
                 U32(table, 1);
                 U32(table, plainLength); U32(table, packed.Length); U16(table, compression);
                 U32(table, 1);
-                U64(table, 0); U64(table, plainLength); U32(table, 0); Text(table, "payload");
+                U64(table, 0); U64(table, plainLength); U32(table, node == "payload" ? 0 : 4); Text(table, node);
                 metadata = table.ToArray();
             }
             using (FileStream output = File.Create(path))
@@ -283,14 +274,16 @@ namespace CacheProbe
             Check(Same(original, Hash(constrained)), "stale-plan rejection changed original");
         }
 
-        public static int Main()
+        public static int Main(string[] args)
         {
             _checks = 0;
+            if (args.Length == 2 && args[0] == "--audit") return Audit(args[1]);
             _root = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle-fixtures-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_root);
             try
             {
                 CodecRoundTrip();
+                Isolation();
                 FastLayoutAndIdempotence();
                 FailedVerificationRollsBack();
                 FailedRecoveryIsReportedOnce();
