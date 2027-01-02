@@ -25,7 +25,6 @@ namespace UnityEngine
     static class Time { public static float realtimeSinceStartup => 0; }
     class AssetBundleCreateRequest
     {
-        public int priority;
         public bool isDone => true;
         public float progress => 1;
         public AssetBundle assetBundle;

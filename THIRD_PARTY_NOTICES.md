@@ -1,6 +1,8 @@
 # Third-party notices
 
-## ResourceReadFailureBlocker
+## ResourceReadFailureBlocker (historical integration)
+
+The native catalog branch has removed the standalone blocker integration. The following attribution covers the earlier implementation and retained localized wording.
 
 `ResourceFailures/BlockerLog.cs`, `BlockerPatches.cs`, `BlockerRuntime.cs`,
 `FailureDialogLayout.cs`, `FailureGate.cs` and `PreparationFailureNotice.cs`

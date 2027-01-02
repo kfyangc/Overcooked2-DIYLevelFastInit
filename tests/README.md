@@ -1,46 +1,11 @@
-# FastInit regression tests
+# Offline regression tests
 
-Run all standalone regression projects from the repository root with the
-.NET 10 SDK or a newer compatible SDK:
+Run `./tests/run-tests.ps1` with the .NET 10 SDK. The synthetic fixtures stay in the test output directory. The runner never starts the game.
 
-```powershell
-./tests/run-tests.ps1
-```
+- BundleOptimization checks codec round trips, replacement recovery, memory scheduling, cached-set failures, incomplete results, dependency propagation and retry order.
+- DirectoryPolling checks metadata changes, generated metadata exclusion, conversion stamps, cancellation and missing roots.
+- WLoader exercises dormant and active loader states with stubbed Unity calls.
 
-To run an individual regression:
+Use `./tests/check-native.ps1 -GameDir "<game directory>"` for read-only inspection of the installed native DLL using Mono.Cecil. It checks hook names, fields and IL replacement sites.
 
-```powershell
-dotnet run --project tests/DirectoryPollingRegression.csproj -c Release
-```
-
-Each `*Regression.csproj` is an executable with explicit compile inputs and
-no external test-framework packages. Independent intermediates and binaries
-live under `tests/obj/` and `tests/bin/`.
-
-## Coverage
-
-| Suite | Behavior covered |
-|---|---|
-| WLoader | Shared bundle takeover with a dormant web loader and no web markers. Append `-- --active` to the individual run command to check the active loader in a fresh process. |
-| BundleOptimization | UnityFS classification, LZMA-to-LZ4HC conversion, independent decoded hash, parallel encoding, cancellation/corruption, budget limits, atomic replacement, rollback after failed verification, unverified recovery notification, idempotent checks, work-directory cleanup |
-| CatalogIdentity | Stable and versioned level-set IDs during extraction and cache reload, plus legacy metadata invalidation with bundle stamp retention |
-| CatalogRefresh | Refresh scheduling, menu/transition guards, retry after failure, concurrent changes, automatic reload, manual refresh hints and nested extraction |
-| DirectoryPolling | Filesystem snapshots, UTC stamps, rename/removal, locked files, background polling, shutdown and recovery |
-| I18n | All 12 game languages × every `TextKey` non-empty, placeholder consistency, UTF-8 BOM, dynamic language fallback, player advice, map-specific evidence, delayed clipboard write and readback, dialog actions, deduplication and recovery warning priority |
-| LevelAssetIndex | Address matching, ambiguity, separators, Unicode and invariant case |
-| LevelInfoLoader | Selected asset request/fallback, request coalescing, cancellation, synchronous/asynchronous coordination |
-| LoadingSettings | Four hidden loading keys, settings panel metadata, defaults, overrides, ignored legacy settings and memory budget bounds |
-| NetworkTransitions | Request ownership, queueing, reconnects, handoff and save-view cancellation |
-| SaveSelection | Repeated requests, event-system tokens, confirmation, cleanup, ownership and cancellation |
-
-Each project compiles the relevant **current production source files directly**,
-rather than relying on a stale plugin binary or a copied implementation. Suites
-that need different game-facing boundary fakes are separate projects so their
-Unity/Harmony/API stand-ins do not collide. Native Unity behavior, Mono-specific
-behavior, actual Steam sessions and a deployed plug-in are not exercised here.
-The tests never start Overcooked! 2 and never write to its installation.
-
-Synthetic fixtures are generated in test build output. The tiny LZMA fixture is
-a Base64-encoded independently compressed, deterministic byte pattern; see its
-[fixture notes](BundleOptimization/Fixtures/README.md). Git tracks test code and
-small reusable fixtures; build output and test results are ignored.
+Use `dotnet run --project tests/BundleOptimizationRegression.csproj -c Release -- --audit "<levels directory>"` to inspect signatures, compression and CAB metadata without conversion. This audit counts convertible LZMA files as eligible. It does not test replacement permissions or Unity loading.
