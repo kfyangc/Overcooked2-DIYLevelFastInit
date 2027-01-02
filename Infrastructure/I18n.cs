@@ -15,6 +15,7 @@ namespace DIYLevelFastInit
         HelpRead,
         HelpReadFix,
         HelpLoading,
+        OpenLogFolder,
         Count
     }
     /// <summary>
@@ -134,6 +135,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Still loading. No need to click again.";
+            t[(int)TextKey.OpenLogFolder] = "Open log folder";
             return t;
         }
 
@@ -156,6 +158,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "还在加载，不用重复点击。";
+            t[(int)TextKey.OpenLogFolder] = "打开日志目录";
             return t;
         }
 
@@ -178,6 +181,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "還在載入，不用重複點擊。";
+            t[(int)TextKey.OpenLogFolder] = "開啟記錄檔資料夾";
             return t;
         }
 
@@ -200,6 +204,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "読み込み中です。連打は不要です。";
+            t[(int)TextKey.OpenLogFolder] = "ログフォルダーを開く";
             return t;
         }
 
@@ -222,6 +227,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "로딩 중입니다. 다시 누르지 마세요.";
+            t[(int)TextKey.OpenLogFolder] = "로그 폴더 열기";
             return t;
         }
 
@@ -244,6 +250,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Chargement en cours. Inutile de recliquer.";
+            t[(int)TextKey.OpenLogFolder] = "Ouvrir le dossier des journaux";
             return t;
         }
 
@@ -266,6 +273,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Caricamento in corso. Non occorre premere di nuovo.";
+            t[(int)TextKey.OpenLogFolder] = "Apri cartella dei log";
             return t;
         }
 
@@ -288,6 +296,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Lädt noch. Nicht erneut drücken.";
+            t[(int)TextKey.OpenLogFolder] = "Logordner öffnen";
             return t;
         }
 
@@ -310,6 +319,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Cargando. No hace falta volver a pulsar.";
+            t[(int)TextKey.OpenLogFolder] = "Abrir carpeta de registros";
             return t;
         }
 
@@ -332,6 +342,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Идёт загрузка. Повторно нажимать не нужно.";
+            t[(int)TextKey.OpenLogFolder] = "Открыть папку журналов";
             return t;
         }
 
@@ -354,6 +365,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Wczytywanie trwa. Nie naciskaj ponownie.";
+            t[(int)TextKey.OpenLogFolder] = "Otwórz folder logów";
             return t;
         }
 
@@ -376,6 +388,7 @@ namespace DIYLevelFastInit
 
 
             t[(int)TextKey.HelpLoading] = "Carregando. Não precisa clicar de novo.";
+            t[(int)TextKey.OpenLogFolder] = "Abrir pasta de logs";
             return t;
         }
     }

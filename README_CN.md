@@ -20,7 +20,7 @@ FastInit 1.11.3 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://
 
 关闭游戏，将旧 DLL 备份到 `BepInEx/plugins/` 之外。把新文件放到 `BepInEx/plugins/DIYLevelFastInit.dll`，避免重复安装。回退时关闭游戏，移出新 DLL 并恢复与 DIYLevel 匹配的旧版。
 
-若有地图缺失，请在 `BepInEx/LogOutput.log` 搜索 `Excluded`，确认对应的关卡集与资源包。修复文件后等待刷新或重启游戏。详见[故障排查](docs/diagnostics.md)。
+若有地图缺失，点击 FastInit 警告框中的“打开日志目录”，在 `BepInEx/LogOutput.log` 中搜索 `Excluded`，确认对应的关卡集与资源包。修复文件后等待刷新或重启游戏。详见[故障排查](docs/diagnostics.md)。
 
 ## 配置
 

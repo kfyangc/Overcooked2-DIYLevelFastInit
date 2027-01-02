@@ -94,11 +94,7 @@ namespace DIYLevelFastInit
                 nextCheck = Time.unscaledTime + 1;
                 if (!Frontend()) return;
                 if (warning == null) warning = DuplicateCommonDialog.TakeWarning();
-                if (warning != null && T17DialogBoxManager.Instance != null)
-                {
-                    OC2DIYLevel.UIUtils.ShowWarningDialog(NoticeSource + " " + warning);
-                    warning = null;
-                }
+                if (warning != null && T17DialogBoxManager.Instance != null) ShowWarning();
                 LevelDirectorySnapshot next;
                 string error;
                 if (poller == null && Directory.Exists(levels)) poller = new LevelDirectoryPoller(levels);
@@ -261,12 +257,49 @@ namespace DIYLevelFastInit
             if (error != null) throw error;
         }
 
+        private void ShowWarning()
+        {
+            var dialog = T17DialogBoxManager.GetDialog(false);
+            if (dialog == null) return;
+            // The game focuses Decline first. Keep Continue as the default.
+            const string resume = "Text.Button.Continue";
+            bool twoButtons = dialog.m_DeclineButton != null;
+            dialog.Initialize("Text.Warning", NoticeSource + " " + warning,
+                twoButtons ? "\"" + I18n.Get(TextKey.OpenLogFolder) + "\"" : resume,
+                twoButtons ? resume : null, null, T17DialogBox.Symbols.Warning, true, false);
+            if (twoButtons) dialog.OnConfirm = OpenLogFolder;
+            dialog.Show();
+            warning = null;
+        }
+
+        private static void OpenLogFolder()
+        {
+            string folder = Paths.BepInExRootPath;
+            try
+            {
+                if (Application.platform == RuntimePlatform.WindowsPlayer)
+                {
+                    var start = new System.Diagnostics.ProcessStartInfo { FileName = folder, UseShellExecute = true, Verb = "open" };
+                    using (System.Diagnostics.Process.Start(start)) { }
+                }
+                else Application.OpenURL(new Uri(folder + Path.DirectorySeparatorChar).AbsoluteUri);
+            }
+            catch (Exception error)
+            {
+                Log.LogWarning("Could not open log folder: " + error.Message);
+                if (T17DialogBoxManager.Instance != null)
+                    OC2DIYLevel.UIUtils.ShowWarningDialog(NoticeSource + " " + Path.Combine(folder, "LogOutput.log"));
+            }
+        }
+
         private void OnGUI()
         {
             if (!busy && !stopped) return;
             string message = stopped ? NoticeSource + "\n" + I18n.Get(TextKey.HelpRead) : WLoaderInterop.OptimizationProgress ??
                 (batch == null ? I18n.Get(TextKey.HudLevelsRefreshing) : I18n.Format(TextKey.HudInfoChecking, batch.Completed, batch.Total));
             GUI.Box(new Rect(Screen.width - 430, 12, 420, stopped ? 52 : 32), message);
+            if (stopped && GUI.Button(new Rect(Screen.width - 430, 66, 420, 32), I18n.Get(TextKey.OpenLogFolder)))
+                OpenLogFolder();
         }
 
         private void OnDestroy()

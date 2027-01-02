@@ -20,7 +20,7 @@ FastInit 1.11.3 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://gi
 
 Close the game. Back up the previous DLL outside `BepInEx/plugins/`. Install one copy at `BepInEx/plugins/DIYLevelFastInit.dll`. To roll back, close the game and restore the compatible backup.
 
-For missing sets, look for `Excluded` in `BepInEx/LogOutput.log`. Repair the named files and wait for a refresh or restart. See [diagnostics](docs/diagnostics.md).
+For missing sets, select **Open log folder** in the FastInit warning and search `BepInEx/LogOutput.log` for `Excluded`. Repair the named files and wait for a refresh or restart. See [diagnostics](docs/diagnostics.md).
 
 ## Configuration
 
