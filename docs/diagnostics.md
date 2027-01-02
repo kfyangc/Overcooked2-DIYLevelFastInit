@@ -5,6 +5,9 @@
 | 日志关键字 | 排查方向 |
 | --- | --- |
 | `DIY sets ready` | 已发布和排除的关卡集数量 |
+| `x64 converter PID` | 独立进程握手成功 |
+| `Converter unavailable` | 查看缓存目录执行权限、Mono 库路径及架构。此批次回退到游戏内转换 |
+| `x64 converter failed` | 任务下发后中断，核对未完成的包和恢复记录 |
 | `Excluded` | 转换、依赖或文件变动导致的关卡集隔离 |
 | `CAB index skipped` | 无法解析资源引用，依赖判断可能不完整 |
 | `Failed to load CAB dependency` | 进图时无法打开依赖包 |

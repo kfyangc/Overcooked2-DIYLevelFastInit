@@ -46,7 +46,7 @@ namespace CacheProbe
         }
         private static string Lzma(string directory, string name)
         {
-            string fixture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Fixtures", "pattern-2mib.lzma.b64");
+            string fixture = Path.Combine(Path.Combine(Path.GetDirectoryName(typeof(Entry).Assembly.Location), "Fixtures"), "pattern-2mib.lzma.b64");
             return Bundle(directory, name, Convert.FromBase64String(File.ReadAllText(fixture)), 2 * (int)MiB, 1);
         }
     }

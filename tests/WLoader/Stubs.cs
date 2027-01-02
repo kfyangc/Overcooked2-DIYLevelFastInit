@@ -80,7 +80,7 @@ namespace DIYLevelFastInit
     enum TextKey { HudCommonOptimizing, HudCommonOptimizingFile }
     static class I18n { public static string Format(params object[] args) => ""; }
     static class InfoBundleOptimizer { public enum Result { Replaced } }
-    class InfoBundleOptimizationBatch
+    class ConversionBatch
     {
         private readonly Queue<string> pending;
         public static bool AllowCompletion;
@@ -88,7 +88,7 @@ namespace DIYLevelFastInit
         public int Total { get; }
         public bool Done => pending.Count == 0;
         public string Current => null;
-        public InfoBundleOptimizationBatch(IEnumerable<string> paths)
+        public ConversionBatch(IEnumerable<string> paths)
         {
             pending = new Queue<string>(paths);
             Total = pending.Count;

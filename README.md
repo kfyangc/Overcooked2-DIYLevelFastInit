@@ -6,7 +6,8 @@ FastInit 1.11.1 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://gi
 
 ## Loading and compatibility
 
-- Conversion runs on background threads inside the game. No external converter is required. On 32-bit builds, conversion shares the game’s address space. macOS has not been tested for this release.
+- Install only `DIYLevelFastInit.dll`. Conversion normally runs in a separate 64-bit process. Windows uses the installed .NET Framework. Native Linux and macOS use the game’s Mono through bundled x86_64 launchers. The Mac launcher has been cross-compiled and inspected, but has not been run on macOS. Apple silicon requires Rosetta for this path.
+- If the converter cannot start or complete its initial handshake, conversion falls back to game threads with at most 800 MiB of scheduling budget. A failed batch after dispatch does not automatically retry in parallel.
 - Profile loading can continue while FastInit prepares DIY sets. The corner indicator shows progress. DIYLevel owns metadata, catalog generation, version checks and save selection.
 - Additional shared bundles load asynchronously, with optional WLoader integration and duplicate detection.
 - FastInit converts eligible LZMA bundles to independent LZ4HC blocks in place. **Back up original files first.** Successful verification and replacement discard the originals. Removing the plugin leaves converted files in place. Existing raw and LZ4 variants keep their format.
@@ -27,6 +28,7 @@ The `Loading` section of `BepInEx/config/oc2.diylevel.fastinit.cfg` supports the
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `ConversionMemoryBudgetMiB` | 800 | Conversion scheduling budget in MiB, from 16 to 2048 |
+| `AutoConversionMemoryBudget` | true | Resample 90% of available memory in the child process. Existing custom budgets default to fixed mode on first upgrade. |
+| `ConversionMemoryBudgetMiB` | 800 | Fixed budget in MiB when automatic mode is off, from 16 to 16384 |
 | `OptimizeSharedCommonBundlesOnStartup` | true | Convert additional shared bundles, excluding the core `common` |
 | `TakeOverWLoaderSharedBundles` | true | Schedule compatible WLoader shared bundles |

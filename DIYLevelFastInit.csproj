@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Target Name="BuildMonoHosts" BeforeTargets="PrepareForBuild" Inputs="Worker/host.c;Worker/build-hosts.sh" Outputs="Worker/bin/host-linux;Worker/bin/host-mac">
+    <Exec Command="sh Worker/build-hosts.sh" />
+  </Target>
 
   <PropertyGroup>
     <TargetFramework>net35</TargetFramework>
@@ -25,6 +28,13 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="Worker/Worker.csproj" ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" Private="false" />
+    <EmbeddedResource Include="Worker/bin/$(Configuration)/net35/DIYLevelConverter.exe"
+                      LogicalName="DIYLevelConverter.exe" />
+    <EmbeddedResource Include="Worker/converter.config" LogicalName="converter.config" />
+    <EmbeddedResource Include="Worker/bin/host-linux" LogicalName="host-linux" />
+    <EmbeddedResource Include="Worker/bin/host-mac" LogicalName="host-mac" />
   </ItemGroup>
 
   <ItemGroup>
