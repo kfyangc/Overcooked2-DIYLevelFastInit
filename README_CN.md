@@ -2,7 +2,7 @@
 
 [English README](README.md) · [开发指南](docs/development.md) · [历史发布说明](docs/releases/)
 
-FastInit 1.11.1 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 或更高版本**。当前以 0.12.0 的接口为准。旧版 DIYLevel 请使用对应的历史发行包。
+FastInit 1.11.2 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 或更高版本**。当前以 0.12.0 的接口为准。旧版 DIYLevel 请使用对应的历史发行包。
 
 ## 启动与选关
 

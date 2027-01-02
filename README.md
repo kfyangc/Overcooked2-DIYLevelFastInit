@@ -2,7 +2,7 @@
 
 [中文说明](README_CN.md) · [Developer guide](docs/development.md) · [Release history](docs/releases/)
 
-FastInit 1.11.1 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 or later**. The integration targets the 0.12.0 API. Use a matching older release for earlier DIYLevel versions.
+FastInit 1.11.2 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 or later**. The integration targets the 0.12.0 API. Use a matching older release for earlier DIYLevel versions.
 
 ## Loading and compatibility
 
