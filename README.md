@@ -33,4 +33,4 @@ The `Loading` section of `BepInEx/config/oc2.diylevel.fastinit.cfg` supports the
 | `OptimizeSharedCommonBundlesOnStartup` | true | Convert additional shared bundles, excluding the core `common` |
 | `TakeOverWLoaderSharedBundles` | true | Schedule compatible WLoader shared bundles |
 
-Automatic mode normally uses half of available physical memory. Below 4 GiB available, it aims to leave 2 GiB for the game and system. The budget ranges from 128 MiB to 16 GiB, with an 800 MiB fallback if the memory query fails. The worker samples before scheduling more files and lets active conversions finish. Actual memory usage may exceed the estimate.
+Automatic mode uses 90% of currently available physical memory with a 128 MiB floor. The 16 GiB cap applies only to fixed mode. The worker samples again before admitting more files and credits estimated resident allocations against outstanding reservations. Actual usage may exceed the estimate. A failed memory query falls back to 800 MiB.

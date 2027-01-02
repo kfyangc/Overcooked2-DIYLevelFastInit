@@ -7,7 +7,7 @@ namespace DIYLevelFastInit
     internal static class MemoryBudget
     {
         private const long MiB = 1048576L;
-        internal const long Ceiling = 16384 * MiB;
+        internal const long FixedCeiling = 16384 * MiB;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MemoryStatus
@@ -20,18 +20,23 @@ namespace DIYLevelFastInit
         [DllImport("kernel32.dll")]
         private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
 
-        internal static long Read()
+        internal static Func<long, long> CreateSampler()
         {
-            var status = new MemoryStatus { Length = (uint)Marshal.SizeOf(typeof(MemoryStatus)) };
-            return Calculate(GlobalMemoryStatusEx(ref status) ? (long)status.AvailablePhysical : -1);
+            long baseline = Environment.WorkingSet;
+            return reserved =>
+            {
+                var status = new MemoryStatus { Length = (uint)Marshal.SizeOf(typeof(MemoryStatus)) };
+                if (!GlobalMemoryStatusEx(ref status)) return Calculate(-1);
+                return Calculate((long)status.AvailablePhysical, reserved, Environment.WorkingSet - baseline);
+            };
         }
 
-        internal static long Calculate(long availableBytes)
+        internal static long Calculate(long availableBytes, long reserved = 0, long residentGrowth = 0)
         {
             if (availableBytes < 0) return 800 * MiB;
-            long free = availableBytes / MiB;
-            long target = Math.Min(free / 2, free - 2048);
-            return Math.Min(Ceiling, Math.Max(128, target) * MiB);
+            // The OS has already subtracted resident pages from available memory.
+            long resident = Math.Min(reserved, Math.Max(0, residentGrowth));
+            return resident + Math.Max(128 * MiB, availableBytes / 10 * 9);
         }
     }
 }

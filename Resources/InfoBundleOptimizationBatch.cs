@@ -36,7 +36,7 @@ namespace DIYLevelFastInit
         internal static long MemoryBudgetBytes = 800L * 1024 * 1024;
         private readonly string[] _paths;
         private readonly long _memoryBudget;
-        private readonly Func<long> _sampleBudget;
+        private readonly Func<long, long> _sampleBudget;
         private long _lastReported;
         private readonly int _workerCount;
         private readonly object _sync = new object();
@@ -57,7 +57,7 @@ namespace DIYLevelFastInit
         internal InfoBundleOptimizationBatch(string[] paths)
             : this(paths, MemoryBudgetBytes, Math.Max(1, Environment.ProcessorCount)) { }
 
-        internal InfoBundleOptimizationBatch(string[] paths, long memoryBudget, int workers, Func<long> sampleBudget = null)
+        internal InfoBundleOptimizationBatch(string[] paths, long memoryBudget, int workers, Func<long, long> sampleBudget = null)
         {
             if (paths == null) throw new ArgumentNullException("paths");
             if (memoryBudget < 1 || workers < 1) throw new ArgumentOutOfRangeException("memoryBudget");
@@ -202,7 +202,7 @@ namespace DIYLevelFastInit
                 using (BundleWorkScheduler scheduler = new BundleWorkScheduler(_workerCount))
                 {
                     _scheduler = scheduler;
-                    Log("level bundle scheduling: " + _memoryBudget + " byte budget ceiling, " + _workerCount
+                    Log("level bundle scheduling: " + (_sampleBudget == null ? _memoryBudget + " byte budget" : "automatic budget") + ", " + _workerCount
                         + " shared CPU workers; parallel for multiple " + UnityFsRepacker.ChunkSize + " byte decoded blocks");
                     lock (_sync)
                     {
@@ -245,7 +245,7 @@ namespace DIYLevelFastInit
         private void StartFiles()
         {
             if (_cancelled || _nextFile >= _files.Count) return;
-            long budget = _sampleBudget == null ? _memoryBudget : Math.Min(_memoryBudget, _sampleBudget());
+            long budget = _sampleBudget == null ? _memoryBudget : Math.Min(_memoryBudget, _sampleBudget(_reserved));
             if (_sampleBudget != null && (_lastReported == 0 || Math.Abs(budget - _lastReported) >= 128L * 1048576))
             {
                 _lastReported = budget;
