@@ -25,6 +25,7 @@ namespace DIYLevelFastInit
         public const string PluginGuid = "oc2.diylevel.fastinit";
         public const string PluginName = "DIYLevel 快速载入 / DIYLevel 启动速度优化 / DIYLevel FastInit";
         public const string PluginVersion = "1.11.2";
+        internal const string NoticeSource = "[DIYLevelFastInit]";
         internal static ManualLogSource Log;
         internal static bool TakeOverWLoaderBundles, OptimizeSharedCommonBundlesOnStartup;
         internal static bool Ready, Requested, Initializing;
@@ -95,7 +96,7 @@ namespace DIYLevelFastInit
                 if (warning == null) warning = DuplicateCommonDialog.TakeWarning();
                 if (warning != null && T17DialogBoxManager.Instance != null)
                 {
-                    OC2DIYLevel.UIUtils.ShowWarningDialog(warning);
+                    OC2DIYLevel.UIUtils.ShowWarningDialog(NoticeSource + " " + warning);
                     warning = null;
                 }
                 LevelDirectorySnapshot next;
@@ -263,9 +264,9 @@ namespace DIYLevelFastInit
         private void OnGUI()
         {
             if (!busy && !stopped) return;
-            string message = stopped ? I18n.Get(TextKey.HelpRead) : WLoaderInterop.OptimizationProgress ??
+            string message = stopped ? NoticeSource + "\n" + I18n.Get(TextKey.HelpRead) : WLoaderInterop.OptimizationProgress ??
                 (batch == null ? I18n.Get(TextKey.HudLevelsRefreshing) : I18n.Format(TextKey.HudInfoChecking, batch.Completed, batch.Total));
-            GUI.Box(new Rect(Screen.width - 430, 12, 420, 32), message);
+            GUI.Box(new Rect(Screen.width - 430, 12, 420, stopped ? 52 : 32), message);
         }
 
         private void OnDestroy()

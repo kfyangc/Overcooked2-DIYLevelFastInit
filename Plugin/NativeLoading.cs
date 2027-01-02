@@ -193,7 +193,7 @@ namespace DIYLevelFastInit
                 var bundle = request == null ? null : request.assetBundle;
                 if (bundle == null)
                 {
-                    var error = new IOException("Failed to load CAB dependency: " + path);
+                    var error = new IOException(FastInitPlugin.NoticeSource + " Failed to load CAB dependency: " + path);
                     FastInitPlugin.Log.LogError(error);
                     AccessTools.PropertySetter(typeof(InfoBundle), "Error").Invoke(source, new object[] { error });
                     yield break;
