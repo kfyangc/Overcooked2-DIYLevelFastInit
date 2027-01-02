@@ -24,7 +24,7 @@ namespace DIYLevelFastInit
     {
         public const string PluginGuid = "oc2.diylevel.fastinit";
         public const string PluginName = "DIYLevel 快速载入 / DIYLevel 启动速度优化 / DIYLevel FastInit";
-        public const string PluginVersion = "1.11.2";
+        public const string PluginVersion = "1.11.3";
         internal const string NoticeSource = "[DIYLevelFastInit]";
         internal static ManualLogSource Log;
         internal static bool TakeOverWLoaderBundles, OptimizeSharedCommonBundlesOnStartup;
