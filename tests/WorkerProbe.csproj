@@ -3,11 +3,13 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net472</TargetFramework>
     <PlatformTarget>x86</PlatformTarget>
+    <TargetFramework Condition="'$(MonoProbe)' == 'true'">net35</TargetFramework>
+    <PlatformTarget Condition="'$(MonoProbe)' == 'true'">AnyCPU</PlatformTarget>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <OutputPath>bin/worker-probe/</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.$(TargetFramework)" Version="1.0.3" PrivateAssets="all" />
     <Compile Include="WorkerProbe.cs" />
     <Compile Include="BundleOptimization/Fixtures.cs" />
     <None Update="BundleOptimization/Fixtures/pattern-2mib.lzma.b64" Link="Fixtures/pattern-2mib.lzma.b64" CopyToOutputDirectory="PreserveNewest" />

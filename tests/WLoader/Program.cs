@@ -25,7 +25,7 @@ internal static class LevelRuntimeLoader
         {
             if (!load.MoveNext() || AssetBundle.Loaded.Count != 0 || WLoaderInterop.AllReady)
                 throw new Exception("Shared assets opened before conversion finished.");
-            InfoBundleOptimizationBatch.AllowCompletion = true;
+            ConversionBatch.AllowCompletion = true;
         }
         while (load.MoveNext()) { }
         var names = AssetBundle.Loaded.Select(bundle => bundle.name).OrderBy(name => name).ToArray();

@@ -9,6 +9,8 @@
 
 ## 构建命令
 
+转换器使用 .NET Framework 3.5 API 和 AnyCPU。两个原生启动器由同一份 [host.c](../Worker/host.c) 交叉编译。首次构建或修改启动器后需要 POSIX sh 和 Zig（验证版本 0.17.0）。构建目标会运行 `sh Worker/build-hosts.sh`。Windows 上也可以先从仓库根目录执行 `wsl --exec sh Worker/build-hosts.sh`，再执行下方命令。宿主和转换器由插件内嵌，发布只需一个 DLL。
+
 ```powershell
 dotnet build -c Release -p:GameDir="<Overcooked! 2 安装目录>"
 ```

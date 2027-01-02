@@ -228,6 +228,41 @@ namespace CacheProbe
             Check(Same(original, Hash(constrained)), "stale-plan rejection changed original");
         }
 
+        private static void DynamicBudget()
+        {
+            Check(MemoryBudget.Calculate(-1) == 800 * MiB, "fallback on unavailable memory counters");
+            Check(MemoryBudget.Calculate(0) == 128 * MiB, "low memory floor");
+            Check(MemoryBudget.Calculate(2560 * MiB) == 2304 * MiB, "no fixed game reserve");
+            Check(MemoryBudget.Calculate(8192 * MiB) / MiB == 7372, "use 90 percent of available RAM");
+            Check(MemoryBudget.Calculate(65536 * MiB) / MiB == 58982, "fixed limit does not apply to auto");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, 250 * MiB) == 1150 * MiB, "avoid double counting resident work");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, 600 * MiB) == 1300 * MiB, "credit capped by reservations");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, -MiB) == 900 * MiB, "no negative credit");
+            var paths = new[] { Lzma("auto", "info_a"), Lzma("auto", "s_b"), Lzma("auto", "s_c"), Lzma("auto", "s_d") };
+            var plan = UnityFsRepacker.Plan(paths[0], long.MaxValue, 2);
+            int samples = 0;
+            using (var batch = new InfoBundleOptimizationBatch(paths, long.MaxValue, 2, reserved =>
+            {
+                samples++;
+                if (samples == 2) return MiB;
+                if (samples == 3) return plan.SerialBytes;
+                return long.MaxValue;
+            }))
+            {
+                Wait(batch);
+                Check(samples == 4 && batch.MemoryWaits >= 2, "resample at refill, pause under pressure, resume on recovery");
+                Check(batch.Completed == 4 && batch.Failed == 0, "budget dip must not interrupt active files");
+                Check(batch.BlockJobsQueued == 48, "only the third file should run serially");
+            }
+            var low = Lzma("auto-low", "info_low");
+            byte[] before = Hash(low);
+            using (var batch = new InfoBundleOptimizationBatch(new[] { low }, long.MaxValue, 2, reserved => MiB))
+            {
+                Wait(batch);
+                Check(batch.Completed == 1 && batch.Failed == 1 && Same(before, Hash(low)), "no deadlock or overwrite when serial cannot fit");
+            }
+        }
+
         public static int Main(string[] args)
         {
             _checks = 0;
@@ -242,6 +277,7 @@ namespace CacheProbe
                 FailedVerificationRollsBack();
                 FailedRecoveryIsReportedOnce();
                 BatchBudgetAndFailure();
+                DynamicBudget();
                 Console.WriteLine("PASS " + _checks + " synthetic codec, optimizer and scheduler assertions");
                 return 0;
             }

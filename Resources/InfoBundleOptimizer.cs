@@ -8,9 +8,8 @@ using DIYLevelFastInit.BundleCodecs;
 namespace DIYLevelFastInit
 {
     /// <summary>Replaces UnityFS level bundles atomically, discarding originals only after verification.</summary>
-    internal static class InfoBundleOptimizer
+    internal static partial class InfoBundleOptimizer
     {
-        internal enum Result { Replaced, AlreadyOptimized, Unsupported, Failed, FastLayout }
 
         // Workers never touch the UI. Do not reprocess a file with an unverified rollback this session.
         private static readonly HashSet<string> Unverified = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -62,7 +61,7 @@ namespace DIYLevelFastInit
             return Optimize(source, cancelled, log, out preparedLength, out preparedModified, scheduler, plan, null);
         }
 
-        internal static Result Optimize(string source, Func<bool> cancelled, Action<string> log, out long preparedLength, out long preparedModified, BundleWorkScheduler scheduler, UnityFsRepacker.WorkPlan plan, Action<float> progress)
+        internal static Result Optimize(string source, Func<bool> cancelled, Action<string> log, out long preparedLength, out long preparedModified, BundleWorkScheduler scheduler, UnityFsRepacker.WorkPlan plan, Action<float> progress, string[] records = null)
         {
             preparedLength = preparedModified = 0;
             string converted = null, recordTemporary = null;
@@ -106,7 +105,7 @@ namespace DIYLevelFastInit
                     UnityFsRepacker.SourceKind kind = UnityFsRepacker.Classify(source);
                     if (kind == UnityFsRepacker.SourceKind.AlreadyHighCompression)
                     {
-                        if (!CleanupOriginals(source, directory, cancelled, log)) return Result.Failed;
+                        if (!CleanupOriginals(source, directory, cancelled, log, records)) return Result.Failed;
                         VerifyStampExclusive(source, initialLength, initialModified);
                         preparedLength = initialLength; preparedModified = initialModified;
                         Log(log, "level bundle already optimized: " + System.IO.Path.GetFileName(source));
@@ -123,7 +122,7 @@ namespace DIYLevelFastInit
                         Log(log, "level bundle layout already fast (raw/LZ4); original kept: " + source);
                         return Result.FastLayout;
                     }
-                    if (!CleanupOriginals(source, directory, cancelled, log)) return Result.Failed;
+                    if (!CleanupOriginals(source, directory, cancelled, log, records)) return Result.Failed;
                     FileInfo stamp = new FileInfo(source);
                     long length = stamp.Length, ticks = stamp.LastWriteTimeUtc.Ticks;
                     Log(log, "level bundle optimization started: " + source);
@@ -155,7 +154,7 @@ namespace DIYLevelFastInit
                         record.OutputLength, record.OutputHash, directory, log, out committedModified)) return Result.Failed;
                     converted = null;
                     if (!DiscardVerifiedOriginal(source, record, committedModified, log)) return Result.Failed;
-                    if (!CleanupOriginals(source, directory, null, log)) return Result.Failed;
+                    if (records == null && !CleanupOriginals(source, directory, null, log, null)) return Result.Failed;
                     VerifyStampExclusive(source, result.OutputLength, committedModified);
                     preparedLength = result.OutputLength; preparedModified = committedModified;
                     Log(log, "level bundle optimized in place; original discarded: " + source);
@@ -230,16 +229,20 @@ namespace DIYLevelFastInit
                 && name.IndexOfAny(System.IO.Path.GetInvalidFileNameChars()) < 0;
         }
 
-        private static bool CleanupOriginals(string source, string directory, Func<bool> cancelled, Action<string> log)
+        // Windows may deny a new reader while a sibling is deleting a shared record.
+        private static readonly object RecordIO = new object();
+
+        private static bool CleanupOriginals(string source, string directory, Func<bool> cancelled, Action<string> log, string[] records)
         {
             bool complete = true;
-            foreach (string path in Directory.GetFiles(directory, "original-*.record"))
+            foreach (string path in records ?? Directory.GetFiles(directory, "original-*.record"))
             {
                 CheckCancelled(cancelled);
                 if (!RecordName(path)) continue;
                 Record record;
-                try { record = ReadRecord(path); }
+                try { lock (RecordIO) record = ReadRecord(path); }
                 catch (FileNotFoundException) { continue; }
+                catch (System.IO.IsolatedStorage.IsolatedStorageException) when (!File.Exists(path)) { continue; }
                 catch (Exception error) { Log(log, "invalid original record retained: " + path + "\n" + error); continue; }
                 if (!string.Equals(record.Name, System.IO.Path.GetFileName(source), StringComparison.OrdinalIgnoreCase)) continue;
                 if (!Matches(source, record.OutputLength, record.OutputHash, cancelled))
@@ -259,7 +262,7 @@ namespace DIYLevelFastInit
             {
                 VerifyStampExclusive(source, record.OutputLength, committedModified);
                 if (File.Exists(record.Backup)) File.Delete(record.Backup);
-                File.Delete(record.Path);
+                lock (RecordIO) File.Delete(record.Path);
                 Log(log, "verified original bundle discarded: " + record.Backup);
                 return true;
             }
@@ -284,7 +287,7 @@ namespace DIYLevelFastInit
                     VerifyExclusive(source, record.OutputLength, File.GetLastWriteTimeUtc(source).Ticks, record.OutputHash, cancelled);
                     File.Delete(record.Backup);
                 }
-                File.Delete(record.Path);
+                lock (RecordIO) File.Delete(record.Path);
                 Log(log, "verified original bundle discarded: " + record.Backup);
                 return true;
             }
