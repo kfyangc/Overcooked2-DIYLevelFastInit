@@ -6,7 +6,7 @@ using System.Text;
 namespace DIYLevelFastInit
 {
 
-    internal static partial class InfoBundleGraph
+    internal sealed partial class InfoBundleGraph
     {
         private sealed class Block
         {
@@ -30,76 +30,8 @@ namespace DIYLevelFastInit
             internal string[] References;
         }
 
-        private static readonly Dictionary<string, Source> Sources = new Dictionary<string, Source>(StringComparer.OrdinalIgnoreCase);
         private const int MaxMetadata = 8 * 1024 * 1024;
         private const int MaxPrefix = 64 * 1024 * 1024;
-
-        internal static HashSet<string> Required(string info, string scene)
-        {
-            info = Path.GetFullPath(info);
-            if (scene != null) scene = Path.GetFullPath(scene);
-            Dictionary<string, string> owners = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            string levels = Directory.GetParent(Directory.GetParent(info).FullName).FullName;
-            foreach (DirectoryInfo dir in FastInitHost.SafeGetDirs(levels))
-            {
-                List<FileInfo> files = FastInitHost.SafeGetFiles(dir, "info*");
-                if (files.Count == 0) continue;
-                Source source;
-                try { source = Open(files[0].FullName); }
-                catch (IOException e)
-                {
-                    if (string.Equals(files[0].FullName, info, StringComparison.OrdinalIgnoreCase)) throw;
-                    FastInitPlugin.Log.LogWarning("info dependency index skipped [" + dir.Name + "]: " + e.Message);
-                    continue;
-                }
-                foreach (Node node in source.Nodes)
-                    if (node.Name.StartsWith("CAB-", StringComparison.OrdinalIgnoreCase))
-                        if (!owners.ContainsKey(node.Name)) owners.Add(node.Name, source.Path);
-            }
-            HashSet<string> required = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            Queue<string> pending = new Queue<string>();
-            required.Add(info);
-            pending.Enqueue(info);
-            if (scene != null) pending.Enqueue(scene);
-            while (pending.Count != 0)
-                foreach (string reference in References(Open(pending.Dequeue())))
-                {
-                    string dependency;
-                    if (owners.TryGetValue(reference, out dependency) && required.Add(dependency))
-                        pending.Enqueue(dependency);
-                }
-            if (scene != null)
-                FastInitPlugin.Log.LogInfo("info dependency graph [" + Path.GetFileName(scene) + "]: "
-                    + string.Join(", ", new List<string>(required).ConvertAll(Path.GetFileName).ToArray()));
-            return required;
-        }
-
-        private static Source Open(string path)
-        {
-            if (!File.Exists(path))
-                throw new ResourceFailures.PreparationFailureException(
-                    ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path));
-            FileInfo file = new FileInfo(path);
-            Source source;
-            if (Sources.TryGetValue(path, out source) && source.Length == file.Length
-                && source.Modified == file.LastWriteTimeUtc.Ticks) return source;
-            try
-            {
-                source = ReadSource(file);
-            }
-            catch (ResourceFailures.PreparationFailureException) { throw; }
-            catch (Exception e)
-            {
-                if (!File.Exists(path) || e is FileNotFoundException || e is DirectoryNotFoundException
-                    || e is System.IO.IsolatedStorage.IsolatedStorageException)
-                    throw new ResourceFailures.PreparationFailureException(
-                        ResourceFailures.PreparationFailure.MissingDependencyFile(string.Empty, path), e);
-                throw new ResourceFailures.PreparationFailureException(
-                    ResourceFailures.PreparationFailure.CorruptOrUnreadableBundle(string.Empty, path, e.Message), e);
-            }
-            Sources[path] = source;
-            return source;
-        }
 
         private static Source ReadSource(FileInfo file)
         {

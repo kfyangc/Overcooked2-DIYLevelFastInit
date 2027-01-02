@@ -18,8 +18,15 @@ internal static class LevelRuntimeLoader
             File.WriteAllText(Path.Combine(dir, file), "");
         // No web markers: the loader stays dormant on a fresh startup.
         _depLoadState = args.Contains("--active") ? 1 : 0;
+        FastInitPlugin.OptimizeSharedCommonBundlesOnStartup = args.Contains("--convert");
         WLoaderInterop.TryInstall();
         var load = WLoaderInterop.LoadSharedBundles(diyDir);
+        if (FastInitPlugin.OptimizeSharedCommonBundlesOnStartup)
+        {
+            if (!load.MoveNext() || AssetBundle.Loaded.Count != 0 || WLoaderInterop.AllReady)
+                throw new Exception("Shared assets opened before conversion finished.");
+            ConversionBatch.AllowCompletion = true;
+        }
         while (load.MoveNext()) { }
         var names = AssetBundle.Loaded.Select(bundle => bundle.name).OrderBy(name => name).ToArray();
         Console.WriteLine($"state={_depLoadState} loaded={string.Join(",", names)}");

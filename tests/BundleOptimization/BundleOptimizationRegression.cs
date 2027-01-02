@@ -8,18 +8,9 @@ using System.Threading;
 using DIYLevelFastInit;
 using DIYLevelFastInit.BundleCodecs;
 
-namespace DIYLevelFastInit
-{
-    // Logging is not part of codec/optimizer behavior under test.
-    internal static class StartupTimings
-    {
-        internal static string Ms(double value) { return value.ToString("F1", System.Globalization.CultureInfo.InvariantCulture); }
-    }
-}
-
 namespace CacheProbe
 {
-    internal static class Entry
+    internal static partial class Entry
     {
         private const long MiB = 1024 * 1024;
         private static string _root;
@@ -43,46 +34,6 @@ namespace CacheProbe
             return BitConverter.ToString(left) == BitConverter.ToString(right);
         }
 
-        private static void U16(Stream s, long value) { s.WriteByte((byte)(value >> 8)); s.WriteByte((byte)value); }
-        private static void U32(Stream s, long value) { U16(s, value >> 16); U16(s, value); }
-        private static void U64(Stream s, long value) { U32(s, value >> 32); U32(s, value); }
-        private static void Text(Stream s, string value)
-        {
-            byte[] bytes = Encoding.ASCII.GetBytes(value);
-            s.Write(bytes, 0, bytes.Length);
-            s.WriteByte(0);
-        }
-
-        // UnityFS v6 with one storage block and a single synthetic node. No game data.
-        private static string Bundle(string directory, string name, byte[] packed, int plainLength, int compression)
-        {
-            string parent = Path.Combine(_root, directory);
-            Directory.CreateDirectory(parent);
-            string path = Path.Combine(parent, name);
-            byte[] metadata;
-            using (MemoryStream table = new MemoryStream())
-            {
-                table.Write(new byte[16], 0, 16);
-                U32(table, 1);
-                U32(table, plainLength); U32(table, packed.Length); U16(table, compression);
-                U32(table, 1);
-                U64(table, 0); U64(table, plainLength); U32(table, 0); Text(table, "payload");
-                metadata = table.ToArray();
-            }
-            using (FileStream output = File.Create(path))
-            {
-                Text(output, "UnityFS"); U32(output, 6); Text(output, "5.x.x"); Text(output, "2017.4.8f1");
-                long sizeOffset = output.Position;
-                U64(output, 0); U32(output, metadata.Length); U32(output, metadata.Length); U32(output, 64);
-                output.Write(metadata, 0, metadata.Length);
-                output.Write(packed, 0, packed.Length);
-                long length = output.Length;
-                output.Position = sizeOffset;
-                U64(output, length);
-            }
-            return path;
-        }
-
         private static byte[] Pattern(int length)
         {
             byte[] bytes = new byte[length];
@@ -94,12 +45,6 @@ namespace CacheProbe
         {
             byte[] plain = Pattern(UnityFsRepacker.ChunkSize);
             return Bundle(directory, name, plain, plain.Length, 0);
-        }
-
-        private static string Lzma(string directory, string name)
-        {
-            string fixture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Fixtures", "pattern-2mib.lzma.b64");
-            return Bundle(directory, name, Convert.FromBase64String(File.ReadAllText(fixture)), 2 * (int)MiB, 1);
         }
 
         private static void ExpectException<T>(Action action, string description) where T : Exception
@@ -283,18 +228,56 @@ namespace CacheProbe
             Check(Same(original, Hash(constrained)), "stale-plan rejection changed original");
         }
 
-        public static int Main()
+        private static void DynamicBudget()
+        {
+            Check(MemoryBudget.Calculate(-1) == 800 * MiB, "fallback on unavailable memory counters");
+            Check(MemoryBudget.Calculate(0) == 128 * MiB, "low memory floor");
+            Check(MemoryBudget.Calculate(2560 * MiB) == 2304 * MiB, "no fixed game reserve");
+            Check(MemoryBudget.Calculate(8192 * MiB) / MiB == 7372, "use 90 percent of available RAM");
+            Check(MemoryBudget.Calculate(65536 * MiB) / MiB == 58982, "fixed limit does not apply to auto");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, 250 * MiB) == 1150 * MiB, "avoid double counting resident work");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, 600 * MiB) == 1300 * MiB, "credit capped by reservations");
+            Check(MemoryBudget.Calculate(1000 * MiB, 400 * MiB, -MiB) == 900 * MiB, "no negative credit");
+            var paths = new[] { Lzma("auto", "info_a"), Lzma("auto", "s_b"), Lzma("auto", "s_c"), Lzma("auto", "s_d") };
+            var plan = UnityFsRepacker.Plan(paths[0], long.MaxValue, 2);
+            int samples = 0;
+            using (var batch = new InfoBundleOptimizationBatch(paths, long.MaxValue, 2, reserved =>
+            {
+                samples++;
+                if (samples == 2) return MiB;
+                if (samples == 3) return plan.SerialBytes;
+                return long.MaxValue;
+            }))
+            {
+                Wait(batch);
+                Check(samples == 4 && batch.MemoryWaits >= 2, "resample at refill, pause under pressure, resume on recovery");
+                Check(batch.Completed == 4 && batch.Failed == 0, "budget dip must not interrupt active files");
+                Check(batch.BlockJobsQueued == 48, "only the third file should run serially");
+            }
+            var low = Lzma("auto-low", "info_low");
+            byte[] before = Hash(low);
+            using (var batch = new InfoBundleOptimizationBatch(new[] { low }, long.MaxValue, 2, reserved => MiB))
+            {
+                Wait(batch);
+                Check(batch.Completed == 1 && batch.Failed == 1 && Same(before, Hash(low)), "no deadlock or overwrite when serial cannot fit");
+            }
+        }
+
+        public static int Main(string[] args)
         {
             _checks = 0;
+            if (args.Length == 2 && args[0] == "--audit") return Audit(args[1]);
             _root = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle-fixtures-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_root);
             try
             {
                 CodecRoundTrip();
+                Isolation();
                 FastLayoutAndIdempotence();
                 FailedVerificationRollsBack();
                 FailedRecoveryIsReportedOnce();
                 BatchBudgetAndFailure();
+                DynamicBudget();
                 Console.WriteLine("PASS " + _checks + " synthetic codec, optimizer and scheduler assertions");
                 return 0;
             }

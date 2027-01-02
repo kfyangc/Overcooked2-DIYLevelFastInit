@@ -1,13 +1,13 @@
 # AGENTS.md
 
-面向 *Overcooked! 2* 的 BepInEx 5 插件（`.NET Framework 3.5` / `C# 7.3`），为 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) `0.10.0`、`0.11.0` 和 `0.11.1` 提供启动提速、原地 LZ4HC 转换、按需加载、内存回收与联机稳定性优化。
+面向 *Overcooked! 2* 的 BepInEx 5 插件（`.NET Framework 3.5` / `C# 7.3`），为 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) `0.12.0` 起的原生目录架构提供启动提速、原地 LZ4HC 转换、按需加载、内存回收与联机稳定性优化。
 
 ## 文档路由（按需查阅）
 
 先判断当前任务涉及的分支，再读取对应文档，避免凭记忆猜测不变量：
 
 - **构建、源码目录、回归测试或 OC2DIYLevel 版本反射契约** → [docs/development.md](docs/development.md)
-- **修改任意子系统行为**（启动与 `catalog.index`、热刷新、`WLoaderInterop` 共享包、原地 LZ4HC 转换与编解码、按需加载与跨集/七池依赖、联机门控、选档保护、洗碗池修复、封面直读、内置资源读取失败拦截） → [docs/architecture.md](docs/architecture.md)
+- **修改任意子系统行为**（原生初始化、热刷新、共享包调度、LZ4HC 转换、单关直达、跨集依赖、洗碗池修复） → [docs/architecture.md](docs/architecture.md)
 - **排查慢启动/卡顿/内存/联机日志，或整理实机回归项** → [docs/diagnostics.md](docs/diagnostics.md)
 - **独立托管回归测试套件覆盖范围与单套入口** → [tests/README.md](tests/README.md)
 
