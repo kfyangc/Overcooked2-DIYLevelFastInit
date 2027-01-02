@@ -238,6 +238,7 @@ namespace DIYLevelFastInit
                 if (!RecordName(path)) continue;
                 Record record;
                 try { record = ReadRecord(path); }
+                catch (FileNotFoundException) { continue; }
                 catch (Exception error) { Log(log, "invalid original record retained: " + path + "\n" + error); continue; }
                 if (!string.Equals(record.Name, System.IO.Path.GetFileName(source), StringComparison.OrdinalIgnoreCase)) continue;
                 if (!Matches(source, record.OutputLength, record.OutputHash, cancelled))
@@ -456,7 +457,8 @@ namespace DIYLevelFastInit
 
         private static Record ReadRecord(string path)
         {
-            using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            // Another file in the same folder may finish its commit while we inspect this record.
+            using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
             using (BinaryReader reader = new BinaryReader(stream))
             {
                 if (stream.Length > MaxNameBytes + 108 || reader.ReadInt32() != Magic || reader.ReadInt32() != Schema) throw new IOException("Invalid original record header");

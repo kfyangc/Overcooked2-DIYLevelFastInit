@@ -115,6 +115,13 @@ namespace CacheProbe
                 Check(failed[pending] == "Failed" && failed[info] == "AlreadyOptimized", "Launch failure must be isolated");
                 budget = 0;
                 Check(Run(cache, true, pending)[pending] == "Replaced", "Auto budget conversion failed");
+                var siblings = new string[64];
+                for (int i = 0; i < siblings.Length; i++) siblings[i] = Lzma("siblings", "s_test_" + i);
+                var parallel = Run(cache, true, siblings);
+                foreach (string file in siblings) Check(parallel[file] == "Replaced", "Concurrent cleanup failed: " + file);
+                Check(Directory.GetFiles(Path.Combine(_root, "siblings"), "*.record", SearchOption.AllDirectories).Length == 0,
+                    "Concurrent cleanup left recovery records behind");
+                Console.WriteLine("PASS 64 same-directory replacements without leftover records");
                 CheckCancellation(cache);
                 Check(Directory.GetFiles(cache).Length == 0, "Worker file retained");
                 Console.WriteLine("PASS x86 host, embedded x64 converter, warm bypass, unicode, stamps, isolated failure, cleanup");
