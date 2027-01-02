@@ -12,6 +12,7 @@ namespace DIYLevelFastInit
         private readonly Thread _worker;
         private bool _cancelled, _stopped;
         private int _generation;
+        private Func<bool> _canRetry;
         private LevelDirectorySnapshot _latest;
         private string _error;
         private bool _ready;
@@ -23,12 +24,13 @@ namespace DIYLevelFastInit
             _worker.Start();
         }
 
-        internal void Rescan()
+        internal void Rescan(Func<bool> canRetry = null)
         {
             lock (_sync)
             {
                 if (_cancelled || _stopped) return;
                 _generation++;
+                _canRetry = canRetry;
                 _latest = null;
                 _error = null;
                 _ready = false;
@@ -57,14 +59,20 @@ namespace DIYLevelFastInit
                 while (true)
                 {
                     int generation;
+                    Func<bool> canRetry;
                     lock (_sync)
                     {
                         if (_cancelled) return;
                         generation = _generation;
+                        canRetry = _canRetry;
                     }
                     LevelDirectorySnapshot snapshot = null;
                     string error = null;
-                    try { snapshot = LevelDirectorySnapshot.Read(_path); }
+                    try
+                    {
+                        snapshot = LevelDirectorySnapshot.Read(_path);
+                        snapshot.RecoveredFile = canRetry != null && canRetry();
+                    }
                     catch (Exception exception) { error = exception.Message; }
                     lock (_sync)
                     {

@@ -44,6 +44,20 @@ namespace CacheProbe
             Check(plan.Allowed().SequenceEqual(new[] { Path.GetDirectoryName(d) }), "only failed set and dependents excluded");
             Check(File.ReadAllText(damaged) == "UnityFS\0broken", "bad original retained");
             File.Delete(damaged);
+            var notes = Path.Combine(root, "a", "notes.txt");
+            File.WriteAllText(notes, "notes");
+            var locked = new BundlePlan();
+            using (File.Open(notes, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (File.Open(b, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                locked.Discover(root);
+                Check(!locked.CanRetry(), "persistent lock does not cause a rescan loop");
+            }
+            Check(locked.CanRetry(), "unlocking info requests a rescan without a timestamp change");
+            Check(!plan.CanRetry(), "a damaged scene does not trigger access retries");
+            Check(locked.Allowed().Contains(Path.GetDirectoryName(a)) && locked.Files.Contains(a),
+                "locked documentation does not exclude a valid set");
+            Check(!locked.Allowed().Contains(Path.GetDirectoryName(b)), "locked info is still excluded");
             var retry = new BundlePlan();
             retry.Discover(root);
             foreach (var file in retry.Files) retry.Settle(file, InfoBundleOptimizer.Result.FastLayout);

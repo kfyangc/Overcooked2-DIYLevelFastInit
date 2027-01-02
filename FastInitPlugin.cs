@@ -103,7 +103,7 @@ namespace DIYLevelFastInit
                 if (poller == null && Directory.Exists(levels)) poller = new LevelDirectoryPoller(levels);
                 if (poller == null || !poller.TryTake(out next, out error)) return;
                 if (error != null) { Log.LogWarning(error); return; }
-                if (next.SameAs(snapshot)) return;
+                if (!next.RecoveredFile && next.SameAs(snapshot)) return;
                 refresh = true;
             }
             busy = true;
@@ -235,7 +235,7 @@ namespace DIYLevelFastInit
             if (Directory.Exists(levels))
             {
                 if (poller == null) poller = new LevelDirectoryPoller(levels);
-                else poller.Rescan();
+                poller.Rescan(plan.CanRetry);
             }
             try { if (Frontend()) NativeLoading.RefreshMenu(); }
             catch (Exception e) { Log.LogWarning("Deferred DIY menu refresh: " + e); }

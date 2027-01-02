@@ -11,6 +11,23 @@ namespace DIYLevelFastInit
         internal readonly List<string> Files = new List<string>();
         internal readonly InfoBundleGraph Graph = new InfoBundleGraph();
         private readonly List<string> folders = new List<string>();
+        private readonly List<string> blocked = new List<string>();
+
+        internal bool CanRetry()
+        {
+            foreach (var file in blocked)
+            {
+                try
+                {
+                    if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0) continue;
+                    LevelBundleFiles.IsBundle(file);
+                    return true;
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+            return false;
+        }
         private readonly HashSet<string> pending = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         internal void Discover(string root)
@@ -31,7 +48,17 @@ namespace DIYLevelFastInit
                             || name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
                         if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0)
                             throw new IOException("Linked file: " + name);
-                        if (LevelBundleFiles.IsBundle(file))
+                        bool bundle;
+                        try { bundle = LevelBundleFiles.IsBundle(file); }
+                        catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+                        {
+                            if (!name.StartsWith("info", StringComparison.OrdinalIgnoreCase)
+                                && (name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+                                    || name.EndsWith(".md", StringComparison.OrdinalIgnoreCase))) continue;
+                            blocked.Add(file);
+                            throw;
+                        }
+                        if (bundle)
                         {
                             Files.Add(file);
                             pending.Add(file);

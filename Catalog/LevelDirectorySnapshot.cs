@@ -22,6 +22,7 @@ namespace DIYLevelFastInit
         }
 
         internal readonly DirectoryInfo[] Directories;
+        internal bool RecoveredFile;
         internal readonly Dictionary<string, SetSnapshot> Sets;
 
         internal LevelDirectorySnapshot(DirectoryInfo[] directories, Dictionary<string, SetSnapshot> sets)

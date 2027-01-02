@@ -103,6 +103,11 @@ namespace CacheProbe
                     Check(Read(root).SameAs(periodic), "periodic result complete");
                     poller.Rescan();
                     Check(Await(poller, 2000).SameAs(periodic), "forced refresh scan without waiting five seconds");
+                    poller.Rescan(() => true);
+                    var recovered = Await(poller, 2000);
+                    Check(recovered.RecoveredFile && recovered.SameAs(periodic), "file access recovery survives unchanged metadata");
+                    poller.Rescan(() => false);
+                    Check(!Await(poller, 2000).RecoveredFile, "new plan clears the recovery signal");
                     poller.Dispose();
                     Thread worker = (Thread)typeof(LevelDirectoryPoller).GetField("_worker", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(poller);
                     Check(worker.Join(2000), "shutdown wakes and stops worker");
