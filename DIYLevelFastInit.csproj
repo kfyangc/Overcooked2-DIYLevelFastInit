@@ -13,7 +13,7 @@
     <RootNamespace>DIYLevelFastInit</RootNamespace>
     <LangVersion>7.3</LangVersion>
     <!-- Keep in sync with PluginVersion in FastInitPlugin.cs -->
-    <Version>1.11.0</Version>
+    <Version>1.11.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
@@ -25,11 +25,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
-    <Compile Remove="Resources/InfoBundleOptimizationBatch.cs;Resources/InfoBundleOptimizer.cs" />
-    <ProjectReference Include="Worker/Worker.csproj" ReferenceOutputAssembly="false"
-                      SkipGetTargetFrameworkProperties="true" Private="false" />
-    <EmbeddedResource Include="Worker/bin/$(Configuration)/net472/DIYLevelConverter.exe"
-                      LogicalName="DIYLevelConverter.exe" />
   </ItemGroup>
 
   <ItemGroup>

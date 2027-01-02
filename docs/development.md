@@ -9,8 +9,6 @@
 
 ## 构建命令
 
-主项目会先构建 `Worker/Worker.csproj`（.NET Framework 4.7.2，x64），将 EXE 作为资源嵌入插件。发布仅需 `DIYLevelFastInit.dll`。用 32 位测试宿主验证实际构建产物的步骤见[离线测试](../tests/README.md)。
-
 ```powershell
 dotnet build -c Release -p:GameDir="<Overcooked! 2 安装目录>"
 ```

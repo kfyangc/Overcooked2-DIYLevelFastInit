@@ -24,7 +24,7 @@ namespace DIYLevelFastInit
     {
         public const string PluginGuid = "oc2.diylevel.fastinit";
         public const string PluginName = "DIYLevel 快速载入 / DIYLevel 启动速度优化 / DIYLevel FastInit";
-        public const string PluginVersion = "1.11.0";
+        public const string PluginVersion = "1.11.1";
         internal static ManualLogSource Log;
         internal static bool TakeOverWLoaderBundles, OptimizeSharedCommonBundlesOnStartup;
         internal static bool Ready, Requested, Initializing;
@@ -33,7 +33,7 @@ namespace DIYLevelFastInit
         private string root, levels, warning;
         private bool busy, stopped, refresh;
         private float nextCheck;
-        private ConversionBatch batch;
+        private InfoBundleOptimizationBatch batch;
         private LevelDirectoryPoller poller;
         private LevelDirectorySnapshot snapshot;
 
@@ -54,11 +54,8 @@ namespace DIYLevelFastInit
             {
                 TakeOverWLoaderBundles = Config.Bind("Loading", "TakeOverWLoaderSharedBundles", true, "Schedule WLoader shared bundles.").Value;
                 OptimizeSharedCommonBundlesOnStartup = Config.Bind("Loading", "OptimizeSharedCommonBundlesOnStartup", true, "Repack shared LZMA bundles.").Value;
-                int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Fixed budget in MiB when automatic budgeting is disabled (16-16384).").Value;
-                bool automatic = Config.Bind("Loading", "AutoConversionMemoryBudget", budget == 800,
-                    "Adapt the x64 conversion budget to available physical memory. Disable to use ConversionMemoryBudgetMiB.").Value;
-                ConversionBatch.CacheDirectory = Path.Combine(Paths.CachePath, "DIYLevelFastInit");
-                ConversionBatch.MemoryBudgetBytes = automatic ? 0 : Math.Max(16, Math.Min(16384, budget)) * 1048576L;
+                int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Conversion budget in MiB.").Value;
+                InfoBundleOptimizationBatch.MemoryBudgetBytes = Math.Max(16, Math.Min(2048, budget)) * 1048576L;
                 hooks = new Harmony(PluginGuid);
                 NativeLoading.Install(hooks);
                 DuplicateCommonDialog.Install(hooks);
@@ -156,14 +153,14 @@ namespace DIYLevelFastInit
                 if (Directory.Exists(levels)) snapshot = LevelDirectorySnapshot.Read(levels);
                 plan.Discover(levels);
             });
-            var prepared = new ConversionBatch.PreparedFile[0];
+            var prepared = new InfoBundleOptimizationBatch.PreparedFile[0];
             if (plan.Files.Count > 0)
             {
-                using (batch = new ConversionBatch(plan.Files.ToArray()))
+                using (batch = new InfoBundleOptimizationBatch(plan.Files.ToArray()))
                 {
                     batch.Start();
                     while (!batch.Done) yield return null;
-                    batch.Drain(m => Log.LogInfo(m));
+                    batch.Drain(m => Log.LogInfo(m), m => Log.LogDebug(m));
                     string path;
                     InfoBundleOptimizer.Result result;
                     while (batch.TryDequeueSettled(out path, out result)) plan.Settle(path, result);

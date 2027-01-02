@@ -1,6 +1,6 @@
 # macOS 独立进程复用游戏 Mono
 
-**可行性判断**　Windows 和 macOS 可以共用一份 AnyCPU 托管转换器，前提是它只依赖两端运行时都支持的 API。macOS 还需要一个能加载游戏 Mono 动态库的原生宿主。现有 [Worker](../Worker/Worker.csproj) 目标为 `net472 / x64`，仅调整 [PlatformTarget](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/output#platformtarget) 无法补齐旧版 Mono 缺少的类库接口。
+**可行性判断**　Windows 和 macOS 可以共用一份 AnyCPU 托管转换器，前提是它只依赖两端运行时都支持的 API。macOS 还需要一个能加载游戏 Mono 动态库的原生宿主。1.11.0 的 [Worker](https://github.com/kfyangc/Overcooked2-DIYLevelFastInit/blob/v1.11.0/Worker/Worker.csproj) 目标为 `net472 / x64`，仅调整 [PlatformTarget](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/output#platformtarget) 无法补齐旧版 Mono 缺少的类库接口。
 
 ## 子进程如何启动
 
@@ -10,8 +10,8 @@
 
 ## 需要验证的项目接口
 
-- [入口](../Worker/Program.cs)要求 64 位进程并调用 `Console.IsInputRedirected` 和 `Console.IsOutputRedirected`。需按[游戏类库限制](../AGENTS.md)检查这些成员，并用真实重定向管道验证[握手](../Resources/ConversionProtocol.cs)、批次结果和父进程关闭输入后的退出行为。
-- [自动预算](../Worker/MemoryBudget.cs)调用 Windows 的 `GlobalMemoryStatusEx`。可先传入非零固定预算，绕过采样器验证转换，再单独实现并验证 macOS 内存采样。
+- [入口](https://github.com/kfyangc/Overcooked2-DIYLevelFastInit/blob/v1.11.0/Worker/Program.cs)要求 64 位进程并调用 `Console.IsInputRedirected` 和 `Console.IsOutputRedirected`。需按[游戏类库限制](../AGENTS.md)检查这些成员，并用真实重定向管道验证[握手](https://github.com/kfyangc/Overcooked2-DIYLevelFastInit/blob/v1.11.0/Resources/ConversionProtocol.cs)、批次结果和父进程关闭输入后的退出行为。
+- [自动预算](https://github.com/kfyangc/Overcooked2-DIYLevelFastInit/blob/v1.11.0/Worker/MemoryBudget.cs)调用 Windows 的 `GlobalMemoryStatusEx`。可先传入非零固定预算，绕过采样器验证转换，再单独实现并验证 macOS 内存采样。
 
 ## 文件清单与离线验证
 

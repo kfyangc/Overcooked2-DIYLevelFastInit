@@ -2,12 +2,11 @@
 
 [中文说明](README_CN.md) · [Developer guide](docs/development.md) · [Release history](docs/releases/)
 
-FastInit 1.11.0 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 or later**. The integration targets the 0.12.0 API. Use a matching older release for earlier DIYLevel versions.
+FastInit 1.11.1 requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 or later**. The integration targets the 0.12.0 API. Use a matching older release for earlier DIYLevel versions.
 
 ## Loading and compatibility
 
-- Install only `DIYLevelFastInit.dll`. Conversion requires 64-bit Windows and .NET Framework 4.7.2 or newer. FastInit extracts its embedded x64 converter to the BepInEx cache on demand and removes it after normal exit. Batches with no conversion or recovery work skip the process.
-- Conversion buffers use a separate address space. Unity assets remain subject to the game's 32-bit limit. Both processes share system RAM, CPU and disk. If the converter cannot start, sets awaiting conversion stay unavailable for that scan. Already usable sets can still load.
+- Conversion runs on background threads inside the game. No external converter is required. On 32-bit builds, conversion shares the game’s address space. macOS has not been tested for this release.
 - Profile loading can continue while FastInit prepares DIY sets. The corner indicator shows progress. DIYLevel owns metadata, catalog generation, version checks and save selection.
 - Additional shared bundles load asynchronously, with optional WLoader integration and duplicate detection.
 - FastInit converts eligible LZMA bundles to independent LZ4HC blocks in place. **Back up original files first.** Successful verification and replacement discard the originals. Removing the plugin leaves converted files in place. Existing raw and LZ4 variants keep their format.
@@ -28,9 +27,6 @@ The `Loading` section of `BepInEx/config/oc2.diylevel.fastinit.cfg` supports the
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `AutoConversionMemoryBudget` | true | Adapt concurrency to available physical memory. Upgrades with a previous value other than 800 MiB keep fixed mode by default |
-| `ConversionMemoryBudgetMiB` | 800 | Fixed scheduling budget in MiB, from 16 to 16384, used when automatic mode is off |
+| `ConversionMemoryBudgetMiB` | 800 | Conversion scheduling budget in MiB, from 16 to 2048 |
 | `OptimizeSharedCommonBundlesOnStartup` | true | Convert additional shared bundles, excluding the core `common` |
 | `TakeOverWLoaderSharedBundles` | true | Schedule compatible WLoader shared bundles |
-
-Automatic mode uses 90% of currently available physical memory with a 128 MiB floor. The 16 GiB cap applies only to fixed mode. The worker samples again before admitting more files and credits estimated resident allocations against outstanding reservations. Actual usage may exceed the estimate. A failed memory query falls back to 800 MiB.

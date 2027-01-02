@@ -21,7 +21,6 @@ namespace DIYLevelFastInit.BundleCodecs
         internal sealed class WorkPlan
         {
             internal long SourceLength, SourceModified, ReservationBytes, WorkingBytes;
-            internal long SerialBytes;
             internal bool Parallel, Exclusive;
         }
 
@@ -64,12 +63,11 @@ namespace DIYLevelFastInit.BundleCodecs
                 catch (IOException) { }
             }
             plan.Parallel = layout != null && layout.DataLength > ChunkSize;
-            plan.SerialBytes = WorkingMemory(layout, false, workers);
             plan.WorkingBytes = WorkingMemory(layout, plan.Parallel, workers);
             if (plan.WorkingBytes > budget && plan.Parallel)
             {
                 plan.Parallel = false;
-                plan.WorkingBytes = plan.SerialBytes;
+                plan.WorkingBytes = WorkingMemory(layout, false, workers);
             }
             if (plan.WorkingBytes > budget)
                 throw new IOException("Conversion needs an estimated " + plan.WorkingBytes + " bytes, exceeding the "

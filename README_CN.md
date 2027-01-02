@@ -2,12 +2,11 @@
 
 [English README](README.md) · [开发指南](docs/development.md) · [历史发布说明](docs/releases/)
 
-FastInit 1.11.0 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 或更高版本**。当前以 0.12.0 的接口为准。旧版 DIYLevel 请使用对应的历史发行包。
+FastInit 1.11.1 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://github.com/gua248/Overcooked2-LevelEditor) **0.12.0 或更高版本**。当前以 0.12.0 的接口为准。旧版 DIYLevel 请使用对应的历史发行包。
 
 ## 启动与选关
 
-- 只需安装 `DIYLevelFastInit.dll`。转换需要 64 位 Windows 和 .NET Framework 4.7.2 或更高版本。插件按需将内嵌的 x64 转换程序写入 BepInEx 缓存目录，后台运行并在正常退出后删除。全是可直接使用的包且无恢复任务时跳过此步骤。
-- 转换的内存分配在独立进程中，游戏内的 Unity 资源仍受 32 位地址空间限制。两个进程共用系统内存、CPU 和磁盘。转换器无法启动时，等待转换的关卡集本轮不可用，已通过检查的关卡集仍可使用。
+- 转换在游戏进程内的后台线程执行，无需外部转换器。32 位游戏与转换任务共用地址空间。本版尚未在 macOS 上实测。
 - 允许游戏在准备自制关卡期间继续加载玩家档案。右上角显示进度。共享包与关卡集检查结束后，FastInit 调用 DIYLevel 原生目录扫描、元数据生成和联机检查。
 - 并行加载额外的共享包，可接管 WLoader 的 `commonW*`。检测重复的共享包并提示。
 - 启动时将符合条件的 LZMA 资源包原地转换为独立块 LZ4HC。转换前建议自行备份。校验通过后替换文件并清理原件，卸载插件不会恢复压缩格式。已有 raw、LZ4、LZ4HC 包保持原样。
@@ -28,9 +27,6 @@ FastInit 1.11.0 需要《Overcooked! 2》、BepInEx 5 和 [OC2DIYLevel](https://
 
 | 选项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `AutoConversionMemoryBudget` | true | x64 转换器按当前可用物理内存调整并发。首次升级时，原先设置了非 800 MiB 预算的用户默认继续使用固定值 |
-| `ConversionMemoryBudgetMiB` | 800 | 关闭自动模式后生效，固定预算范围 16–16384 MiB |
+| `ConversionMemoryBudgetMiB` | 800 | 转换任务调度预算，范围 16–2048 MiB |
 | `OptimizeSharedCommonBundlesOnStartup` | true | 转换额外的共享包，基础包 `common` 除外 |
 | `TakeOverWLoaderSharedBundles` | true | 统一调度兼容的 WLoader 共享包 |
-
-自动模式采用当前可用物理内存的 90%，最低 128 MiB。例如，可用 8 GiB 时初始预算约为 7.2 GiB。16 GiB 上限仅适用于固定模式。调度器补充任务时重新采样，估算已占用的预留量，避免重复扣减。实际进程内存可能高于估算值。读取系统内存失败时回退到 800 MiB。
