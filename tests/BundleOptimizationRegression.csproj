@@ -8,11 +8,13 @@
   <ItemGroup>
     <Compile Include="BundleOptimization/BundleOptimizationRegression.cs" />
     <Compile Include="BundleOptimization/Isolation.cs" />
+    <Compile Include="BundleOptimization/Fixtures.cs" />
     <Compile Include="../Resources/BundlePlan.cs" />
     <Compile Include="../Resources/InfoBundleGraph*.cs" />
     <Compile Include="../Resources/LevelBundleFiles.cs" />
     <Compile Include="../BundleCodecs/**/*.cs" />
     <Compile Include="../Resources/InfoBundleOptimizer.cs" />
+    <Compile Include="../Resources/ConversionProtocol.cs" />
     <Compile Include="../Resources/InfoBundleOptimizationBatch.cs" />
     <None Update="BundleOptimization/Fixtures/pattern-2mib.lzma.b64" Link="Fixtures/pattern-2mib.lzma.b64" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

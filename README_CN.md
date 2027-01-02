@@ -6,6 +6,8 @@
 
 ## 启动与选关
 
+- 只需安装 `DIYLevelFastInit.dll`。转换需要 64 位 Windows 和 .NET Framework 4.7.2 或更高版本。插件按需将内嵌的 x64 转换程序写入 BepInEx 缓存目录，后台运行并在正常退出后删除。全是可直接使用的包且无恢复任务时跳过此步骤。
+- 转换的内存分配在独立进程中，游戏内的 Unity 资源仍受 32 位地址空间限制。两个进程共用系统内存、CPU 和磁盘。转换器无法启动时，等待转换的关卡集本轮不可用，已通过检查的关卡集仍可使用。
 - 允许游戏在准备自制关卡期间继续加载玩家档案。右上角显示进度。共享包与关卡集检查结束后，FastInit 调用 DIYLevel 原生目录扫描、元数据生成和联机检查。
 - 并行加载额外的共享包，可接管 WLoader 的 `commonW*`。检测重复的共享包并提示。
 - 启动时将符合条件的 LZMA 资源包原地转换为独立块 LZ4HC。转换前建议自行备份。校验通过后替换文件并清理原件，卸载插件不会恢复压缩格式。已有 raw、LZ4、LZ4HC 包保持原样。
@@ -26,6 +28,6 @@
 
 | 选项 | 默认值 | 用途 |
 | --- | --- | --- |
-| `ConversionMemoryBudgetMiB` | 800 | 转换任务调度预算，范围 16–2048 MiB |
+| `ConversionMemoryBudgetMiB` | 800 | x64 转换任务调度预算，范围 16–16384 MiB。按任务估算，实际进程内存可能更高 |
 | `OptimizeSharedCommonBundlesOnStartup` | true | 转换额外的共享包，基础包 `common` 除外 |
 | `TakeOverWLoaderSharedBundles` | true | 统一调度兼容的 WLoader 共享包 |

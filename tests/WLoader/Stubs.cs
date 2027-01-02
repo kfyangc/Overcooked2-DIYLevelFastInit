@@ -56,7 +56,7 @@ namespace DIYLevelFastInit
     class FastInitPlugin
     {
         public static bool TakeOverWLoaderBundles => true;
-        public static bool OptimizeSharedCommonBundlesOnStartup => false;
+        public static bool OptimizeSharedCommonBundlesOnStartup { get; set; }
         public static string PluginGuid => "test";
         public static FastInitPlugin Log { get; } = new();
         public void LogInfo(string message) => Console.WriteLine(message);
@@ -79,23 +79,28 @@ namespace DIYLevelFastInit
 
     enum TextKey { HudCommonOptimizing, HudCommonOptimizingFile }
     static class I18n { public static string Format(params object[] args) => ""; }
-    namespace BundleCodecs { static class UnityFsRepacker { public static bool NeedsConversion(string path) => false; } }
     static class InfoBundleOptimizer { public enum Result { Replaced } }
-    class InfoBundleOptimizationBatch
+    class ConversionBatch
     {
-        public record PreparedFile(string Path, long Length, long Modified);
-        public PreparedFile[] PreparedFiles => throw new NotSupportedException();
-        public int Completed => 0;
-        public int Total => 0;
-        public float OverallWorkUnits => 0;
-        public bool Done => true;
+        private readonly Queue<string> pending;
+        public static bool AllowCompletion;
+        public int Completed => Total - pending.Count;
+        public int Total { get; }
+        public bool Done => pending.Count == 0;
         public string Current => null;
-        public InfoBundleOptimizationBatch(IEnumerable<string> paths) => throw new NotSupportedException();
+        public ConversionBatch(IEnumerable<string> paths)
+        {
+            pending = new Queue<string>(paths);
+            Total = pending.Count;
+        }
         public void Start() { }
-        public void WaitUntilDone() { }
         public void Dispose() { }
-        public void Drain(Action<string> info, Action<string> debug) { }
+        public void Drain(Action<string> info) { }
         public bool TryDequeueSettled(out string path, out InfoBundleOptimizer.Result result)
-            => throw new NotSupportedException();
+        {
+            result = InfoBundleOptimizer.Result.Replaced;
+            path = AllowCompletion && pending.Count > 0 ? pending.Dequeue() : null;
+            return path != null;
+        }
     }
 }

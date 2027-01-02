@@ -31,6 +31,7 @@ namespace DIYLevelFastInit
         {
             internal string Path;
             internal InfoBundleOptimizer.Result Result;
+            internal long Length, Modified;
         }
         internal static long MemoryBudgetBytes = 800L * 1024 * 1024;
         private readonly string[] _paths;
@@ -86,19 +87,25 @@ namespace DIYLevelFastInit
 
         internal bool TryDequeueSettled(out string path, out InfoBundleOptimizer.Result result)
         {
-            lock (_sync)
+            SettledFile settled;
+            if (TryDequeueSettled(out settled))
             {
-                if (_settledQueue.Count != 0)
-                {
-                    SettledFile settled = _settledQueue.Dequeue();
-                    path = settled.Path;
-                    result = settled.Result;
-                    return true;
-                }
+                path = settled.Path;
+                result = settled.Result;
+                return true;
             }
             path = null;
             result = InfoBundleOptimizer.Result.Failed;
             return false;
+        }
+
+        internal bool TryDequeueSettled(out SettledFile settled)
+        {
+            lock (_sync)
+            {
+                settled = _settledQueue.Count == 0 ? null : _settledQueue.Dequeue();
+                return settled != null;
+            }
         }
 
         // Monotonic batch-wide work counter (settled files + active file fractions) so
@@ -261,11 +268,11 @@ namespace DIYLevelFastInit
             System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
             lock (_sync) _activePaths.Add(path);
             InfoBundleOptimizer.Result fileResult = InfoBundleOptimizer.Result.Failed;
+            long preparedLength = 0, preparedModified = 0;
             try
             {
                 if (_cancelled) return;
                 UnityFsRepacker.CheckPlan(path, file.Plan);
-                long preparedLength, preparedModified;
                 InfoBundleOptimizer.Result result = InfoBundleOptimizer.Optimize(path, () => _cancelled, Log,
                     out preparedLength, out preparedModified, _scheduler, file.Plan,
                     delegate(float fraction) { lock (_sync) _fileProgress[path] = fraction; });
@@ -303,7 +310,8 @@ namespace DIYLevelFastInit
                     _activePaths.Remove(path);
                     _fileProgress[path] = 1f;
                     if (_settled.Add(path))
-                        _settledQueue.Enqueue(new SettledFile { Path = path, Result = fileResult });
+                        _settledQueue.Enqueue(new SettledFile { Path = path, Result = fileResult,
+                            Length = preparedLength, Modified = preparedModified });
                     _inFlight--; _reserved -= file.Plan.ReservationBytes;
                     try { StartFiles(); }
                     finally { Monitor.PulseAll(_sync); }

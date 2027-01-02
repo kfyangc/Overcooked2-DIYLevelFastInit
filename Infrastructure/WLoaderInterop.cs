@@ -44,7 +44,7 @@ namespace DIYLevelFastInit
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         // Background LZ4HC conversion batch for shared common* / commonW* bundles; each bundle
         // streams directly into AssetBundle.LoadFromFileAsync as soon as its replacement settles.
-        private static InfoBundleOptimizationBatch _conversionBatch;
+        private static ConversionBatch _conversionBatch;
         private static readonly HashSet<string> _convertingNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static float _conversionStartedRealtime;
         private static bool _shutdown;
@@ -63,7 +63,7 @@ namespace DIYLevelFastInit
         {
             get
             {
-                InfoBundleOptimizationBatch batch = _conversionBatch;
+                ConversionBatch batch = _conversionBatch;
                 if (batch == null || batch.Done) return null;
                 string current = batch.Current;
                 if (string.IsNullOrEmpty(current))
@@ -87,7 +87,7 @@ namespace DIYLevelFastInit
         internal static void Shutdown()
         {
             _shutdown = true;
-            InfoBundleOptimizationBatch batch = _conversionBatch;
+            ConversionBatch batch = _conversionBatch;
             if (batch != null) batch.Dispose();
             _convertingNames.Clear();
         }
@@ -340,7 +340,7 @@ namespace DIYLevelFastInit
                     TrackExternalPending(externalPending, file.Name, extRequest);
                     continue;
                 }
-                if (optimize && FileNeedsSharedWork(file))
+                if (optimize)
                     toConvert.Add(file);
                 else
                     readyNow.Add(file);
@@ -355,7 +355,7 @@ namespace DIYLevelFastInit
             float started = Time.realtimeSinceStartup;
             try
             {
-                // Dispatch already-fast bundles immediately so warm launches incur zero wait.
+                // Bypass inspection when optimization is disabled.
                 foreach (FileInfo file in readyNow)
                     DispatchSharedLoad(file, pending, requests, reaped, externalPending, ref remaining, ref skipped);
 
@@ -373,17 +373,16 @@ namespace DIYLevelFastInit
                         _convertingNames.Add(toConvert[i].Name);
                     }
                     _conversionStartedRealtime = Time.realtimeSinceStartup;
-                    InfoBundleOptimizationBatch conversion = new InfoBundleOptimizationBatch(convertPaths);
+                    ConversionBatch conversion = new ConversionBatch(convertPaths);
                     _conversionBatch = conversion;
-                    FastInitPlugin.Log.LogInfo("shared dependency bundle LZ4HC optimization started: "
-                        + toConvert.Count + " file(s) (" + readyNow.Count + " already fast)");
+                    FastInitPlugin.Log.LogInfo("shared bundle inspection started: " + toConvert.Count + " file(s)");
                     conversion.Start();
                 }
 
                 float nextNotice = started + 15f;
                 while (remaining > 0 || externalPending.Count > 0 || _convertingNames.Count > 0)
                 {
-                    InfoBundleOptimizationBatch conversion = _conversionBatch;
+                    ConversionBatch conversion = _conversionBatch;
                     if (conversion != null)
                     {
                         DrainBatchLogs(conversion);
@@ -463,7 +462,7 @@ namespace DIYLevelFastInit
             }
             finally
             {
-                InfoBundleOptimizationBatch conversion = _conversionBatch;
+                ConversionBatch conversion = _conversionBatch;
                 if (conversion != null)
                 {
                     DrainBatchLogs(conversion);
@@ -477,11 +476,9 @@ namespace DIYLevelFastInit
                 + failed + " failed (" + (int)((Time.realtimeSinceStartup - started) * 1000) + " ms)");
         }
 
-        private static void DrainBatchLogs(InfoBundleOptimizationBatch conversion)
+        private static void DrainBatchLogs(ConversionBatch conversion)
         {
-            conversion.Drain(
-                delegate(string message) { FastInitPlugin.Log.LogInfo(message); },
-                delegate(string message) { FastInitPlugin.Log.LogDebug(message); });
+            conversion.Drain(message => FastInitPlugin.Log.LogInfo(message));
         }
 
 
@@ -553,18 +550,6 @@ namespace DIYLevelFastInit
             remaining++;
         }
 
-        private static bool FileNeedsSharedWork(FileInfo file)
-        {
-            try
-            {
-                string path = file.FullName;
-                string dir = Path.GetDirectoryName(path);
-                if (!string.IsNullOrEmpty(dir) && Directory.Exists(Path.Combine(dir, ".diylevel-fastinit")))
-                    return true;
-                return BundleCodecs.UnityFsRepacker.NeedsConversion(path);
-            }
-            catch { return false; }
-        }
 
         private static int CompareByLengthThenName(FileInfo a, FileInfo b)
         {
@@ -702,7 +687,7 @@ namespace DIYLevelFastInit
 
         internal static string StateDescription()
         {
-            InfoBundleOptimizationBatch conversion = _conversionBatch;
+            ConversionBatch conversion = _conversionBatch;
             string shared = (_drained ? "settled" : "pending") + " (" + _settled.Count + "/" + _expectedCount + " files"
                 + (conversion != null && !conversion.Done ? ", optimizing " + conversion.Completed + "/" + conversion.Total : "") + ")";
             if (_mode == Mode.Observe)

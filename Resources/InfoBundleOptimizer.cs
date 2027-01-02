@@ -8,9 +8,8 @@ using DIYLevelFastInit.BundleCodecs;
 namespace DIYLevelFastInit
 {
     /// <summary>Replaces UnityFS level bundles atomically, discarding originals only after verification.</summary>
-    internal static class InfoBundleOptimizer
+    internal static partial class InfoBundleOptimizer
     {
-        internal enum Result { Replaced, AlreadyOptimized, Unsupported, Failed, FastLayout }
 
         // Workers never touch the UI. Do not reprocess a file with an unverified rollback this session.
         private static readonly HashSet<string> Unverified = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

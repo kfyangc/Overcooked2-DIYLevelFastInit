@@ -6,6 +6,8 @@
 | --- | --- |
 | `DIY sets ready` | 已发布和排除的关卡集数量 |
 | `Excluded` | 转换、依赖或文件变动导致的关卡集隔离 |
+| `x64 converter PID` | 转换器已完成握手，日志同时输出待处理文件数与预算字节数。无需转换时不会启动 |
+| `x64 converter failed` | 检查 Windows 架构、.NET Framework 版本、BepInEx 缓存目录写入和执行权限 |
 | `CAB index skipped` | 无法解析资源引用，依赖判断可能不完整 |
 | `Failed to load CAB dependency` | 进图时无法打开依赖包 |
 | `shared bundle failed to load` | 共享包异步与同步加载均失败 |

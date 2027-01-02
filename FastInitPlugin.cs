@@ -33,7 +33,7 @@ namespace DIYLevelFastInit
         private string root, levels, warning;
         private bool busy, stopped, refresh;
         private float nextCheck;
-        private InfoBundleOptimizationBatch batch;
+        private ConversionBatch batch;
         private LevelDirectoryPoller poller;
         private LevelDirectorySnapshot snapshot;
 
@@ -55,7 +55,8 @@ namespace DIYLevelFastInit
                 TakeOverWLoaderBundles = Config.Bind("Loading", "TakeOverWLoaderSharedBundles", true, "Schedule WLoader shared bundles.").Value;
                 OptimizeSharedCommonBundlesOnStartup = Config.Bind("Loading", "OptimizeSharedCommonBundlesOnStartup", true, "Repack shared LZMA bundles.").Value;
                 int budget = Config.Bind("Loading", "ConversionMemoryBudgetMiB", 800, "Conversion budget in MiB.").Value;
-                InfoBundleOptimizationBatch.MemoryBudgetBytes = Math.Max(16, Math.Min(2048, budget)) * 1048576L;
+                ConversionBatch.CacheDirectory = Path.Combine(Paths.CachePath, "DIYLevelFastInit");
+                ConversionBatch.MemoryBudgetBytes = Math.Max(16, Math.Min(16384, budget)) * 1048576L;
                 hooks = new Harmony(PluginGuid);
                 NativeLoading.Install(hooks);
                 DuplicateCommonDialog.Install(hooks);
@@ -153,14 +154,14 @@ namespace DIYLevelFastInit
                 if (Directory.Exists(levels)) snapshot = LevelDirectorySnapshot.Read(levels);
                 plan.Discover(levels);
             });
-            var prepared = new InfoBundleOptimizationBatch.PreparedFile[0];
+            var prepared = new ConversionBatch.PreparedFile[0];
             if (plan.Files.Count > 0)
             {
-                using (batch = new InfoBundleOptimizationBatch(plan.Files.ToArray()))
+                using (batch = new ConversionBatch(plan.Files.ToArray()))
                 {
                     batch.Start();
                     while (!batch.Done) yield return null;
-                    batch.Drain(m => Log.LogInfo(m), m => Log.LogDebug(m));
+                    batch.Drain(m => Log.LogInfo(m));
                     string path;
                     InfoBundleOptimizer.Result result;
                     while (batch.TryDequeueSettled(out path, out result)) plan.Settle(path, result);

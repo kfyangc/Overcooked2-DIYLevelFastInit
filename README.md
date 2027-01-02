@@ -6,6 +6,8 @@ This development branch requires *Overcooked! 2*, BepInEx 5 and [OC2DIYLevel](ht
 
 ## Loading and compatibility
 
+- Install only `DIYLevelFastInit.dll`. Conversion requires 64-bit Windows and .NET Framework 4.7.2 or newer. FastInit extracts its embedded x64 converter to the BepInEx cache on demand and removes it after normal exit. Batches with no conversion or recovery work skip the process.
+- Conversion buffers use a separate address space. Unity assets remain subject to the game's 32-bit limit. Both processes share system RAM, CPU and disk. If the converter cannot start, sets awaiting conversion stay unavailable for that scan. Already usable sets can still load.
 - Profile loading can continue while FastInit prepares DIY sets. The corner indicator shows progress. DIYLevel owns metadata, catalog generation, version checks and save selection.
 - Additional shared bundles load asynchronously, with optional WLoader integration and duplicate detection.
 - FastInit converts eligible LZMA bundles to independent LZ4HC blocks in place. **Back up original files first.** Successful verification and replacement discard the originals. Removing the plugin leaves converted files in place. Existing raw and LZ4 variants keep their format.
@@ -26,6 +28,6 @@ The `Loading` section of `BepInEx/config/oc2.diylevel.fastinit.cfg` supports the
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `ConversionMemoryBudgetMiB` | 800 | Conversion scheduling budget in MiB, from 16 to 2048 |
+| `ConversionMemoryBudgetMiB` | 800 | Estimated x64 scheduling budget in MiB, from 16 to 16384. Actual process memory can be higher |
 | `OptimizeSharedCommonBundlesOnStartup` | true | Convert additional shared bundles, excluding the core `common` |
 | `TakeOverWLoaderSharedBundles` | true | Schedule compatible WLoader shared bundles |

@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Threading;
+
+namespace DIYLevelFastInit
+{
+    /// <summary>Processes one batch from a parent-owned pipe without loading Unity or BepInEx.</summary>
+    internal static class Program
+    {
+        private static void Log(string text) { Console.WriteLine("L " + ConversionProtocol.Encode(text)); }
+
+        private static int Main()
+        {
+            if (IntPtr.Size != 8 || !Console.IsInputRedirected || !Console.IsOutputRedirected) return 2;
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+            try
+            {
+                Console.WriteLine(ConversionProtocol.Hello);
+                if (Console.ReadLine() != ConversionProtocol.Hello) return 2;
+                long budget = long.Parse(Console.ReadLine());
+                int count = int.Parse(Console.ReadLine());
+                if (count <= 0 || count > 1000000 || budget < 1) return 2;
+                var paths = new string[count];
+                var indices = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                for (int i = 0; i < count; i++)
+                {
+                    paths[i] = Path.GetFullPath(ConversionProtocol.Decode(Console.ReadLine()));
+                    indices.Add(paths[i], i);
+                }
+                using (var batch = new InfoBundleOptimizationBatch(paths, budget, Math.Max(1, Environment.ProcessorCount - 1)))
+                {
+                    // EOF also covers abrupt game shutdown. Never interrupt an atomic replacement.
+                    var watcher = new Thread(() =>
+                    {
+                        try { Console.ReadLine(); }
+                        catch (IOException) { }
+                        finally { batch.Dispose(); }
+                    }) { IsBackground = true };
+                    watcher.Start();
+                    batch.Start();
+                    try
+                    {
+                        string last = null;
+                        while (true)
+                        {
+                            bool done = batch.Done;
+                            batch.Drain(Log, null);
+                            InfoBundleOptimizationBatch.SettledFile file;
+                            while (batch.TryDequeueSettled(out file))
+                            {
+                                Console.WriteLine("F {0} {1} {2} {3}", indices[file.Path],
+                                    (int)file.Result, file.Length, file.Modified);
+                            }
+                            if (done) break;
+                            string current = batch.Current;
+                            if (current != null && current != last)
+                                Console.WriteLine("C " + ConversionProtocol.Encode(current));
+                            last = current;
+                            Thread.Sleep(40);
+                        }
+                        return batch.Completed == count ? 0 : 3;
+                    }
+                    finally
+                    {
+                        batch.Dispose();
+                        batch.WaitUntilDone();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                try { Log(e.ToString()); } catch (IOException) { }
+                return 1;
+            }
+        }
+    }
+}
